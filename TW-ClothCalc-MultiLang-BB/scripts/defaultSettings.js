@@ -581,13 +581,14 @@ registerSetting({
 	id: "wider_ui_chat",
 	langKey: "settings.wider_ui_chat",
 	defaultValue: true,
-	apply: "instant",
+	apply: "deferred",
 })
 registerSetting({
 	id: "friends_list",
 	langKey: "settings.friends_list",
 	defaultValue: true,
-	apply: "instant",
+	apply: "deferred",
+	requires: ["wider_ui_chat"],
 })
 registerSetting({
 	id: "chat_room_highlight",

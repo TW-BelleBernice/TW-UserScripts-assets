@@ -279,6 +279,20 @@
 		"quests_quest_util_init": "Error initializing quest utilities (KB link / requirement row extras)",
 		"settings_registry_loading": "Settings registry loading",
 		"settings_registry_not_found": "Default settings registry file \"$filename$\" could not be loaded. Ensure scripts/$filename$ exists at the script update source (same URLs as language files).",
-		"settings_registry_not_found_console": "Default settings registry file \"$filename$\" could not be loaded."
+		"settings_registry_not_found_console": "Default settings registry file \"$filename$\" could not be loaded.",
+		"friends_list": "Friends list",
+		"wider_ui_chat": "Wider UI chat",
+		"shop_search": "Error searching town shops",
+		"shop_longtimer_item_tooltips": "Error enabling longtimer shop item tooltips",
+		"snippets_click_profile_for_description": "Click profile for description",
+		"snippets_daily_tasks_warning": "Error while updating daily tasks warning",
+		"snippets_fortbattle_chat_health": "Error adding fort battle HP updates to fort battle chat",
+		"snippets_quest_tracker_warning": "Error updating tracker state for finishable quests",
+		"snippets_read_all_telegrams": "Error marking all telegrams as read",
+		"snippets_read_all_telegrams_inject": "Error injecting read-all telegrams button",
+		"snippets_scrollable_window_tabs": "Scrollable window tabs",
+		"snippets_townwindow_alliance": "Town window alliance label",
+		"snippets_vipendtime_show": "VIP endtime display",
+		"ui_disable_scrollbars": "Error toggling scrollbars"
 	}
 }

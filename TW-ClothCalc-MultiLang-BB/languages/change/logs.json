@@ -9,2085 +9,349 @@
 		{
 			"version": {
 				"R": 0,
-				"M": 44,
-				"F": 40
+				"M": 58,
+				"F": 1
 			},
+			"title": "Map job XP tooltip",
+			"changes": {
+				"bugfix": [
+					"Map job tooltips now include the silver (+50%) and gold (+100%) XP bonus in the xp / 15s line."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 0
+			},
+			"title": "Chat init crash",
+			"changes": {
+				"bugfix": [
+					"Chat enhancements no longer fail to start when no other userscripts are installed.",
+					"Version Features and language files no longer stick on an old CDN copy for up to a week after publish."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 57,
+				"F": 1
+			},
+			"title": "Dev tools & Analytics",
 			"channel": "dev",
-			"title": "Friends list in chat",
 			"changes": {
 				"feature": [
-					"Chat — restore Friends tab next to Rooms (online/offline list); setting to disable; vanilla chat images where available"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 39
-			},
-			"channel": "dev",
-			"title": "Market bidder hint wording",
-			"changes": {
+					"Analytics tab with anonymous local sessions, copy and paste dumps, and optional remote ingest.",
+					"Analytics dashboard with ranked session breakdowns."
+				],
 				"bugfix": [
-					"Market bidder — Greek hint Κάνε προσφορά / μέχρι να φτάσεις το όριο δολαρίων; EN matches"
+					"Analytics panel switcher matches Set events and Quest job drops."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 44,
-				"F": 38
+				"M": 57,
+				"F": 0
 			},
-			"channel": "dev",
-			"title": "Market bidder hint first person",
-			"changes": {
-				"bugfix": [
-					"Market bidder — hint uses first person (I bid / Κάνω προσφορά)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 37
-			},
-			"channel": "dev",
-			"title": "Scrollable tabs hover fix",
-			"changes": {
-				"bugfix": [
-					"Window tabs — white hover no longer sticks to the wrong tab after wheel/drag/arrow scroll"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 36
-			},
-			"channel": "dev",
-			"title": "Wider UI chat",
+			"title": "Settings, language & pins",
 			"changes": {
 				"feature": [
-					"Wider UI chat — enlarge #ui_chat to 250px (default on) and scale wood backgrounds"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 35
-			},
-			"channel": "dev",
-			"title": "Market bidder offers wording",
-			"changes": {
+					"When you change language in Account settings to one we support, the script follows on the next reload (saved for every world).",
+					"Optional checkbox to make these settings global on save, so feature toggles apply on all worlds; analyzers and fort data stay per world.",
+					"When global settings are on, chat history and market sell memory sync too.",
+					"Pins are stored per world, so global settings never copy pins to another world."
+				],
 				"bugfix": [
-					"Market bidder — hint/summary say offers/δημοπρασίες instead of listings/αγγελίες"
+					"Save confirmation styling no longer stretches every dialog on the page.",
+					"Page access to userscript storage is limited to a safe, typed bridge.",
+					"Analytics no longer fills browser storage when userscript storage already works, so worlds with many settings do not run out of space."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 44,
-				"F": 34
+				"M": 56,
+				"F": 0
 			},
-			"channel": "dev",
-			"title": "Market bidder hint copy",
+			"title": "Wider chat & Friends list",
 			"changes": {
+				"feature": [
+					"Chat panel grows to 250px with scaled wood backgrounds (on by default).",
+					"Friends tab next to Rooms with online and offline lists; needs Wider UI chat.",
+					"Shows avatars, sticky Online and Offline headers, and refreshes when status changes.",
+					"Shows a conflict label if Diggo's Friends List userscript is also installed."
+				],
 				"bugfix": [
-					"Market bidder — hint explains pieces/budget limit and sequential cheapest bids"
+					"Save reloads the page to apply (avoids broken mid-session installs).",
+					"Friends list fills from the friends bar when the chat friends API is empty, so you see the full list without another friends script.",
+					"Rooms tab stays clickable when Friends list is off; header width stays correct.",
+					"Turning on a setting that needs another setting no longer freezes the page."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 44,
-				"F": 33
+				"M": 55,
+				"F": 0
 			},
-			"channel": "dev",
-			"title": "Market bidder default + hint",
-			"changes": {
-				"bugfix": [
-					"Market bidder — plain-language hint; amount picker opens on the smallest stack in the list"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 32
-			},
-			"channel": "dev",
-			"title": "Market bidder hint layout",
-			"changes": {
-				"bugfix": [
-					"Market bidder — hint on top, item left of limits; clearer bulk-bid hint copy"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 31
-			},
-			"channel": "dev",
 			"title": "Scrollable window tabs",
 			"changes": {
 				"feature": [
-					"Window tabs — mouse-wheel and drag scroll on every vanilla tab bar (default on; arrows still work)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 30
-			},
-			"channel": "dev",
-			"title": "Market bidder What is hot",
-			"changes": {
-				"feature": [
-					"Market bidder — bulk-bid footer icon also on What is hot when the table is all one item"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 29
-			},
-			"channel": "dev",
-			"title": "Market bidder layout v2",
-			"changes": {
+					"Mouse wheel and drag can scroll every normal tab bar (on by default; arrows still work)."
+				],
 				"bugfix": [
-					"Market bidder — restore vanilla auction titles; centered item + pieces/for/dollars twin limits with hint and live summary"
+					"White hover no longer sticks to the wrong tab after scrolling.",
+					"Drag-to-scroll works only when the tab strip is too wide.",
+					"Dragging the chat tab bar moves the chat window; left-click drag on a room tab still undocks it."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 44,
-				"F": 28
-			},
-			"channel": "dev",
-			"title": "TooltipTips Greek Click kbd",
-			"changes": {
-				"bugfix": [
-					"Help shortcuts — Κλικ/κλικ no longer render as empty keycaps (token replace used $1 from a Latin-only capture group)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 27
-			},
-			"channel": "dev",
-			"title": "Market bidder clearer dialog",
-			"changes": {
-				"feature": [
-					"Market bidder — own Bulk bid title, hint, labeled Up to/Budget rows, and live offer summary so it no longer reads like a single-offer auction"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 26
-			},
-			"channel": "dev",
-			"title": "Fort popup Alt hide toggle",
-			"changes": {
-				"feature": [
-					"Fort battle popup — Alt toggles hide/show for the current cell (second press restores; leave still clears)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 25
-			},
-			"channel": "dev",
-			"title": "Fort popup hide key Alt",
-			"changes": {
-				"feature": [
-					"Fort battle popup — hide-until-leave hotkey is Alt (was Tab/C); tip key stays English-only"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 24
-			},
-			"channel": "dev",
-			"title": "Fort popup hide key Tab",
-			"changes": {
-				"feature": [
-					"Fort battle popup — hide-until-leave hotkey is Tab (was C); tip key stays English-only"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 23
-			},
-			"channel": "dev",
-			"title": "Greek help-shortcut tip keys",
-			"changes": {
-				"feature": [
-					"Help shortcuts — el_GR tip keys: Click→Κλικ, Left click→Αριστερό κλικ; Scroll/Space stay EN; TooltipTips tokenizes Κλικ"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 22
-			},
-			"channel": "dev",
-			"title": "Market bidder dialog layout",
-			"changes": {
-				"bugfix": [
-					"Market bidder — dialog grows to fit long locale titles / Cash+Bank buttons; pieces and price stack as aligned field lines beside the item"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 21
-			},
-			"channel": "dev",
-			"title": "Replay flat-cell zombie popup",
-			"changes": {
-				"bugfix": [
-					"Fort battle replay — leaving a player cell for flat empty grass no longer resurrects the previous player tooltip (kill clears xhtml; showCellPopupHtml5 skips updatePosition when idx was cleared)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 20
-			},
-			"channel": "dev",
-			"title": "Fort recruit health sort dialog",
-			"changes": {
-				"bugfix": [
-					"Fort preBattle recruitment — Sort by Health header opens the sort/visibility dialog again"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 19
-			},
-			"channel": "dev",
-			"title": "Market bidder pay buttons inactive",
-			"changes": {
-				"bugfix": [
-					"Market bidder — Cash / Bank account use vanilla greyed-out inactive style until a valid pick exists"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 18
-			},
-			"channel": "dev",
-			"title": "Equip manager name hover bold",
-			"changes": {
-				"feature": [
-					"Equipment manager — set name goes bold on row hover"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 17
-			},
-			"channel": "dev",
-			"title": "Equip manager row polish",
-			"changes": {
-				"feature": [
-					"Equipment manager — set rows get spacing, rounded ends, soft parchment inset/outer shade, and a green edge on the equipped set"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 16
-			},
-			"channel": "dev",
-			"title": "Vanilla locale scrape",
-			"changes": {
-				"feature": [
-					"Locale — scrape overlapping UI strings from vanilla game JS / runtime (bidder Cash/Bank/Bid/titles, item types, equip labels, day names, fort classes/grades, deposit money, market rights, and related labels) so other game languages inherit them without hand translation"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 15
-			},
-			"channel": "dev",
-			"title": "Equip preview wear_image",
-			"changes": {
-				"bugfix": [
-					"Equipment manager — set preview uses item wear_image (same as Equipment window), not bag image"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 14
-			},
-			"channel": "dev",
-			"title": "Equip preview slot fill",
-			"changes": {
-				"bugfix": [
-					"Equipment manager — Wear preview slots at 0.6× (+20%); item icons object-fit contain so they fill the slot (no more tiny inventory art)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 13
-			},
-			"channel": "dev",
-			"title": "Dialog button locale keywords",
-			"changes": {
-				"feature": [
-					"Dialogs — use vanilla west.gui.Dialog keywords (ok / cancel / yes / no) so button labels follow the game locale without our translations"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 12
-			},
-			"channel": "dev",
-			"title": "Equip preview Wear layout",
-			"changes": {
-				"feature": [
-					"Equipment manager — set hover preview uses the vanilla Equipment (Wear) paper-doll layout at half size, plus the Left click equip tip"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 11
-			},
-			"channel": "dev",
-			"title": "Empty cell popup shortcuts",
-			"changes": {
-				"feature": [
-					"Fort battle popup — empty terrain / empty pre-battle cells show Ctrl shortcut tips (Ctrl hold, Ctrl+Scroll move, C hide); player-only tips stay on player cells"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 10
-			},
-			"channel": "dev",
-			"title": "Stale compare flash",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — revert hide-until-compare; clear #popup_div_compare on hide/paint; compareReady uses this-hover flag only (stale worn tip no longer flashes when hovering bag gear)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 9
-			},
-			"channel": "dev",
-			"title": "Compare flash settle",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — no worn-only flash before split: hide main+compare until compare HTML ready, lock sticky once with both panels; suppress vanilla PreferRight flash on showDivCompare"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 8
-			},
-			"channel": "dev",
-			"title": "Tooltip recursion crash",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — fix too much recursion on chat/item links: ScheduleBeside no longer sync-calls Reposition when preserveTop is set; re-entrancy guard on layout; guard enhance-from-calculatePosition"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 7
-			},
-			"channel": "dev",
-			"title": "Tooltip layout fight",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — stop L/R fight: enhance before first calculatePosition; lock sticky mode/top only after enhance+compare-ready; demote sticky split→stack when split no longer fits; tips reflow without panel nudge once sticky"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 6
-			},
-			"channel": "dev",
-			"title": "Revert tooltip settle hide",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — revert 0.44.5 settle/hide + preserveLeft (caused L/R thrash, stale tips, broken compare split); back to sticky mode+top only; keep fixed job-icon CSS"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 5
-			},
-			"channel": "dev",
-			"title": "Tooltip product nudge",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — kill small post-enhance nudge on products/jobs: hide while enhance+images+tips settle, then one final layout; sticky preserveLeft so late reflows do not shift the panel"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 4
-			},
-			"channel": "dev",
-			"title": "No quest drops on recipes",
-			"changes": {
-				"bugfix": [
-					"Item tooltips — recipes no longer show From quest job (skip type=recipe; removed mistaken recipe IDs 20019000/20039000/20059000/20079000 from quest_job_drops.json)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 3
-			},
-			"channel": "dev",
-			"title": "Remove legacy tooltip V2",
-			"changes": {
-				"main": [
-					"Removed legacy item_tooltip_v2 code/setting/CSS; ItemTooltipV3 is the only improved tooltip path"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 2
-			},
-			"channel": "dev",
-			"title": "Tooltip V3 split restore",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — restore compare split (worn left / hovered right of item); sticky layout mode locks only after enhance+compare settle (no vanilla PreferRight poisoning)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
-				"F": 1
-			},
-			"channel": "dev",
-			"title": "Tooltip V3 position stick",
-			"changes": {
-				"bugfix": [
-					"Item tooltips V3 — stop L/R teleport after enhance: sticky beside side + top from pre-enhance position; skip split-around-anchor once side is locked for the hover"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 44,
+				"M": 54,
 				"F": 0
 			},
-			"channel": "dev",
-			"title": "Item tooltips V3",
+			"title": "Bank, notes, mini chat & Esc",
 			"changes": {
 				"feature": [
-					"Item tooltips V3 — full V2 feature parity (layout, craft/recipe, jobs, quest jobs, set column/event, tips, bonuses, usebonus, compare, Alt/Shift/Ctrl) with vanilla/TWIR-style hot path: getXHTML stays cheap (no stack sniff / no bag enhance); enhance once on MousePopup.onShow so Items window no longer freezes"
-				],
-				"main": [
-					"item_tooltip_v3 default on; legacy item_tooltip_v2 default off (mutually exclusive)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 99
-			},
-			"channel": "dev",
-			"title": "FeatureRegistry boot + build guards",
-			"changes": {
-				"main": [
-					"Optional features boot via FeatureRegistry (Snippets + Fort); thin runners; early:true + bootEarly for startup UI",
-					"Shared twdbMitigateFeature; dual-boot leftovers fixed (job_queue_bar_offset / scrollbars_off)",
-					"Duel analyzer split: parse + store helpers; popup labels prefer TWDB.parsers.duel.popup_labels",
-					"Build: version sync check, channel module guards, safer minify (no _ property mangle), artifact_selftest.mjs"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 98
-			},
-			"channel": "dev",
-			"title": "Equip preview scale",
-			"changes": {
-				"bugfix": [
-					"Equipment manager — set preview scales the whole vanilla silhouette (1.3×) so bigger icons keep slot spacing; no more overlap from img-only resize"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 97
-			},
-			"channel": "dev",
-			"title": "Equip preview layout",
-			"changes": {
-				"bugfix": [
-					"Equipment manager — set preview keeps vanilla slot positions; enlarge icons only (no transform scale that stretched the gaps)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 96
-			},
-			"channel": "dev",
-			"title": "Fort reminder hide over clock",
-			"changes": {
-				"bugfix": [
-					"Fort battle reminder — hide (X) always uses the under_1h clock slot (top/right -5); hide the vanilla clock so only the X shows there"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 95
-			},
-			"channel": "dev",
-			"title": "Replay terrain popup follow",
-			"changes": {
-				"bugfix": [
-					"Fort battle replay — empty-cell terrain no longer needs a player hover first, and the popup follows the cursor instead of sticking by the info column (showCellPopupHtml5 always updatePosition after content change)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 93
-			},
-			"channel": "dev",
-			"title": "Replay skip flat terrain",
-			"changes": {
-				"bugfix": [
-					"Fort battle replay — keep preBattle sector lookup, but do not open a terrain popup for flat +0%/+0%/h0 ground/courtyard (walls / towers / non-zero sectors still show)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 92
-			},
-			"channel": "dev",
-			"title": "Replay terrain via preBattle",
-			"changes": {
-				"feature": [
-					"Fort battle replay — terrain % chips use the same map.sectors[map.cells[idx]] path as vanilla preBattle (always visible on empty cells + player hover; no custom interest filter)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 90
-			},
-			"channel": "dev",
-			"title": "Cemetery replay button above footer",
-			"changes": {
-				"feature": [
-					"Fort battles — cemetery Replay button sits above the footer in the parchment gap under the table, not inside the summary footer"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 89
-			},
-			"channel": "dev",
-			"title": "Cemetery replay button visible",
-			"changes": {
-				"bugfix": [
-					"Fort battles — cemetery footer grows so the vanilla Replay button fits above the summary lines (was clipped in the 53px footer)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 88
-			},
-			"channel": "dev",
-			"title": "Replay terrain cell hit",
-			"changes": {
-				"bugfix": [
-					"Fort battle replay — wall hover no longer sticks on courtyard +2%/+3%/h0: getCellIdx uses terrain metrics (not players layer), and killing an empty popup clears popup.idx so showCellPopupHtml5 re_paints on re_hover"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 87
-			},
-			"channel": "dev",
-			"title": "Equip preview clip fix",
-			"changes": {
-				"bugfix": [
-					"Equipment manager — set preview popup no longer clips right-side slots (left_arm/yield); layout box matches real icon bounds before scale"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 86
-			},
-			"channel": "dev",
-			"title": "Replay terrain ground filter",
-			"changes": {
-				"bugfix": [
-					"Fort battle replay — empty-cell terrain chips only on walls (height), class towers, and building/flag tiles; no more +2%/+3%/h0 courtyard popups"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 85
-			},
-			"channel": "dev",
-			"title": "Market Bidder title scrape fix",
-			"changes": {
-				"bugfix": [
-					"Market Bidder — auction titles via game-script fetch + Dialog probe (vanilla bid() is IIFE-local, not window.bid)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 84
-			},
-			"channel": "dev",
-			"title": "Cemetery replay vanilla button",
-			"changes": {
-				"feature": [
-					"Fort battles — cemetery Replay battle uses a vanilla west.gui.Button and sits above the summary lines"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 83
-			},
-			"channel": "dev",
-			"title": "Replay speeds left",
-			"changes": {
-				"feature": [
-					"Fort battles — replay speed buttons sit at the left of the playback bar; prev/play/next stay centered"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 82
-			},
-			"channel": "dev",
-			"title": "Replay timeline centering",
-			"changes": {
-				"feature": [
-					"Fort battles — replay Round N / N sits centered above the scrubber; timeline track + duration clock are centered together with a slightly shorter track so the timer fits at the end"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 81
-			},
-			"channel": "dev",
-			"title": "Equip manager click tip",
-			"changes": {
-				"feature": [
-					"Equipment manager — set preview popup shows a Left click shortcut tip to equip the set; preview items scaled up slightly from vanilla"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 80
-			},
-			"channel": "dev",
-			"title": "Market Bidder auction titles",
-			"changes": {
-				"bugfix": [
-					"Market Bidder — dialog title from vanilla bid() setTitle strings (Purchase/Sell item at auction per Buy/Sell offers tab), not tab labels"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 79
-			},
-			"channel": "dev",
-			"title": "Market Bidder vanilla title",
-			"changes": {
-				"bugfix": [
-					"Market Bidder — dialog title from live Buy offers / Sell offers tab labels (captured on tab init; no hardcoded bidder_title)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 78
-			},
-			"channel": "dev",
-			"title": "Replay terrain bonuses",
-			"changes": {
-				"feature": [
-					"Fort battle replay — hover fort buildings / walls / flag (and other non-zero terrain sectors) to see attack / defence / height % chips; flat ground stays quiet"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 77
-			},
-			"channel": "dev",
-			"title": "C-hide keeps destiny arrow",
-			"changes": {
-				"bugfix": [
-					"Fort battles — C hide soft-hides only the player popup; destiny arrow / cell hover chrome stay until you actually leave the cell"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 76
-			},
-			"channel": "dev",
-			"title": "Equip manager name-click",
-			"changes": {
-				"feature": [
-					"Equipment manager — remove Equip icon column; click the set name cell to equip; add twdb_ classes on table/rows/cells"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 75
-			},
-			"channel": "dev",
-			"title": "Vanilla prebattle + ClothCalc only",
-			"changes": {
-				"bugfix": [
-					"Fort battles — peel all foreign renderPreBattle wraps (FBA / TWIR / clothcache / registry), stamp __twirPreHook, soft-lock coordinator so re-wraps are swallowed; draw path is vanilla + our layers only"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 74
-			},
-			"channel": "dev",
-			"title": "Hide fort popup with C",
-			"changes": {
-				"feature": [
-					"Fort battles — press C on the player popup (pre-battle + live) to hide it until you leave that cell; listed under Ctrl hold-to-show shortcuts"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 73
-			},
-			"channel": "dev",
-			"title": "Block FBA prebattle wrap",
-			"changes": {
-				"bugfix": [
-					"Fort battles — stop coexisting with FBA on renderPreBattle (no trustedForeign/soft-lock); stamp __twirPreHook + peel FBA wrap so our prebattle layers own the slot (FBA prebattle grading/hover off while ClothCalc fort features run)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 72
-			},
-			"channel": "dev",
-			"title": "Clear map hover highlight on leave",
-			"changes": {
-				"bugfix": [
-					"Fort replay / fort popup — clear vanilla `.char_icon.hover` and destiny highlight when the mouse leaves the battle map (was stuck on the last hovered player)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 71
-			},
-			"channel": "dev",
-			"title": "Restore prebattle FBA coexist",
-			"changes": {
-				"bugfix": [
-					"Fort battles — restore prebattle coordinator FBA coexistence (trustedForeign, soft-lock, early poll, open/show wraps) after a bad strip that broke prebattle even with FBA disabled"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 70
-			},
-			"channel": "dev",
-			"title": "Bullet afterimage trailing",
-			"changes": {
-				"feature": [
-					"Fort battles — fortbattle_shot_fx: drop gradient streak; vanilla bullet + lagging afterimage ghosts (true trailing)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 69
-			},
-			"channel": "dev",
-			"title": "Vanilla smoke/hit + bullet trail",
-			"changes": {
-				"feature": [
-					"Fort battles — fortbattle_shot_fx: gunsmoke/hit back to vanilla CSS; recreate bullet with a longer fading trail (same flight timing as vanilla)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 68
-			},
-			"channel": "dev",
-			"title": "Custom fortbattle shot FX",
-			"changes": {
-				"feature": [
-					"Fort battles — fortbattle_shot_fx now uses our own pixel-art gunsmoke + hit sheets (replaces free-pixel-gun-effects pack)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 67
-			},
-			"channel": "dev",
-			"title": "Fort battle shot FX",
-			"changes": {
-				"feature": [
-					"Fort battles — setting fortbattle_shot_fx (default on): replace vanilla white gunsmoke discs and red hit flashes with CC0 pixel sheets (dirt-smoke + impact-white from free-pixel-gun-effects)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 66
-			},
-			"channel": "dev",
-			"title": "Slim prebattle coordinator (reverted)",
-			"changes": {
-				"main": [
-					"Fort battles — attempted strip of FBA coexistence from prebattle coordinator (reverted in 0.43.71 — broke prebattle even without FBA)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 65
-			},
-			"channel": "dev",
-			"title": "Fort popup destiny arrow",
-			"changes": {
-				"feature": [
-					"Fort battle popup — hover movement target also draws the orange general-guidance arrow (same as leader default-order mode 2) from the player to their destinycell"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 64
-			},
-			"channel": "dev",
-			"title": "Daily experience quest XP",
-			"changes": {
-				"bugfix": [
-					"Daily experience — quest finishes counted but XP went to Other (quest XP arrives via chat after Ajax; claim reward_exp / short pending window, no flushPending)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 63
-			},
-			"channel": "dev",
-			"title": "Revert disable_fba_prebattle",
-			"changes": {
-				"bugfix": [
-					"Fort battles — remove non-working disable_fba_prebattle setting (did not reliably block FBA / fix empty prebattle)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 62
-			},
-			"channel": "dev",
-			"title": "Disable FBA prebattle hook",
-			"changes": {
-				"feature": [
-					"Fort battles — setting disable_fba_prebattle (default on): block Fort Battle Assistant's renderPreBattle wrap so you can test empty prebattle windows without FBA in the chain (FBA prebattle grading/hover off while enabled; reload after turning off)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 61
-			},
-			"channel": "dev",
-			"title": "Market Bidder dialog polish",
-			"changes": {
-				"bugfix": [
-					"Market Bidder — title \"Buy item\"; drop the Type-in-the-amount line; fix pieces ± arrows (item_sell sprite CSS + explicit scrollbar scroll_up/down backgrounds)",
-					"Market Bidder — add missing market.bidder_bid tooltip (footer bid icon)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 60
-			},
-			"channel": "dev",
-			"title": "Market Bidder dialog UX",
-			"changes": {
-				"feature": [
-					"Market Bidder — Cash / Bank account / Cancel (vanilla bidtype 0/1) instead of Start bidding; pieces field uses Mobile Trader arrow_up butPlus / arrow_down butMinus steppers"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 59
-			},
-			"channel": "dev",
-			"title": "Market Bidder TWIR peel + reminder spacing",
-			"changes": {
-				"bugfix": [
-					"Market Bidder — strip TWIR `.twir_bidder` footer icon (sync + next tick) and re-peel/reassert our updateTable hook so only one bid icon shows",
-					"Fort battle reminder — shift game_notification_area right (body.twdb_fortbattle_reminder) so tiles clear the restore strip"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 58
-			},
-			"channel": "dev",
-			"title": "Market Bidder",
-			"changes": {
-				"feature": [
-					"Market — bulk Bidder when the buy table is all one item (≥3 rows): footer bid icon, count/dollar picker, sequenced bids with progress; disables TWIR Bidder while ours is on"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 57
-			},
-			"channel": "dev",
-			"title": "Notes alarm clock",
-			"changes": {
-				"feature": [
-					"Notes — alarm clock in the footer (vanilla date/time); schedules persist in localStorage; on trigger plays a CC0 beep and appends the caption to the bottom of Notes"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 56
-			},
-			"channel": "dev",
-			"title": "Bank transfer fees",
-			"changes": {
-				"feature": [
-					"Bank — live transfer fee calculator in the bank transfer pane (fee % + deducted/net amounts while typing the amount); disables The-West Calc TransferFeeCalc while ours is on"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 55
-			},
-			"channel": "dev",
-			"title": "FBA coexist + reminder hide meta",
-			"changes": {
-				"bugfix": [
-					"Fort battles — stop stamping/peeling FBA's renderPreBattle hook so grading/hover UI still installs; Shift+Reload draws via FBA trusted foreign when we sit on top",
-					"Fort battle reminder — hide menu shows fort name (from popup/room), restore keeps timer and \"Fort Battle of …\" tooltip"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 54
-			},
-			"channel": "dev",
-			"title": "FBA hard reload registry peel",
-			"changes": {
-				"bugfix": [
-					"Fort battles — Shift+Reload empty pre-battle with Fort Battle Assistant: stop treating the fort-window registry wrap as the game renderer (it re-entered the coordinator and skipped the trusted FBA draw)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 53
-			},
-			"channel": "dev",
-			"title": "Prebattle comrades list",
-			"changes": {
-				"feature": [
-					"Fort battles — prebattle comrades list uses full sidebar width with class icons, levels, and clickable character names (opens profile)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 52
-			},
-			"channel": "dev",
-			"title": "Mini chat toggle size",
-			"changes": {
-				"feature": [
-					"Chat — rename minimize control to #twdb_minChat; larger hit area when expanded (60px / 240×42), keep compact size when minimized"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 51
-			},
-			"channel": "dev",
-			"title": "FBA hard reload trusted foreign",
-			"changes": {
-				"bugfix": [
-					"Fort battles — Shift+Reload empty pre-battle: adopt FBA's renderPreBattle wrapper as trusted foreign when vanilla was never captured"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 50
-			},
-			"channel": "dev",
-			"title": "FBA empty fort hard reload",
-			"changes": {
-				"bugfix": [
-					"Fort battles — Shift+Reload no longer opens an empty pre-battle window (wrap open/showPreBattle, faster FBA guard race)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 49
-			},
-			"channel": "dev",
-			"title": "Fort battle reminder select width",
-			"changes": {
-				"bugfix": [
-					"Fort battle reminder — restore Selectbox width follows fort names (twdb_fortbattle_reminder_select) instead of fixed 200px"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 48
-			},
-			"channel": "dev",
-			"title": "Fort battle reminder restore rotate",
-			"changes": {
-				"bugfix": [
-					"Fort battle reminder — restore cancel tab back on #ui_notibar with rotate(90deg) so it stays visible beside the notibar"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 47
-			},
-			"channel": "dev",
-			"title": "FBA empty fort reopen",
-			"changes": {
-				"bugfix": [
-					"Fort battles — intermittent empty pre-battle window when reopening from the left fort icons (lock renderPreBattle, clear stale FBA base, repair on notification click)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 46
-			},
-			"channel": "dev",
-			"title": "Fort battle reminder selectbox",
-			"changes": {
-				"bugfix": [
-					"Fort battle reminder — restore menu uses vanilla Selectbox; no fort-icon jump when the cancel tab appears; Show all restores original order"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 45
-			},
-			"channel": "dev",
-			"title": "Fort battle reminder restore tab",
-			"changes": {
-				"feature": [
-					"Fort battle reminder — cancel tab (tw2gui_arrow_up_cancel) to the right of the first notibar column; click for per-battle restore or Show all"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 44
-			},
-			"channel": "dev",
-			"title": "Fort battle reminder persist hide",
-			"changes": {
-				"bugfix": [
-					"Fort battle reminder — dismissed battles stay hidden after page reload (Cache; cleared on fort_battle_end or a new battle at the same fort)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 43
-			},
-			"channel": "dev",
-			"title": "FBA empty fort battle window",
-			"changes": {
-				"bugfix": [
-					"Fort battles — with Fort Battle Assistant & Helper enabled, joining a fort no longer opens an empty pre-battle window (renderPreBattle recursion / FBA installPreBattle hook)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 42
-			},
-			"channel": "dev",
-			"title": "Fort battle reminder dismiss",
-			"changes": {
-				"feature": [
-					"Fort battle reminder — close (x) button on each left-side fort battle icon hides that battle only (replaces hide-all)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 41
-			},
-			"channel": "dev",
-			"title": "Esc closes while typing",
-			"changes": {
-				"bugfix": [
-					"Esc close window — one Esc closes the window even when focus is in an input/textarea (no double Esc)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 40
-			},
-			"channel": "dev",
-			"title": "Daily experience offline counts",
-			"changes": {
-				"feature": [
-					"Daily experience — Count column for While offline and Other (reload/reconnect gaps and unclaimed gains)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 39
-			},
-			"channel": "dev",
-			"title": "Daily experience job counts",
-			"changes": {
-				"bugfix": [
-					"Daily experience — stop flushPending on bonus/quest/npc Ajax (it stole pending job XP into Daily bonus; FBA never did this)",
-					"Daily experience — count every job/church completion on the report (FBA only counts after XP match, so Count stays low)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 38
-			},
-			"channel": "dev",
-			"title": "Fort replay sidebar chrome",
-			"changes": {
-				"feature": [
-					"Fort battles — replay side plate fixed at top -10 / height 420; layer toggles in the sidebar; outcome under charinfo; map header uses parchment bg; team HP drops the colon separator"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 37
-			},
-			"channel": "dev",
-			"title": "Fort replay overlay no shift",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay keeps original map/stage geometry; HP/classes and gutter layer toggles are overlays only (no frame/stage shift)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 36
-			},
-			"channel": "dev",
-			"title": "Fort replay header compact",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay layer toggles ignore vanilla grid stretch in the gutter; team HP-lost sits beside HP; map header is shorter so the stage shifts less"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 35
-			},
-			"channel": "dev",
-			"title": "Fort replay chrome layout",
-			"changes": {
-				"feature": [
-					"Fort battles — replay moves layer toggles into the map/info gutter, puts team HP/classes above the map, and shows alive/total on the round att/def counts"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 34
-			},
-			"channel": "dev",
-			"title": "Fort replay slower watch speeds",
-			"changes": {
-				"feature": [
-					"Fort battles — replay speeds are 1x / 2x / 3x / 5x / 10x (keys 1–5), slowed vs vanilla fort animation timing (1x ≈ 0.8× wall-clock); default starts at 1x"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 33
-			},
-			"channel": "dev",
-			"title": "Fort replay control hotkey tips",
-			"changes": {
-				"feature": [
-					"Fort battles — replay transport/speed button tooltips show the keycap tip row (e.g. 2 → Press for 2x Speed toggle)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 32
-			},
-			"channel": "dev",
-			"title": "Fort replay hit-timed health lost",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay health-lost (and live HP) ticks up as each shot lands during the round, instead of jumping to the full round total at processRound start"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 31
-			},
-			"channel": "dev",
-			"title": "Fort replay per-round health lost",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay live panel health-lost row is the HP drop for the current round only (0 on round 0), matching its tooltip"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 30
-			},
-			"channel": "dev",
-			"title": "Fort replay filter exclusive",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay Player and Town filters clear each other when one is chosen"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 29
-			},
-			"channel": "dev",
-			"title": "Fort replay health lost tooltip",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay live panel tooltip now says Health lost for that round"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 28
-			},
-			"channel": "dev",
-			"title": "Fort replay avatar + filter size",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay charinfo avatars use vanilla big 135×135; Player/Town filter inputs are 125px each"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 27
-			},
-			"channel": "dev",
-			"title": "Fort popup destiny highlight",
-			"changes": {
-				"feature": [
-					"Fort battle popup — movement target cell gets a vanilla-style yellow hover ring; enemy on that cell switches to the green fort_class_players icon"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 26
-			},
-			"channel": "dev",
-			"title": "Fort replay avatar fix",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay charinfo composite avatars no longer show the hair spritesheet (stage zoom broke layer clipping; also stop sizing layer imgs to 84px)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 25
-			},
-			"channel": "dev",
-			"title": "Fort replay filter exact highlight",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay Player/Town green highlights use exact name after Enter/click (so picking REMALIA no longer also lights TA REMALIA)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 24
-			},
-			"channel": "dev",
-			"title": "Fort replay filter suggest",
-			"changes": {
-				"feature": [
-					"Fort battles — replay Player/Town filters show a substring suggest dropdown (keeps open for a single match until Enter or click); info cards commit only on that pick"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 23
-			},
-			"channel": "dev",
-			"title": "Fort replay town card fixes",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay town filter card aggregates the same players as the green map highlights, fetches alliance from profile, hides empty class icons, shows player count, and only shows crits/ghosts on the final round"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 22
-			},
-			"channel": "dev",
-			"title": "Fort replay live panel polish",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay live panel drops redundant alive/total (already on the round bar), shows absolute team HP with %, stacks class icons above counts, removes Player/Town labels, and uses plain zoom-safe filter inputs"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 21
-			},
-			"channel": "dev",
-			"title": "Fort replay filter infocards",
-			"changes": {
-				"feature": [
-					"Fort battles — replay Player filter opens that player's infocard; Town filter opens a town aggregate card (logo, avg level, alliance, class counts, avg weapon, total HP/damage/hits/misses, crits/ghosts when relevant)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 20
-			},
-			"channel": "dev",
-			"title": "Fort replay live side stats",
-			"changes": {
-				"feature": [
-					"Fort battles — replay sidebar shows live alive/total, team HP %, lost HP, and per-class alive counts for attackers and defenders (between outcome and charinfo)",
-					"Fort battles — replay Player/Town filters (same Textfield pattern as recruitment) highlight matching map icons with the green fort_class_players.png swapping columns (-121 / -136)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 19
-			},
-			"channel": "dev",
-			"title": "Fort replay ±1s seek",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay comma/period step ±1s on the battle clock again (not ±1s of round animation, which jumped tens of seconds)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 18
-			},
-			"channel": "dev",
-			"title": "Fort popup class icons",
-			"changes": {
-				"feature": [
-					"Fort battles — player tooltip class icons use the same class_*.png assets as the replay infocard"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 17
-			},
-			"channel": "dev",
-			"title": "Fort replay speed keys",
-			"changes": {
-				"feature": [
-					"Fort battles — replay 1–5 (keyboard + numpad) set playback speed 1x–5x"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 16
-			},
-			"channel": "dev",
-			"title": "Fort replay seek rendering",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay comma/period and scrubber show bullets/hits/HP mid-round (seek animation currentTime, not clock-only)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 15
-			},
-			"channel": "dev",
-			"title": "Fort replay keyboard controls",
-			"changes": {
-				"feature": [
-					"Fort battles — replay shortcuts from window open: Space play/pause, ←/→ previous/next round, comma/period seek ±1s on the battle clock (no need to click Play first)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 14
-			},
-			"channel": "dev",
-			"title": "Fort replay meta placeholders",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay infocard always shows Town/Alliance rows (--- when missing) so the sheet height stays stable between players",
-					"Fort battles — replay Level/Town/Alliance/Class keep space-between on a narrower meta column, centered under the name/avatar"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 13
-			},
-			"channel": "dev",
-			"title": "Fort replay side parchment",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay side parchment stays 210px in the zoomed stage (no overflow past wood), top reaches under the window title, timeline stays at bottom"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 12
-			},
-			"channel": "dev",
-			"title": "Fort replay time scrubber",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay timeline is a draggable time scrubber; clock ticks continuously during playback (HH:MM:SS) instead of jumping per round"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 11
-			},
-			"channel": "dev",
-			"title": "Fort replay duration clock",
-			"changes": {
-				"feature": [
-					"Fort battles — cemetery replay timeline shows estimated battle duration from Server Info round times (cached per world until Game.version changes)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 10
-			},
-			"channel": "dev",
-			"title": "Fort replay health & timeline",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay health bar cancels stage zoom so it matches vanilla; playback lives inside the timeline; window 810px; att/def counts lower"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 9
-			},
-			"channel": "dev",
-			"title": "Fort replay controls & infocard",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay play/speeds sit above the timeline; layer/round tab backgrounds removed; att/def counts closer; infocard total damage + class icon aspect + smaller meta/weapon/health"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 8
-			},
-			"channel": "dev",
-			"title": "Fort replay plate layout",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay map/side parchment plates and layer tabs use fixed layout offsets; drop dyn bg_paper override"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 7
-			},
-			"channel": "dev",
-			"title": "Fort replay UI polish",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay Adventurer class no longer shows as Greenhorn (charclass 0 preserved)",
-					"Fort battles — replay health bar/info padding/layer tabs/map border/parchment plates, stage min 750px, window centered, class icons use class_*.png?20"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 6
-			},
-			"channel": "dev",
-			"title": "Fort replay map frame & infocard",
-			"changes": {
-				"feature": [
-					"Fort battles — replay map gets a westforts-style dark inset frame; Level/Town/Alliance/Class smaller with chat class icon after Class:"
+					"Bank live transfer fee calculator while you type the amount (turns off The-West Calc fee tool while ours is on).",
+					"Alarm clock in the footer; saved alarms beep and add the caption to Notes when they fire.",
+					"Chat larger minimize control when the mini chat is expanded.",
+					"Dialogs OK, Cancel, Yes, and No follow the game language automatically.",
+					"Many overlapping labels are taken from the game so other languages get them without hand translation."
 				],
 				"bugfix": [
-					"Fort battles — layer/round tabs bake all.png onto the controls (no separate chrome drift), health bar no longer covers the heart, info card padded inside parchment, map mouseleave clears stuck cell popups"
+					"Esc one press closes the window even when focus is in a text field.",
+					"Esc leaves chat input focus so it can close the current non-chat window."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 43,
-				"F": 5
-			},
-			"channel": "dev",
-			"title": "Fort replay chrome & popup fixes",
-			"changes": {
-				"bugfix": [
-					"Fort battles — replay layer/round tabs use exact all.png crops (no overlapping middle.png frame clipping Round text)",
-					"Fort battles — replay cell popup stays left of the info parchment; side plate flush to window edge; Name/Town/Alliance windows brought to top"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 4
-			},
-			"channel": "dev",
-			"title": "Fort replay infocard & chrome",
-			"changes": {
-				"feature": [
-					"Fort battles — replay infocard splits Level / Town / Alliance / Class, links Name/Town/Alliance, weapon item tooltip, Hits/Misses lines plus Criticals/Ghosts for Dueller/Adventurer"
-				],
-				"bugfix": [
-					"Fort battles — replay window uses wood + stage parchment plates (no split all.png/default paper), tab plates hug layer/round controls, round input uses tw2gui Textfield"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 3
-			},
-			"channel": "dev",
-			"title": "Fort replay UI tweaks",
-			"changes": {
-				"bugfix": [
-					"Fort battles — layer/round tab plates crop from all.png (no fake wood/paper stack), restore simple speed + timeline styles and round input spinners, and skip the yellow self-icon highlight in replays"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 2
-			},
-			"channel": "dev",
-			"title": "Fort replay UI polish",
-			"changes": {
-				"feature": [
-					"Fort battles — replay chrome for layer buttons / round bar (wood + middle + paper), 210px info column, compact char sheet, 1x–5x speeds, vanilla-styled round input and timeline"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
-				"F": 1
-			},
-			"channel": "dev",
-			"title": "Fort replay scale",
-			"changes": {
-				"feature": [
-					"Fort battles — restore the large 1240×800 replay window and scale the vanilla fort chrome to fill it"
-				],
-				"bugfix": [
-					"Fort battles — replay hover hit-testing uses visual tile bounds under CSS zoom so popups line up with players"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 43,
+				"M": 53,
 				"F": 0
 			},
-			"channel": "dev",
-			"title": "Fort replay, jobs & map",
+			"title": "Item tooltips (improved)",
 			"changes": {
 				"feature": [
-					"Fort battles — replay old battles via vanilla FortBattleWindow (real map, icons, shots, layer buttons), large window, right controls, bottom timeline",
-					"Fort battles — keep vanilla fort chrome positioning (layer buttons / round bar) and avoid double-applying shot damage in replay",
-					"Fort battles — replay player hover uses fortbattle_popup instead of the FBA-style tooltip",
-					"Fort battles — replay layout matches vanilla fort chrome (no CSS zoom), fixes hover hitbox offset and class icons",
-					"Fort battles — replay info column uses FortBattle.getCharDataSheet + avatar; class icons use CDN URLs",
-					"Job Analyzer — count and show Church construction reports in the jobs table",
-					"World map — player group hover shows alliance counts with Alliance Map color squares",
-					"Compat — disable Fort Battle Assistant map people hover when map_players_alliance_hover is on"
+					"Improved tooltips with the same features as before, without freezing the Items window."
 				],
 				"bugfix": [
-					"Job Analyzer — read Church/construction duration and experience from the report table when jobdata rows are missing",
-					"Job Analyzer — map Church/construction durations to 15m / 30m / 1h",
-					"Job Analyzer — do not advance the last-synced job report id when a report fails to parse",
-					"Map players alliance hover — strip FBA HTML and lock out Fort Battle Assistant so tooltips stay clean",
-					"Fort battles — keep the prebattle window filled when the Fort Battle Assistant is also enabled",
-					"Graveyard — open old battles when the Fort Battle Assistant is enabled"
+					"Stable position beside the item; compare view shows worn gear on one side and the hovered item on the other.",
+					"Recipes no longer show 'From quest job'.",
+					"Item links in chat, notes, and notebook enhance on first hover, including fort and duel wear buffs.",
+					"Weapon Damage label follows the game language.",
+					"Opening Notes no longer errors after the tooltip update."
+				],
+				"main": [
+					"Older tooltip V2 path removed; the improved tooltip is the only one."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 42,
-				"F": 5
+				"M": 52,
+				"F": 0
 			},
-			"channel": "dev",
+			"title": "Equipment sets polish",
+			"changes": {
+				"feature": [
+					"Equipment manager click the set name to equip (no separate Equip icon column).",
+					"Hover preview uses the Equipment paper-doll layout; Left click tip to equip.",
+					"Clearer row shading, green edge on the equipped set, bold name on hover."
+				],
+				"bugfix": [
+					"Preview no longer clips side slots; uses the same wear images as the Equipment window.",
+					"Preview scales the whole silhouette so larger icons keep correct spacing."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 51,
+				"F": 0
+			},
+			"title": "Market bulk bidder",
+			"changes": {
+				"feature": [
+					"Bulk Bidder when the buy table is all one item (three or more rows): pick how many pieces and a dollar budget, then place bids in order with a progress display.",
+					"Market Bidder also available on What Is Hot for a single-item table.",
+					"Cash, Bank account, and Cancel; clear bulk-bid title, hint, and live offer summary."
+				],
+				"bugfix": [
+					"Only one bid icon when TW Inventory Reloaded is installed; dialog titles follow the game language.",
+					"Market Bidder Cash and Bank stay greyed out until a valid choice exists; dialog width fits long language texts.",
+					"Hint and summary use plain wording (offers, first person); pieces and dollars fields sized clearly."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 50,
+				"F": 0
+			},
+			"title": "Fort battle popup & effects",
+			"changes": {
+				"feature": [
+					"Movement target also shows the orange guidance arrow to the destination cell.",
+					"Fort battle popup press X to hide or show the tip for the current cell (Alt still holds for more info).",
+					"Empty cells show the Ctrl shortcut tips.",
+					"Optional shot effect with a longer bullet trail (normal smoke and hit flashes).",
+					"Pre-battle comrades list uses the full sidebar width with class icons, levels, and clickable names."
+				],
+				"bugfix": [
+					"Mouse leaving the map clears stuck hover and destiny highlights.",
+					"Hiding the popup with X keeps the destiny arrow until you leave the cell.",
+					"Other players' destiny arrows update each round instead of staying on the join-time target.",
+					"Hits, Misses, Received hits, and Dodges totals survive a page reload until the battle ends.",
+					"Recruitment 'Sort by Health' header opens the sort dialog again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 49,
+				"F": 0
+			},
+			"title": "Fort battles with other scripts",
+			"changes": {
+				"bugfix": [
+					"Joining or reopening a fort no longer shows an empty pre-battle window when Fort Battle Assistant, Clothcache, or TW Inventory Reloaded are also on.",
+					"Shift+Reload no longer opens an empty pre-battle window with those scripts installed.",
+					"Pre-battle drawing stays on the normal game plus our layers (foreign wrappers are cleared safely)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 48,
+				"F": 0
+			},
+			"title": "Fort battle reminder",
+			"changes": {
+				"feature": [
+					"Fort battle reminder close (X) on each left-side fort icon hides that battle only.",
+					"Restore tab beside the notification bar to bring back one battle or show all."
+				],
+				"bugfix": [
+					"Dismissed battles stay hidden after reload until the battle ends or a new one starts at the same fort.",
+					"Restore menu uses the normal game select box and keeps timers and tooltips.",
+					"Fort battle reminder hide (X) sits cleanly over the under-one-hour clock slot."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 47,
+				"F": 0
+			},
+			"title": "Fort battle replay",
+			"changes": {
+				"feature": [
+					"Replay old battles in a large window with the real map, icons, shots, layer buttons, speeds, and a time scrubber with duration clock.",
+					"Replay side panel shows level, town, alliance, class, weapon, hits, misses, and critical or ghost stats where they apply.",
+					"Keyboard tips on transport and speed buttons; speeds 1× through 10×; team hit points and class counts on the map header.",
+					"Cemetery 'Replay battle' button above the summary; hover walls and buildings for attack, defence, and height bonuses.",
+					"Church construction reports appear in the jobs table with sensible durations.",
+					"Player group hover shows alliance counts with Alliance Map colors."
+				],
+				"bugfix": [
+					"Replay hover tips line up with players; Adventurer class no longer shows as Greenhorn; health bar matches the normal game.",
+					"Flat courtyard ground does not open empty terrain tips; player tips do not stick after you leave a cell.",
+					"Pre-battle window stays filled when Fort Battle Assistant is also enabled; graveyard can open old battles with that script on.",
+					"Map player alliance hover stays clean when Fort Battle Assistant is installed."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 46,
+				"F": 0
+			},
 			"title": "Daily experience",
 			"changes": {
 				"feature": [
-					"Daily experience — tracker with source breakdown, history, and quest XP",
-					"Daily experience — sort source breakdowns by any column",
-					"Start refresh-visible UI from saved settings before the full game bootstrap completes"
+					"Tracker with source breakdown, history, and quest experience.",
+					"Sort the source table by any column.",
+					"Count column for While offline and Other.",
+					"Some visible UI restores from saved settings before the full game finishes loading."
 				],
 				"bugfix": [
-					"Daily experience — count player duels only on win; ignore premature bandit reports; attribute pending XP when Ajax arrives",
-					"Daily experience — count fort battles that grant XP; skip jobs with 0 experience; use . as thousands delimiter",
-					"Daily experience — attribute report XP with per-report claims so job gains are not flushed to Other",
-					"Daily experience — sanitize saved XP records so quest rewards cannot turn the badge total into NaN",
-					"Daily experience — match vanilla XP badge/bar styling; improve summary and source table layout",
-					"Daily experience — remove the demo window"
+					"Player duels count only on a win; bandit reports ignored when too early; fort battles that grant experience count; jobs with 0 experience are skipped.",
+					"Quest experience stays under Quests instead of Other; saved records cannot turn the badge into 'not a number'.",
+					"Badge and bar styling match the normal game; demo window removed."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 42,
-				"F": 4
+				"M": 45,
+				"F": 0
 			},
-			"channel": "dev",
 			"title": "Task queue & Day of the Dead",
 			"changes": {
 				"feature": [
-					"Task queue logs — open vanilla item popups from event shop and cooldown rows",
-					"Task queue logs — open event windows from free spin rows; open the Mobile trader from its refresh row",
-					"Task queue logs — Day of the Dead card icon and next free spin; use cooldown items via vanilla action on click",
-					"Day of the Dead — owned item counts in reward previews when enabled",
-					"Chest Analyzer — track failed Day of the Dead games and Cempasúchil rewards separately from chest drops",
-					"Chest Analyzer — remove individual loot records with item preview and quantity controls"
+					"Task queue open item popups from event shop and cooldown rows.",
+					"Task queue open event windows from free-spin rows; open the Mobile trader from its refresh row.",
+					"Day of the Dead card icon and next free spin; click cooldown items to use them.",
+					"Owned item counts in reward previews when enabled.",
+					"Failed Day of the Dead games and Cempasúchil rewards tracked separately; you can remove individual loot rows."
 				],
 				"bugfix": [
-					"Chest Analyzer — Day of the Dead card rewards are recorded only when collected"
+					"Day of the Dead card rewards are recorded only when collected.",
+					"Wheel of Fortune event names and free-spin countdown no longer crash the log."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 42,
-				"F": 3
-			},
-			"channel": "dev",
-			"title": "Dev Analytics",
-			"changes": {
-				"feature": [
-					"Dev tools — Analytics tab: anonymous local sessions, copy/paste dumps, optional Cloudflare Worker ingest",
-					"Dev tools — reorganize Analytics into a scannable dashboard with ranked session breakdowns"
-				],
-				"bugfix": [
-					"Dev tools — align the Analytics panel switcher with Set events and Quest job drops",
-					"Windows — Esc leaves chat input focus so it can close the current non-chat window"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 42,
-				"F": 2
+				"M": 44,
+				"F": 0
 			},
 			"title": "Speed set & Calc",
 			"changes": {
 				"feature": [
-					"Calc — TWDB.Calc best-mode library and faster wearItemIds (slot diff only)",
-					"Quests — employer_speed_set: Use Speed Set on Guidepost + divert quest-giver Walk",
-					"Quests — smart_speed_set: prefer speed outfits that do not drop HP; skip dress/restore when outfit already matches",
-					"Compat — gate TWIR employer_speed_set / smart_speed_set while ClothCalc counterparts are on"
+					"Faster 'best outfit' calculations (only checks slots that changed).",
+					"Use Speed Set on the Guidepost and when walking to a quest giver.",
+					"Smart speed set prefers outfits that do not drop hit points, and skips changing clothes when you already wear the right set.",
+					"Turns off matching TW Inventory Reloaded speed-set options while ours are on."
 				],
 				"bugfix": [
-					"Quests — Use Speed Set: gear-lock hints instead of silent Please wait; surface wearItemIds errors and abort the walk",
-					"Quests — Use Speed Set: blocked while church / fair / fort construction or an active job/craft locks gear"
+					"Use Speed Set shows a clear gear-lock message instead of hanging on 'Please wait'.",
+					"Use Speed Set is blocked while church, fair, fort construction, or an active job or craft locks your gear."
 				]
 			}
 		},
 		{
 			"version": {
 				"R": 0,
-				"M": 42,
-				"F": 1
+				"M": 43,
+				"F": 0
 			},
 			"title": "Chat help",
 			"changes": {
 				"feature": [
-					"Chat — /h is an alias for /help (same Operations help listing)"
+					"/h is a short form of /help (same help listing)."
 				],
 				"bugfix": [
-					"Chat / Compat — restore mini-chat peel hook; isolate mitigate so Clothcache defaultcolor/swap/findplayer still peel; hide Ops peel-trap marker from /help"
+					"Mini-chat cleanup works with Clothcache again; trap markers stay hidden from /help."
 				]
 			}
 		},
@@ -2100,8 +364,8 @@
 			"title": "Clothcache chat peel",
 			"changes": {
 				"bugfix": [
-					"Compat — Clothcache /help peel rebuilt so defaultcolor / swap / findplayer-as-mark cannot reappear after late fort-chat registration",
-					"Compat — Clothcache chat slash peel works again (real peel is in-bundle; pack stubs left duplicate /help mark entries)"
+					"Clothcache chat extras (/help color, swap, find-player-as-mark) stay removed even after late fort-chat setup.",
+					"Clothcache slash-command cleanup works again without duplicate /help entries."
 				]
 			}
 		},
@@ -2111,17 +375,11 @@
 				"M": 41,
 				"F": 1
 			},
+			"title": "Internal architecture",
 			"channel": "dev",
-			"title": "Architecture seams",
 			"changes": {
-				"dev": [
-					"Fort init — call enhanceFortRecruitment (v2 file removed)",
-					"Internal test harness + fixtures for core seams (tooltip / progress / bag / registry)",
-					"Phase 5 seams — QuestJobDrops, ProgressBar, EquipSets, BagDom; hot paths migrated",
-					"FortBattlePopup deep module seam + WearStore/PinSession; shared InputModifiers",
-					"Compat pack-only seam (onFeatureEnable/Disable, ensureForeignQuiet, Clothcache/Twir/Essentials/ItemPopup ports)",
-					"ItemTooltipV2 deep module seam; getXHTML via TWGame; in-place enhancePopup",
-					"TWGame port seam + FeatureRegistry foundation; declarative boot for scrollbars_off, wear_close, building_progress, job_queue_bar_offset"
+				"main": [
+					"Internal module seams for tooltips, progress bars, bags, fort battle popup, and compatibility packs."
 				]
 			}
 		},
@@ -2131,11 +389,11 @@
 				"M": 41,
 				"F": 0
 			},
-			"title": "Compat & inventory pin",
+			"title": "Compatibility & inventory pin",
 			"changes": {
 				"bugfix": [
-					"Compat — re-export eval'd pack twdb* into outer IIFE slots (Firefox eval scope); typeof-guards on Essentials FeatureGuards",
-					"Inventory pin — revert deferred pin/peel + refresh workarounds (too unstable with TWIR bag fill)"
+					"Overlapping-feature controls work again in Firefox.",
+					"More stable when TW Inventory Reloaded is filling the bag."
 				]
 			}
 		},
@@ -2143,13 +401,13 @@
 			"version": {
 				"R": 0,
 				"M": 40,
-				"F": 15
+				"F": 1
 			},
+			"title": "Compatibility engine",
 			"channel": "dev",
-			"title": "Compat peel engine",
 			"changes": {
-				"dev": [
-					"Compat — table-driven TWDS pref engine; race-critical gates stay inline; peel pack lazy from CDN on prod/beta when a conflict userscript is present"
+				"main": [
+					"Shared engine to turn off overlapping features from other userscripts when needed (loaded only if a conflict is present)."
 				]
 			}
 		},
@@ -2157,277 +415,13 @@
 			"version": {
 				"R": 0,
 				"M": 40,
-				"F": 14
+				"F": 0
 			},
 			"title": "Telegrams layout",
 			"changes": {
 				"feature": [
-					"Telegrams — optional enhance_telegrams header/content layout; author closes the BB slot when telegram_bb_codes is off",
-					"Telegrams — telegram_bb_codes moves author right of the BB toggle"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 13
-			},
-			"changes": {
-				"feature": [
-					"Telegrams — telegram_bb_codes removes Clothcache telegram header CSS when BB toggle is on"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 12
-			},
-			"changes": {
-				"bugfix": [
-					"Compat — clothcache_itemusageinfo peels item-usage badges via inventory events only (wrapping InventoryItem.initDisplay raced TWIR and emptied the bag)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 11
-			},
-			"title": "Shop search & Esc",
-			"changes": {
-				"feature": [
-					"Shop search — Storesearch sidebar button for items in town NPC shops (default on); Collections shoplink prefers it",
-					"Compat — when achievement_collections_tab / alliance_world_map / shop_search are on, disable the matching Clothcache Extras"
-				],
-				"bugfix": [
-					"Collections tab — recover AchievementWindow when Clothcache open wrap returns undefined",
-					"Esc — no longer closes chat rooms; still reward → dialog → top non-chat window"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 10
-			},
-			"title": "Collections tab",
-			"changes": {
-				"feature": [
-					"Collections tab — rebuilt on Achievements via GameInject; cache-first paint + silent background refresh"
-				],
-				"bugfix": [
-					"Alliance world map — draw all forts (grey fallback when alliance is off legend / no alliance)",
-					"Alliance world map — tooltips via MousePopup only (no native title double-popup)",
-					"Alliance world map — sidebar icon uses a working CDN asset",
-					"Collections tab — Achievements inject defers addTab until tabbar layout is ready"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 9
-			},
-			"title": "Alliance map & compat gates",
-			"changes": {
-				"feature": [
-					"Settings — checkbox after Search to show/hide red conflicting-userscript labels (hover popup; default off)",
-					"Compat — clothcache_itemusageinfo and clothcache_recruiting_window gates (default off)",
-					"Fort battle — fortbattle_prebattle_center: center fort on world map from prebattle",
-					"Alliance world map — sidebar button (default on); parallel name loading; hide towns without alliance; ranking icons + sortable headers",
-					"Alliance world map — Average level + Fort battle participations columns",
-					"Collections tab — missing-items list on Achievements (default on)"
-				],
-				"bugfix": [
-					"Market sell dialog — bid/buy checkboxes fill and clear min bid / max price; retry after race with Clothcache market enhance",
-					"Clothcache Recruiting Window — always hideLoader after load (stuck spinner with Enhanced Recruitment)"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 8
-			},
-			"title": "Item tooltips",
-			"changes": {
-				"feature": [
-					"Item tooltips V2 — sole enhanced tooltip; set event + year + icon; swap-diff when replacing worn gear; craft/recipe bars with owned + xN badges",
-					"Item tooltips — shortcut hints (hold Ctrl); Alt+click copy [item=id]; Ctrl+click open tw-calc.net; Shift+click insert into open chat",
-					"Item tooltips — quest job-drop tables; multi-job drop list; compare beside slot; job/product craft-style bars",
-					"Item tooltips — animal travel speed vs bonus speed kept separate; usable effect absolute gains; recipe learn owned pill; Winner badge on ranking sets"
-				],
-				"bugfix": [
-					"Item tooltips — no crash on set items; craft ingredient icons resolve again; swap-diff sign for negative bonuses; chat/telegram/notes [item=] paint",
-					"Item tooltips — first-hover compare layout; prices / non-tradeable restored; recipe Requires row; Alt mode not stuck after Alt+Tab"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 7
-			},
-			"title": "Fort battle",
-			"changes": {
-				"feature": [
-					"Fort battle popup — enriched cell tooltip (pre + live): HP, ranks, online, bonuses, destiny, damage, weapon buff; pin stack; Shift+click pin",
-					"Fort battle popup — attacker/defender stripe; 5-line Alt layout; wear cache per fort; appoint ranks 1–N",
-					"Fort battle — own-traitor lockdown; cemetery criticals columns; enhanced recruitment HP + grade counts",
-					"Fort battle — player colors picker; map orders (dev build); Esc closes top window; fort overview name shrink-to-fit"
-				],
-				"bugfix": [
-					"Fort battle popup — no jump while wear profiles drip in; class tower attributebonus; destiny column width; bonus chips stay one row",
-					"Fort battle — blank window when registered in a second battle; player color borders without clicking each player; isStartArea crash guard"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 6
-			},
-			"title": "Chat",
-			"changes": {
-				"feature": [
-					"Chat color picker — single disk with all 1000 game colors; RGB ±; bold/CAPS; history grid; wheel zoom / right-drag pan",
-					"Chat — profession icons on contacts; SES event icon in emoticon picker; highlight words; Alt name auto-complete in fort battle",
-					"Chat — fort traitor contact redaction; hide topic/online for own traitor"
-				],
-				"bugfix": [
-					"Chat — bold/CAPS hover buttons sync from color dialog; SES icon sized like emoticons"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 5
-			},
-			"title": "Analyzers",
-			"changes": {
-				"feature": [
-					"Messages analyzers — Jobs / Duels / Chest tabs with progress bars and deferred render",
-					"Duels Analyzer — per-opponent PvP/NPC stats, history drilldown, XP*/DX*, motivation-adjusted expected XP",
-					"Chests Analyzer — event/WoF dropdown with tiers; free/paid spend breakdown; advent calendar + fair drops",
-					"Jobs Analyzer — faster table render; lazy item widgets; revolver loader during report sync"
-				],
-				"bugfix": [
-					"Duels Analyzer — parse from reportInfo; dedupe by report_id; damage attribution; layout aligned with Jobs Analyzer",
-					"Chests Analyzer — WoF free-spin / bribe / SES pay labels; Day of the Dead eventType; ignore buff-only useables",
-					"Jobs Analyzer — cells populate after render; queue keeps moving on failed show_report"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 4
-			},
-			"title": "Task list & telegrams",
-			"changes": {
-				"feature": [
-					"Task list logs — queue section with icons, Today/Tomorrow labels, server-time countdowns, friends/WoF/trader/events rows",
-					"Task list — favicon status indicators; progress bar tracks current task",
-					"Telegrams — Read all with analyzer-style progress bar"
-				],
-				"bugfix": [
-					"Task list logs — no badge/window flash; fair midnight uses server date; mobile trader ajax without opening bond shop; friends refresh on add/remove",
-					"Task list favicon — no duplicate data-URI load; disable Clothcache task-queue favicon while ours is active"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 3
-			},
-			"title": "Shops, market & equipment",
-			"changes": {
-				"feature": [
-					"Shops — owned-count pills (Union Pacific / town / event / WoF); town shop name search + missing-collectibles filter",
-					"Collector — NEW ribbon + native trophy/toolbox badges; TWIR offsets when NEW is present",
-					"Market — improved rights icons; Offer tab bid summary; sell dialog restore; trader multi-sell",
-					"Equipment manager+ — rename/sort/colors; Equip/Replace/Rename/Delete icons; min width 550px"
-				],
-				"bugfix": [
-					"Shops — collector NEW / TWIR stacking on all tiles; owned counts refresh after buy/sell; no wandering-trader crash",
-					"Market — skip invalid sell_rights on What Is Hot; buy-offer item resolve from auction slot",
-					"Equipment manager+ — icons survive list rebuild; hover gaps; action tooltips after DOM insert"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 2
-			},
-			"title": "Settings & compatibility",
-			"changes": {
-				"feature": [
-					"Settings — conflict userscript labels; multi-script export/import; categories rearranged",
-					"Settings — instant live apply for gated options; night_mode; wof_oktoberfest_speedup; wof_nuggets_off; esc_close_window",
-					"Compat — sticky gates + Instant peel for overlapping foreign features",
-					"Essentials ports — Scripts menubar, chat profession icons, hide completed achievements, city travel time, solved quest search, work notifications clear"
-				],
-				"bugfix": [
-					"Compat — Essentials disablers peel live hooks; solved_quest_search unwraps QuestBookSearch; no duplicate Scripts button",
-					"Settings export/import — list overflow / modal curtain; running-now badge uses runtime globals only",
-					"Dark theme — no double dimming on town/alliance forum iframe"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 1
-			},
-			"title": "Quests & misc",
-			"changes": {
-				"feature": [
-					"Quests — tracker ready highlight; quest util craft/market/shop shortcuts deduped vs TW-Calc / Clothcache",
-					"Misc — church current vs max level; close Premium Energy popup; inventory bulk-sale colors; NotiBar scroll centering; RankingStore shared cache",
-					"Improved cityhall — ally overview layout, invitations footer, invite-town grid"
-				],
-				"bugfix": [
-					"Sheriff min bounty — ranking name search fallback; wait for create-tab inputs",
-					"Language — override only while Game.locale matches langOverrideBaseLocale",
-					"Prod — registerDuelAnalyzerFeature stub instead of missing dev module crash"
-				]
-			}
-		},
-		{
-			"version": {
-				"R": 0,
-				"M": 40,
-				"F": 0
-			},
-			"title": "Maintenance & build",
-			"changes": {
-				"main": [
-					"Naming — snake_case modules, classes, twdb_* identifiers; kebab filenames → snake",
-					"CDN — jsDelivr only via public TW-UserScripts-assets; whispers under assets/whispers",
-					"Build — settings/CSS split prod / beta / dev; ResourceLoader channel deltas; images.json WebP recompress",
-					"International — en_DK rebuilt/synced from el_GR"
-				],
-				"dev": [
-					"Dev Features Platform — TWDB.devFeatures, *.dev.js auto-discovery, stubs+assertApi, twdb_dev_feature CLI",
-					"Dev tab — Set events + Quest job drops catalogs; fort map orders + taskqueue demo are development-build only",
-					"Prod omits Dev tab modules, set-event review UI, CssBundle.dev, languages/dev strings; beta keeps remote ResourceLoader fetch"
+					"Optional clearer header and content layout; author line closes the BB slot when BB codes are off.",
+					"With BB codes on, the author sits to the right of the BB toggle."
 				]
 			}
 		},
@@ -2437,11 +431,23 @@
 				"M": 39,
 				"F": 0
 			},
+			"title": "Telegram header with BB codes",
 			"changes": {
-				"main": [
-					"Changelog — version in JSON is R.M.F; updater shows R.M.F",
-					"New version features page + general code cleanup",
-					"Quest coloring — better coexistence with TWIR"
+				"feature": [
+					"When BB codes are on, Clothcache telegram header styling is removed so our layout can work."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 38,
+				"F": 1
+			},
+			"title": "Item usage badges",
+			"changes": {
+				"bugfix": [
+					"Item-usage badges update from inventory events only, so the bag no longer empties when TW Inventory Reloaded is also installed."
 				]
 			}
 		},
@@ -2451,12 +457,15 @@
 				"M": 38,
 				"F": 0
 			},
+			"title": "Shop search & Esc",
 			"changes": {
+				"feature": [
+					"Sidebar button to find items in town NPC shops (on by default); Collections shop links prefer it.",
+					"Compatibility turning on our Collections, Alliance map, or Shop search turns off the matching Clothcache extras."
+				],
 				"bugfix": [
-					"Chat — /ff only in fort battle room; fewer errors when window isn't ready",
-					"Fort battle — per-round stats: padding on the hits/misses row",
-					"Profile — description click opens settings only when it is not a link",
-					"Equipment sets — cleaner hover + rename without fragile regex"
+					"Recovers if Clothcache leaves the Achievements window in a bad state.",
+					"Esc no longer closes chat rooms; still closes reward windows, dialogs, then the top non-chat window."
 				]
 			}
 		},
@@ -2466,13 +475,16 @@
 				"M": 37,
 				"F": 0
 			},
+			"title": "Collections tab",
 			"changes": {
+				"feature": [
+					"Rebuilt on Achievements; shows cached data first, then refreshes quietly in the background."
+				],
 				"bugfix": [
-					"Fort battle — pre-battle class icons fallback when other scripts leave no patchable renderChars",
-					"Chat — /ff Alt completion keeps the full multi-word name for the first player",
-					"Recruitment — name filter not lost after sort/redraw",
-					"Recruitment — with TWIR: no duplicate mail / @Name buttons",
-					"Fort battle — rank/HP header icons that don't steal clicks from sorting"
+					"Draws all forts (grey when alliance data is missing).",
+					"One tooltip only (no double popup).",
+					"Sidebar icon loads from a working image.",
+					"Achievements tab appears only when the tab bar is ready."
 				]
 			}
 		},
@@ -2482,15 +494,19 @@
 				"M": 36,
 				"F": 0
 			},
+			"title": "Alliance map & compat gates",
 			"changes": {
 				"feature": [
-					"Equipment set management — rename, sort, different color per row, fewer clicks",
-					"Main notification bar — icon limit 2–8"
+					"Optional red labels for conflicting userscripts (off by default).",
+					"Optional gates for Clothcache item-usage badges and recruiting window.",
+					"Center the fort on the world map from the pre-battle window.",
+					"Sidebar button; hide towns without an alliance; ranking icons and sortable headers.",
+					"Average level and fort battle participation columns.",
+					"Missing-items list on Achievements (on by default)."
 				],
 				"bugfix": [
-					"Job — collectible icon and tooltip no longer cut off",
-					"Job — luck % sits next to duration",
-					"Duel — % in bar matches hover (not 100% when it's 99%)"
+					"Bid and buy checkboxes fill and clear min bid and max price correctly.",
+					"Spinner always hides after load when Enhanced Recruitment is on."
 				]
 			}
 		},
@@ -2500,17 +516,17 @@
 				"M": 35,
 				"F": 0
 			},
+			"title": "Item tooltips",
 			"changes": {
 				"feature": [
-					"Job window — collectible item and luck % per duration",
-					"Player profile — crafting points for the profession",
-					"Own profile — click description to open settings",
-					"Quest tracker — highlight when something is ready to complete",
-					"Event currency — one click on the icon to send to all friends"
+					"Improved layout with set event and year, swap comparison when replacing worn gear, and craft or recipe bars with owned counts.",
+					"Hold Ctrl for shortcut hints; Alt+click copies the item code; Ctrl+click opens tw-calc.net; Shift+click inserts into open chat.",
+					"Quest job drops, multi-job drop list, compare beside the slot, craft-style bars for jobs and products.",
+					"Animal travel speed kept separate from bonus speed; clearer usable effects; Winner badge on ranking sets."
 				],
 				"bugfix": [
-					"Church — wrong negative points when opened from task list",
-					"Church — build stages and point sync more stable"
+					"No crash on set items; craft ingredient icons show again; negative bonuses show the right sign; item codes paint in chat, telegrams, and notes.",
+					"First-hover compare layout; prices and non-tradeable items restored; recipe Requires row; Alt mode no longer sticks after Alt+Tab."
 				]
 			}
 		},
@@ -2520,16 +536,17 @@
 				"M": 34,
 				"F": 0
 			},
+			"title": "Fort battle",
 			"changes": {
 				"feature": [
-					"Battle chat — HP lines per round, same meaning as the fort UI",
-					"Fort battle — cell/player hover pinned to the top of the window",
-					"Recruitment tab — columns, HP, name search",
-					"Fort battle — icons for character categories; show fort chat topic",
-					"Event rewards — inventory counter + wider rewards window"
+					"Richer cell tip (hit points, ranks, online, bonuses, destiny, damage, weapon buff); pin with Shift+click.",
+					"Attacker or defender stripe; compact Alt layout; appoint ranks.",
+					"Traitor lockdown; cemetery critical columns; recruitment hit points and grade counts.",
+					"Player colors; Esc closes the top window; fort name shrinks to fit."
 				],
 				"bugfix": [
-					"Duel — improved motivation bar"
+					"Fort battle popup less jumping while wear profiles load; clearer destiny column; bonus chips stay on one row.",
+					"No blank window when you join a second battle; player color borders without clicking each player."
 				]
 			}
 		},
@@ -2539,13 +556,15 @@
 				"M": 33,
 				"F": 0
 			},
+			"title": "Chat",
 			"changes": {
 				"feature": [
-					"Daily activities — highlight if you've done fewer than three",
-					"Telegrams — highlight if there are unread messages",
-					"Sheriff — bounty automatically raised to minimum for target's duel level",
-					"VIP — remaining time on the icon",
-					"Market (sell) — statistics for items sold / with bid / dollars earned"
+					"Chat color picker one disk with all game colors, bold and CAPS, history, zoom and pan.",
+					"Profession icons on contacts; event icon in emoticons; highlight words; Alt name complete in fort battle.",
+					"Hides contact details when you are marked as a fort traitor."
+				],
+				"bugfix": [
+					"Bold and CAPS buttons stay in sync with the color dialog; event icon sized like other emoticons."
 				]
 			}
 		},
@@ -2555,13 +574,18 @@
 				"M": 32,
 				"F": 0
 			},
+			"title": "Analyzers",
 			"changes": {
 				"feature": [
-					"Town window — alliance name in overview",
-					"Union Pacific & town shops — count of items you have in inventory",
-					"Completed quests — show intro text",
-					"Quest window — quick links (crafting, market, town shops, equip, inventory count)",
-					"Fort battles — better list for last fort battles"
+					"Jobs, Duels, and Chests tabs with progress bars.",
+					"Per-opponent statistics, history, and expected experience.",
+					"Event and Wheel of Fortune tiers; free versus paid spend; Advent calendar and fair drops.",
+					"Faster tables and a loader while reports sync."
+				],
+				"bugfix": [
+					"Cleaner parsing and layout aligned with Jobs.",
+					"Clearer Wheel of Fortune and Day of the Dead labels; ignores buff-only items.",
+					"Cells fill in after render; queue continues if a report fails."
 				]
 			}
 		},
@@ -2571,14 +595,16 @@
 				"M": 31,
 				"F": 0
 			},
+			"title": "Task list & telegrams",
 			"changes": {
 				"feature": [
-					"Minimap — shortcuts ghost/g, indian/i, center/c, home/h",
-					"Dark theme on external The-West pages",
-					"Map — center on nearest job; optional less opening animation for job groups",
-					"Fort battle list — easier jump to fort + count of declared battles",
-					"Friends button — shows how many open friend requests you have",
-					"Avatar and notification bar — more comfortable layout at the window edges"
+					"Queue with icons, Today and Tomorrow labels, server-time countdowns, friends, Wheel of Fortune, trader, and events.",
+					"Favicon shows status; progress bar follows the current task.",
+					"Read all with a progress bar."
+				],
+				"bugfix": [
+					"Task list less badge and window flashing; fair midnight uses server date; mobile trader refresh without opening the bond shop; friends list updates when you add or remove friends.",
+					"No double load; Clothcache favicon stays off while ours is on."
 				]
 			}
 		},
@@ -2588,15 +614,18 @@
 				"M": 30,
 				"F": 0
 			},
+			"title": "Shops, market & equipment",
 			"changes": {
 				"feature": [
-					"Chat commands — /active, /ping, /ff, /find, /mark, /colorful, /uncolor",
-					"Fort battle — map orders from the sidebar (Alt+click, send to chat)",
-					"Chat — /ff second English line for swaps (if not en_DK) + separate on/off",
-					"Fort battle — color/clear names with saved colors; clearer multi-player cells"
+					"Owned-count badges (Union Pacific, town, event, Wheel of Fortune); search by name; filter missing collectibles.",
+					"NEW ribbon and trophy or toolbox badges.",
+					"Clearer rights icons; bid summary on the Offer tab; sell dialog restore; trader multi-sell.",
+					"Rename, sort, colors; Equip, Replace, Rename, and Delete icons; wider window."
 				],
 				"bugfix": [
-					"Chat rooms — minimize works correctly again"
+					"Owned counts refresh after buy or sell; wandering trader no longer crashes.",
+					"What Is Hot skips bad sell rights; buy offers find their item correctly.",
+					"Icons and tooltips stay after the list rebuilds."
 				]
 			}
 		},
@@ -2606,12 +635,18 @@
 				"M": 29,
 				"F": 0
 			},
+			"title": "Settings & compatibility",
 			"changes": {
-				"bugfix": [
-					"Language Switch — fix old feature code"
+				"feature": [
+					"Labels for conflicting userscripts; export and import several scripts; clearer categories.",
+					"Many options apply immediately; night mode; Oktoberfest Wheel of Fortune speed-up; hide nuggets; Esc closes the top window.",
+					"Overlapping features from other scripts can be turned off safely.",
+					"Scripts menu, profession icons in chat, hide completed achievements, city travel time, solved-quest search, clear work notifications."
 				],
-				"main": [
-					"Refactoring and cleanup of the UserScript code"
+				"bugfix": [
+					"Essentials-style features no longer double up.",
+					"List and dialog layout fixes.",
+					"Town and alliance forums are not dimmed twice."
 				]
 			}
 		},
@@ -2621,18 +656,17 @@
 				"M": 28,
 				"F": 0
 			},
+			"title": "Quests & misc",
 			"changes": {
 				"feature": [
-					"Language Switch — temporary feature added"
+					"Tracker highlights when a quest is ready; craft, market, and shop shortcuts without duplicates from other scripts.",
+					"Shows current level versus maximum; Premium Energy popup can be closed; bulk-sale colors in inventory; notification bar scrolls to the middle more comfortably.",
+					"Clearer alliance overview, invitations, and invite-town layout."
 				],
 				"bugfix": [
-					"Settings tab — code cleanup",
-					"Saloon chat color — code cleanup",
-					"Bonus jobs on Minimap — code cleanup",
-					"Job/Chests Analyzer — code cleanup"
-				],
-				"main": [
-					"Modernization of various UserScript features"
+					"Minimum bounty finds names more reliably.",
+					"Your language override only applies while the game language matches.",
+					"Normal build no longer crashes when a development-only duel analyzer piece is missing."
 				]
 			}
 		},
@@ -2642,9 +676,16 @@
 				"M": 27,
 				"F": 0
 			},
+			"title": "Maintenance & build",
 			"changes": {
-				"feature": [
-					"Settings — Import/Export"
+				"main": [
+					"Internal naming cleaned up across the script.",
+					"Images and sounds load from the public assets site.",
+					"Build split for normal, beta, and development versions.",
+					"English (en_DK) texts brought in line with Greek (el_GR)."
+				],
+				"dev": [
+					"Development builds include extra tools and catalogs that normal players do not see."
 				]
 			}
 		},
@@ -2654,21 +695,12 @@
 				"M": 26,
 				"F": 0
 			},
+			"title": "Version features page",
 			"changes": {
-				"feature": [
-					"Fort battle — import to westforts.com website database",
-					"Whisper — sound change feature",
-					"Fort battle — damage dealt per player; shots per round",
-					"Quests — color quests that can be completed; button to auto-accept and complete them"
-				],
-				"bugfix": [
-					"Trader — restore sell-all-but-one for selected item",
-					"Jobs — labor points option in job windows",
-					"Market — automatic open option minimizes the clothing window",
-					"Construction tab — fix when TWIR is present"
-				],
 				"main": [
-					"Settings — rearrange categories"
+					"Versions use the R.M.F format in the version features page.",
+					"New version features page and general cleanup.",
+					"Works better together with TW Inventory Reloaded."
 				]
 			}
 		},
@@ -2678,12 +710,13 @@
 				"M": 25,
 				"F": 0
 			},
+			"title": "Chat, profile & equipment fixes",
 			"changes": {
-				"feature": [
-					"Dark theme — option for The-West Map",
-					"Market — improved sale report icon in the purchase window",
-					"Market — icon for whether offers are public, alliance-only or town-only",
-					"Market — button for easy opening of the Market window"
+				"bugfix": [
+					"/ff only works in the fort battle room; fewer errors when the window is not ready.",
+					"Clearer spacing on the hits and misses row.",
+					"Clicking the description opens settings only when it is not a link.",
+					"Cleaner hover and rename."
 				]
 			}
 		},
@@ -2693,16 +726,14 @@
 				"M": 24,
 				"F": 0
 			},
+			"title": "Fort battle & recruitment fixes",
 			"changes": {
-				"feature": [
-					"Player portrait — Regeneration Timers",
-					"Town Forums — text selection",
-					"UI — option to pin the Menu, Experience and UserScript bar on screen",
-					"Player profile — duel experience"
-				],
 				"bugfix": [
-					"Recruitment tab — fixed",
-					"Settings — disabled automatic activation of some features"
+					"Class icons still show before battle when other scripts interfere.",
+					"/ff with Alt keeps the full multi-word name for the first player.",
+					"Name filter is kept after sorting or redrawing.",
+					"With TW Inventory Reloaded, no duplicate mail or @Name buttons.",
+					"Rank and hit-point header icons no longer block sorting clicks."
 				]
 			}
 		},
@@ -2712,10 +743,16 @@
 				"M": 23,
 				"F": 0
 			},
+			"title": "Equipment sets",
 			"changes": {
+				"feature": [
+					"Rename, sort, different color per row, fewer clicks.",
+					"You can choose 2–8 icons."
+				],
 				"bugfix": [
-					"Settings — fixed some messages",
-					"Recruitment tab — fixed"
+					"Collectible icon and tooltip are no longer cut off.",
+					"Luck percent sits next to the duration.",
+					"The percent in the bar matches the hover tip."
 				]
 			}
 		},
@@ -2725,14 +762,18 @@
 				"M": 22,
 				"F": 0
 			},
+			"title": "Jobs, profile & events",
 			"changes": {
 				"feature": [
-					"Fort cemetery — critical hits and ghost rounds",
-					"Town window — owned and alliance forts",
-					"Fort — automatic open from the battle axe dig-up report",
-					"Rankings — improved all tables",
-					"Recruitment — improved pre-battle window",
-					"Town Forum — removed Town button blink on new message"
+					"Collectible item and luck percent for each duration.",
+					"Crafting points for your profession.",
+					"Own profile click your description to open settings.",
+					"Highlight when something is ready to complete.",
+					"Event currency one click on the icon to send to all friends."
+				],
+				"bugfix": [
+					"Church no longer shows wrong negative points when opened from the task list.",
+					"Building stages and points stay in sync more reliably."
 				]
 			}
 		},
@@ -2742,12 +783,17 @@
 				"M": 21,
 				"F": 0
 			},
+			"title": "Fort battle helpers",
 			"changes": {
 				"feature": [
-					"Construction tab — building progress",
-					"Church — additional levels; button for easy open of the construction tab",
-					"Town Hall — show only buildings not fully constructed",
-					"Inventory — button to close only Inventory windows"
+					"Hit-point lines each round, matching the fort battle display.",
+					"Cell and player info stays pinned at the top of the window.",
+					"Columns, hit points, and name search.",
+					"Icons for character classes; shows the fort chat topic.",
+					"Inventory counter and a wider rewards window."
+				],
+				"bugfix": [
+					"Clearer motivation bar."
 				]
 			}
 		},
@@ -2757,9 +803,84 @@
 				"M": 20,
 				"F": 0
 			},
+			"title": "Daily activities & market stats",
 			"changes": {
+				"feature": [
+					"Highlight when you have done fewer than three.",
+					"Highlight when you have unread messages.",
+					"Bounty is raised automatically to the minimum for the target's duel level.",
+					"Remaining time on the VIP icon.",
+					"Statistics for items sold, items with a bid, and dollars earned."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 19,
+				"F": 0
+			},
+			"title": "Town, shops & quests",
+			"changes": {
+				"feature": [
+					"Alliance name in the overview.",
+					"Union Pacific and town shops show how many of each item you already own.",
+					"Completed quests show the intro text again.",
+					"Quick links (crafting, market, town shops, equip, inventory count).",
+					"Clearer list of your recent fort battles."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 18,
+				"F": 0
+			},
+			"title": "Minimap, theme & friends",
+			"changes": {
+				"feature": [
+					"Shortcuts: ghost/g, indian/i, center/c, home/h.",
+					"Dark theme also on related The-West pages outside the game.",
+					"Center on the nearest job; optional shorter opening animation for job groups.",
+					"Easier jump to a fort, plus a count of declared battles.",
+					"Shows how many open friend requests you have.",
+					"More comfortable layout at the window edges."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 17,
+				"F": 0
+			},
+			"title": "Chat commands & fort colors",
+			"changes": {
+				"feature": [
+					"/active, /ping, /ff, /find, /mark, /colorful, /uncolor.",
+					"Map orders from the sidebar (Alt+click, send to chat).",
+					"/ff can show a second English line for swaps when your game language is not English.",
+					"Color or clear player names; clearer cells with several players."
+				],
+				"bugfix": [
+					"Minimize works correctly again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 16,
+				"F": 0
+			},
+			"title": "Language switch fixes",
+			"changes": {
+				"bugfix": [
+					"Fixed older code that broke the feature."
+				],
 				"main": [
-					"Versioning & updater — link and formula cleanup across releases"
+					"More refactoring and cleanup of the script."
 				]
 			}
 		},
@@ -2769,9 +890,19 @@
 				"M": 15,
 				"F": 0
 			},
+			"title": "Language switch (trial)",
 			"changes": {
+				"feature": [
+					"Temporary option to change the script language."
+				],
 				"bugfix": [
-					"Fixed deprecated code used by the UserScript"
+					"Cleanup.",
+					"Cleanup.",
+					"Cleanup.",
+					"Cleanup."
+				],
+				"main": [
+					"General modernization of several features."
 				]
 			}
 		},
@@ -2781,12 +912,51 @@
 				"M": 14,
 				"F": 0
 			},
+			"title": "Settings import & export",
 			"changes": {
+				"feature": [
+					"Import and export your options."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 13,
+				"F": 0
+			},
+			"title": "Fort battles, whispers & quests",
+			"changes": {
+				"feature": [
+					"Can send battle data to the westforts.com website.",
+					"You can change the whisper sound.",
+					"Damage dealt per player and shots per round.",
+					"Colors quests you can finish, with a button to accept and complete them."
+				],
 				"bugfix": [
-					"Recruitment window — detail tweaks"
+					"'sell all but one' works again for the selected item.",
+					"Labor-points option in job windows works again.",
+					"Automatic open no longer leaves the clothing window in a bad state.",
+					"Works correctly when TW Inventory Reloaded is also installed."
 				],
 				"main": [
-					"Removed unnecessary code"
+					"Categories rearranged."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 12,
+				"F": 0
+			},
+			"title": "Dark map & market icons",
+			"changes": {
+				"feature": [
+					"Option for the world map.",
+					"Clearer sale-report icon when buying.",
+					"Icons show whether an offer is public, alliance-only, or town-only.",
+					"Button to open the market window quickly."
 				]
 			}
 		},
@@ -2796,12 +966,31 @@
 				"M": 11,
 				"F": 0
 			},
+			"title": "Timers, pins & profile",
+			"changes": {
+				"feature": [
+					"Regeneration timers.",
+					"You can select text again.",
+					"Option to pin the menu, experience bar, and userscript bar.",
+					"Shows duel experience."
+				],
+				"bugfix": [
+					"Further fixes.",
+					"Some features no longer turn themselves on automatically."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 10,
+				"F": 1
+			},
+			"title": "Settings & recruitment fixes",
 			"changes": {
 				"bugfix": [
-					"Recruitment window — removed unnecessary code"
-				],
-				"main": [
-					"Changed Updater"
+					"Clearer messages.",
+					"Several display fixes."
 				]
 			}
 		},
@@ -2811,10 +1000,15 @@
 				"M": 10,
 				"F": 0
 			},
+			"title": "Forts, rankings & forum",
 			"changes": {
-				"bugfix": [
-					"Inventory — item pin display correct in vanilla and TWIR",
-					"Version Features — fixed spelling of bugfix"
+				"feature": [
+					"Shows critical hits and ghost rounds.",
+					"Lists your forts and alliance forts.",
+					"Opens automatically from a battle-axe dig-up report.",
+					"Clearer tables.",
+					"Clearer pre-battle window.",
+					"The Town button no longer blinks for every new message."
 				]
 			}
 		},
@@ -2824,10 +1018,13 @@
 				"M": 9,
 				"F": 0
 			},
+			"title": "Town buildings & church",
 			"changes": {
-				"main": [
-					"Code cleanup — part 2",
-					"Changed some hyperlinks"
+				"feature": [
+					"Shows building progress.",
+					"Extra levels, plus a button to open the construction tab quickly.",
+					"Lists only buildings that are not finished yet.",
+					"Button that closes only inventory windows."
 				]
 			}
 		},
@@ -2837,9 +1034,23 @@
 				"M": 8,
 				"F": 0
 			},
+			"title": "Updater cleanup",
 			"changes": {
 				"main": [
-					"Code cleanup — part 1"
+					"Cleaned up version checking and update links."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 7,
+				"F": 1
+			},
+			"title": "Old code removed",
+			"changes": {
+				"bugfix": [
+					"Removed outdated code that the script no longer needed."
 				]
 			}
 		},
@@ -2849,9 +1060,13 @@
 				"M": 7,
 				"F": 0
 			},
+			"title": "Recruitment polish",
 			"changes": {
 				"bugfix": [
-					"Auto-update — updated hyperlinks"
+					"Small display improvements."
+				],
+				"main": [
+					"Removed more unused code."
 				]
 			}
 		},
@@ -2861,9 +1076,41 @@
 				"M": 6,
 				"F": 0
 			},
+			"title": "Recruitment cleanup",
 			"changes": {
 				"bugfix": [
-					"Changed some hyperlinks"
+					"Removed unused code."
+				],
+				"main": [
+					"Updated the automatic updater."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 5,
+				"F": 1
+			},
+			"title": "Inventory pins",
+			"changes": {
+				"bugfix": [
+					"Pinned items show correctly with the normal game and with TW Inventory Reloaded.",
+					"Fixed the spelling of 'bugfix'."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 5,
+				"F": 0
+			},
+			"title": "More code cleanup",
+			"changes": {
+				"main": [
+					"More internal cleanup.",
+					"Updated some website links."
 				]
 			}
 		},
@@ -2873,9 +1120,49 @@
 				"M": 4,
 				"F": 0
 			},
+			"title": "Code cleanup",
+			"changes": {
+				"main": [
+					"Internal cleanup of the script code."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 3
+			},
+			"title": "Auto-update links",
 			"changes": {
 				"bugfix": [
-					"Fix for feature removal"
+					"Updated the download links."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 2
+			},
+			"title": "Updated links",
+			"changes": {
+				"bugfix": [
+					"Updated some website links used by the script."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 1
+			},
+			"title": "Cleanup follow-up",
+			"changes": {
+				"bugfix": [
+					"Fixed problems left over after removing old features."
 				]
 			}
 		},
@@ -2885,9 +1172,10 @@
 				"M": 3,
 				"F": 0
 			},
+			"title": "Slimmer script",
 			"changes": {
 				"main": [
-					"Removed many useless features"
+					"Removed many features that were no longer useful."
 				]
 			}
 		},
@@ -2897,12 +1185,13 @@
 				"M": 2,
 				"F": 0
 			},
+			"title": "Small text fixes",
 			"changes": {
 				"bugfix": [
-					"Fixed some typos"
+					"Corrected a few typos."
 				],
 				"main": [
-					"Changed version formula"
+					"Adjusted how the version number is shown."
 				]
 			}
 		},
@@ -2912,9 +1201,10 @@
 				"M": 1,
 				"F": 0
 			},
+			"title": "First release",
 			"changes": {
 				"main": [
-					"UserScript created by clothcalc_sk"
+					"The first version of this userscript (by clothcalc_sk)."
 				]
 			}
 		}

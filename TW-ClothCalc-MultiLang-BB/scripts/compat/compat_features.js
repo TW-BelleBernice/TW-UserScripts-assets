@@ -1,4 +1,4 @@
-/* twdb compat pack "features" generated 2026-11-24T14:19:35.255Z — do not edit; from Compat/packs/slices/* */
+/* twdb compat pack "features" generated 2026-12-03T08:25:48.115Z — do not edit; from Compat/packs/slices/* */
 /**
  * Compat pack: features (GENERATED — do not edit).
  * Author: Compat/packs/slices/*.js via assemble_compat_pack.mjs (C+A).
@@ -8,6 +8,8 @@
 /**
  * Compat pack slice: shared
  * Authorable (C+A). Assembled into packs/features.js — do not edit features.js.
+ * Race helpers (twdbCompatSettingOn, twdbCompatWarnDebounced, TWDB_WTK_FEATURE_GATES,
+ * twdbEnsureExternalStorageGateWrap) live in Compat/compat_gates.js (in-bundle).
  */
 
 /* twdbProfileCraftPointsExternalHookRegistered */
@@ -27,34 +29,6 @@ function twdbNotificationsMaxCountClampFromSettings() {
 	return Math.max(2, Math.min(8, x || 4))
 }
 
-/* twdbExternalStorageGateWrapped */
-let twdbExternalStorageGateWrapped = false
-
-/* twdbCompatWarnLastAt */
-let twdbCompatWarnLastAt = 0
-
-/* twdbCompatSettingOn */
-function twdbCompatSettingOn(settingId, defaultOn) {
-	if (typeof Settings === "undefined" || typeof Settings.get !== "function") {
-		return !!defaultOn
-	}
-	return !!Settings.get(settingId, defaultOn)
-}
-
-/* twdbCompatWarnDebounced */
-function twdbCompatWarnDebounced(message) {
-	const now = Date.now()
-	if (now - twdbCompatWarnLastAt < 1500) {
-		return
-	}
-	twdbCompatWarnLastAt = now
-	try {
-		new UserMessage(message, UserMessage.TYPE_INFO).show()
-	} catch (_e) {
-		/* ignore */
-	}
-}
-
 /* TWDB_TOOLKIT_PREF_GATES */
 const TWDB_TOOLKIT_PREF_GATES = [
 	{ prefKey: "ids_popup", settingId: "item_tooltip_v3", defaultOn: true },
@@ -63,13 +37,6 @@ const TWDB_TOOLKIT_PREF_GATES = [
 	{ prefKey: "fb_hits", settingId: "fortbattle_round_info", defaultOn: false },
 	{ prefKey: "fb_info", settingId: "fortbattle_total_dmg", defaultOn: false },
 	{ prefKey: "owned_forts", settingId: "owned_forts_tab", defaultOn: false },
-]
-
-/* TWDB_WTK_FEATURE_GATES */
-const TWDB_WTK_FEATURE_GATES = [
-	{ wtkKey: "BuildingProgress", settingId: "building_progress", defaultOn: true },
-	{ wtkKey: "ImprovedBuildCityhall", settingId: "improved_cityhall_tab", defaultOn: true },
-	{ wtkKey: "RemoveTownBlinkEvent", settingId: "town_forum_blink", defaultOn: false },
 ]
 
 /* twdbWestfortsUserscriptSeen */
@@ -130,35 +97,6 @@ function twdbWarnToolkitFeatureBlocked() {
 	twdbCompatWarnDebounced(
 		Language._("misc.toolkit_feature_blocked")
 	)
-}
-
-/* twdbEnsureExternalStorageGateWrap */
-function twdbEnsureExternalStorageGateWrap() {
-	if (twdbExternalStorageGateWrapped) {
-		return
-	}
-	try {
-		const origSetItem = Storage.prototype.setItem
-		Storage.prototype.setItem = function (key, value) {
-			if (typeof value === "string") {
-				if (key === "twir_features" && twdbTwirAnyFeatureGated()) {
-					value = twdbSanitizeTwirFeaturesJsonWrite(value)
-				} else if (key === "TWDS_settings" && twdbAnyClothcacheGateActive()) {
-					value = twdbSanitizeTwdsSettingsJsonWrite(value)
-				} else if (key === "TWLT" && twdbAnyEssentialsTwltGateActive()) {
-					value = twdbSanitizeTwltJsonWrite(value)
-				} else if (key === "TWBattleToolkit_preferences" && twdbAnyToolkitPrefGateActive()) {
-					value = twdbSanitizeTwToolkitPrefsJsonWrite(value)
-				} else if (key === "WTKFeaturestest" && twdbAnyWtkFeatureGateActive()) {
-					value = twdbSanitizeWtkFeaturesJsonWrite(value)
-				}
-			}
-			return origSetItem.apply(this, arguments)
-		}
-		twdbExternalStorageGateWrapped = true
-	} catch (_e) {
-		/* ignore */
-	}
 }
 
 /* twdbQuestUtilRowFeatureEnabledForMitigation */
@@ -4224,13 +4162,43 @@ function twdbMitigateTwirFbTopicUnwrap() {
 			twdsBackup !== twirInner &&
 			String(twdsBackup).indexOf("twir_renderPreBattle") !== -1
 		) {
-			if (!twdbTwirFbTopicSavedTwdsBackup) {
-				twdbTwirFbTopicSavedTwdsBackup = twdsBackup
+			// Soft-lock makes `twir_renderPreBattle ||= renderPreBattle` store our coordinator.
+			// Never write that into Clothcache's backup — blank fort window on next peel/call.
+			const innerIsCoordinator =
+				(typeof twdbFortBattleIsManagedRenderPreBattle === "function" &&
+					twdbFortBattleIsManagedRenderPreBattle(twirInner)) ||
+				(typeof twdbFortBattleRenderPreBattleCoordinator === "function" &&
+					twirInner === twdbFortBattleRenderPreBattleCoordinator) ||
+				!!(twirInner && twirInner.__twdbFortBattleRenderPreBattleCoordinator)
+			const innerSafe =
+				typeof twdbFortBattleCanUseAsBase === "function"
+					? twdbFortBattleCanUseAsBase(twirInner)
+					: !innerIsCoordinator
+			if (!innerIsCoordinator && innerSafe) {
+				if (!twdbTwirFbTopicSavedTwdsBackup) {
+					twdbTwirFbTopicSavedTwdsBackup = twdsBackup
+				}
+				FortBattleWindow.TWDS_backup_renderPreBattle = twirInner
+			} else if (
+				typeof twdbFortBattleRenderPreBattleVanilla === "function" &&
+				(typeof twdbFortBattleCanUseAsBase !== "function" ||
+					twdbFortBattleCanUseAsBase(twdbFortBattleRenderPreBattleVanilla))
+			) {
+				if (!twdbTwirFbTopicSavedTwdsBackup) {
+					twdbTwirFbTopicSavedTwdsBackup = twdsBackup
+				}
+				FortBattleWindow.TWDS_backup_renderPreBattle = twdbFortBattleRenderPreBattleVanilla
 			}
-			FortBattleWindow.TWDS_backup_renderPreBattle = twirInner
 		}
 	} catch (_e) {
 		/* ignore */
+	}
+	if (typeof twdbFortBattleRepairPoisonedPreBattleSlots === "function") {
+		try {
+			twdbFortBattleRepairPoisonedPreBattleSlots()
+		} catch (_repair) {
+			/* ignore */
+		}
 	}
 }
 
@@ -4587,6 +4555,10 @@ const TWDB_COMPAT_SCRIPTS = {
 		label: "Fort Battle Assistant & Helper",
 		url: "https://greasyfork.org/scripts/598464",
 	},
+	twfl: {
+		label: "The West Friends List",
+		url: "https://the-west-scripts.github.io/Friends-List/",
+	},
 }
 
 /* twdbIsCompatScriptPresent */
@@ -4646,6 +4618,18 @@ function twdbIsCompatScriptPresent(scriptKey) {
 					return true
 				}
 				return false
+			}
+			case "twfl": {
+				/* Diggo11 The West Friends List — TheWestApi.register("fList", …). */
+				if (typeof TheWestApi === "undefined" || typeof TheWestApi.checkRegistered !== "function") {
+					return false
+				}
+				try {
+					TheWestApi.checkRegistered("fList")
+					return false
+				} catch (_e) {
+					return true
+				}
 			}
 			default:
 				return false
@@ -4722,6 +4706,7 @@ function twdbBuildSettingConflictIndex() {
 	twdbAddSettingConflict("bank_transfer_fees", "twcalc")
 	twdbAddSettingConflict("import_westforts", "westforts")
 	twdbAddSettingConflict("map_players_alliance_hover", "fba")
+	twdbAddSettingConflict("friends_list", "twfl")
 }
 
 /* twdbEnsureTwirFeaturesStorageWrap */
@@ -8068,6 +8053,13 @@ function twdbMitigateFortbattleChatTopicExternalsBundle() {
 	}
 	twdbMitigateClothcacheFbChattopic()
 	twdbMitigateTwirFbTopicUnwrap()
+	if (typeof twdbFortBattleEnsureBackupSlotGuards === "function") {
+		try {
+			twdbFortBattleEnsureBackupSlotGuards()
+		} catch (_g) {
+			/* ignore */
+		}
+	}
 	if (typeof twdbFortBattleRefreshRenderPreBattleChain === "function") {
 		twdbFortBattleRefreshRenderPreBattleChain()
 	}
@@ -8077,6 +8069,16 @@ function twdbMitigateFortbattleChatTopicExternalsBundle() {
 			window.TWDS.registerStartFunc(function () {
 				twdbMitigateClothcacheFbChattopic()
 				twdbMitigateTwirFbTopicUnwrap()
+				if (typeof twdbFortBattleEnsureBackupSlotGuards === "function") {
+					try {
+						twdbFortBattleEnsureBackupSlotGuards()
+					} catch (_g2) {
+						/* ignore */
+					}
+				}
+				if (typeof twdbFortBattleRefreshRenderPreBattleChain === "function") {
+					twdbFortBattleRefreshRenderPreBattleChain()
+				}
 			})
 		} catch (_e) {
 			twdbFortbattleChatTopicMitigationHookRegistered = false
@@ -8085,6 +8087,13 @@ function twdbMitigateFortbattleChatTopicExternalsBundle() {
 	const run = function () {
 		twdbMitigateClothcacheFbChattopic()
 		twdbMitigateTwirFbTopicUnwrap()
+		if (typeof twdbFortBattleEnsureBackupSlotGuards === "function") {
+			try {
+				twdbFortBattleEnsureBackupSlotGuards()
+			} catch (_g3) {
+				/* ignore */
+			}
+		}
 		if (typeof twdbFortBattleRefreshRenderPreBattleChain === "function") {
 			twdbFortBattleRefreshRenderPreBattleChain()
 		}
