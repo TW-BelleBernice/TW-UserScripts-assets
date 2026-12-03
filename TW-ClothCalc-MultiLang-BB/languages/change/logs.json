@@ -10,6 +10,49 @@
 			"version": {
 				"R": 0,
 				"M": 58,
+				"F": 4
+			},
+			"title": "CDN pin & hot tip files",
+			"changes": {
+				"feature": [
+					"CDN assets pin to a commit (or tag) instead of jsDelivr @main — no more week-long cache or purge waits.",
+					"Version check and Version Features load through a small Cloudflare worker with no-store caching.",
+					"Dev builds still embed languages and changelog for fast local testing without publish."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 3
+			},
+			"title": "Fort battle popup tips",
+			"changes": {
+				"bugfix": [
+					"Replay and pre-battle cell tips no longer list Hold Alt for more info when bonuses are already visible.",
+					"Hide-cell tip now shows the X key badge instead of a blank shortcut slot."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 2
+			},
+			"title": "Hard refresh character bar",
+			"changes": {
+				"bugfix": [
+					"Hard refresh no longer shows leftover \"sleeping\" text over the health and energy bars before icons load.",
+					"Sleep and bank buttons on the character bar no longer duplicate and stretch the wood strip after a hard refresh."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
 				"F": 1
 			},
 			"title": "Map job XP tooltip",
