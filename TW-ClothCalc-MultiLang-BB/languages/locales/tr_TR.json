@@ -14,7 +14,8 @@
 		"save": "Kaydet",
 		"preview": "Önizleme",
 		"edit": "Düzenle",
-		"search": "Ara"
+		"search": "Ara",
+		"thousands_separator": ","
 	},
 	"misc": {
 		"notes_title": "Notlar",

@@ -14,7 +14,8 @@
 		"save": "Зберегти",
 		"preview": "Попередній перегляд",
 		"edit": "Редагувати",
-		"search": "Пошук"
+		"search": "Пошук",
+		"thousands_separator": " "
 	},
 	"misc": {
 		"notes_title": "Нотатки",

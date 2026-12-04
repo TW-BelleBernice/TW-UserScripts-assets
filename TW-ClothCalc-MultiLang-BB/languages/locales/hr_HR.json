@@ -14,7 +14,8 @@
 		"save": "Spremi",
 		"preview": "Pregled",
 		"edit": "Uredi",
-		"search": "Pretraži"
+		"search": "Pretraži",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Bilješke",

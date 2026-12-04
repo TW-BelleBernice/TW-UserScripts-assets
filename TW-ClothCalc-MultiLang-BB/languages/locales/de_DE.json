@@ -14,7 +14,8 @@
 		"save": "Speichern",
 		"preview": "Vorschau",
 		"edit": "Bearbeiten",
-		"search": "Suchen"
+		"search": "Suchen",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Notizen",

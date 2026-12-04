@@ -14,7 +14,8 @@
 		"save": "Shrani",
 		"preview": "Predogled",
 		"edit": "Uredi",
-		"search": "Išči"
+		"search": "Išči",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Opombe",

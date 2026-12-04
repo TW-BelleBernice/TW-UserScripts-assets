@@ -14,7 +14,8 @@
 		"save": "Spara",
 		"preview": "Förhandsgranskning",
 		"edit": "Redigera",
-		"search": "Sök"
+		"search": "Sök",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Anteckningar",

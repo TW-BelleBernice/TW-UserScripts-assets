@@ -14,7 +14,8 @@
 		"save": "Zapisz",
 		"preview": "Podgląd",
 		"edit": "Edytuj",
-		"search": "Szukaj"
+		"search": "Szukaj",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Notatki",

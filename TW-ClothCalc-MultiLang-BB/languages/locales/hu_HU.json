@@ -14,7 +14,8 @@
 		"save": "Mentés",
 		"preview": "Előnézet",
 		"edit": "Szerkesztés",
-		"search": "Keresés"
+		"search": "Keresés",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Jegyzetek",

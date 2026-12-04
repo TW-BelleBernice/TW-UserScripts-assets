@@ -14,7 +14,8 @@
 		"save": "Salvează",
 		"preview": "Previzualizare",
 		"edit": "Editează",
-		"search": "Caută"
+		"search": "Caută",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Note",

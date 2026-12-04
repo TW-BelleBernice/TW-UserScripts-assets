@@ -14,7 +14,8 @@
 		"save": "Сохранить",
 		"preview": "Предпросмотр",
 		"edit": "Редактировать",
-		"search": "Поиск"
+		"search": "Поиск",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Заметки",

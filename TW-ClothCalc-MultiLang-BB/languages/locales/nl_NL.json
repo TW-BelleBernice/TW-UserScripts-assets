@@ -14,7 +14,8 @@
 		"save": "Opslaan",
 		"preview": "Voorbeeld",
 		"edit": "Bewerken",
-		"search": "Zoeken"
+		"search": "Zoeken",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Notities",

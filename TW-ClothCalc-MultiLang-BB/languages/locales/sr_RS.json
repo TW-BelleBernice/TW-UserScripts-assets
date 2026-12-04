@@ -14,7 +14,8 @@
 		"save": "Sačuvaj",
 		"preview": "Pregled",
 		"edit": "Uredi",
-		"search": "Pretraga"
+		"search": "Pretraga",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Beleške",

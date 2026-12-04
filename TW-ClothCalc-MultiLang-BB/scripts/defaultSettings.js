@@ -29,6 +29,7 @@ registerSetting({
 	langKey: "settings.clothcache_itemusageinfo",
 	defaultValue: false,
 	apply: "instant",
+	requires_scripts: ["clothcache"],
 })
 registerSetting({
 	id: "equip_manager_plus",
@@ -125,6 +126,13 @@ registerSetting({
 	apply: "instant",
 	groupLangKey: "settings.item_tooltip_group",
 })
+registerSetting({
+	id: "item_tooltip_up_price",
+	langKey: "settings.item_tooltip_up_price",
+	defaultValue: true,
+	apply: "instant",
+	groupLangKey: "settings.item_tooltip_group",
+})
 registerCategory("settings.category_quests")
 registerSetting({
 	id: "quest_cancel",
@@ -169,6 +177,12 @@ registerSetting({
 	id: "quest_tracker_warning",
 	langKey: "settings.quest_tracker_warning",
 	defaultValue: false,
+	apply: "instant",
+})
+registerSetting({
+	id: "quest_reward_options_grid",
+	langKey: "settings.quest_reward_options_grid",
+	defaultValue: true,
 	apply: "instant",
 })
 registerSetting({
@@ -340,6 +354,7 @@ registerSetting({
 	langKey: "settings.clothcache_recruiting_window",
 	defaultValue: false,
 	apply: "instant",
+	requires_scripts: ["clothcache"],
 })
 registerSetting({
 	id: "fortbattle_declare_reports",
@@ -438,6 +453,11 @@ registerSetting({
 	defaultValue: true,
 })
 registerSetting({
+	id: "build_clothes",
+	langKey: "settings.build_clothes",
+	defaultValue: true,
+})
+registerSetting({
 	id: "church_levels",
 	langKey: "settings.church_levels",
 	defaultValue: true,
@@ -450,6 +470,11 @@ registerSetting({
 registerSetting({
 	id: "townwindow_alliance",
 	langKey: "settings.townwindow_alliance",
+	defaultValue: true,
+})
+registerSetting({
+	id: "alliance_join_date",
+	langKey: "settings.alliance_join_date",
 	defaultValue: true,
 })
 registerSetting({
@@ -792,6 +817,11 @@ registerSetting({
 	defaultValue: true,
 })
 registerSetting({
+	id: "game_language_override",
+	langKey: "settings.game_language_override",
+	defaultValue: true,
+})
+registerSetting({
 	id: "friendslist_window_info",
 	langKey: "settings.friendslist_window_info",
 	defaultValue: true,
@@ -885,6 +915,11 @@ registerSetting({
 	id: "profile_duel_exp",
 	langKey: "settings.profile_duel_exp",
 	defaultValue: false,
+})
+registerSetting({
+	id: "sorted_player_titles",
+	langKey: "settings.sorted_player_titles",
+	defaultValue: true,
 })
 registerSetting({
 	id: "friendrequest_counter",

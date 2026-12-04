@@ -14,7 +14,8 @@
 		"save": "Gem",
 		"preview": "Forhåndsvisning",
 		"edit": "Rediger",
-		"search": "Søg"
+		"search": "Søg",
+		"thousands_separator": ","
 	},
 	"misc": {
 		"notes_title": "Noter",

@@ -14,7 +14,8 @@
 		"save": "Salvar",
 		"preview": "Pré-visualização",
 		"edit": "Editar",
-		"search": "Pesquisar"
+		"search": "Pesquisar",
+		"thousands_separator": ","
 	},
 	"misc": {
 		"notes_title": "Anotações",

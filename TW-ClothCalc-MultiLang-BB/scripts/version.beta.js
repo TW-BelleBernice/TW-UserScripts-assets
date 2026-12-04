@@ -1,7 +1,7 @@
 try {
 	const R = 0
-	const M = 58
-	const F = 4
+	const M = 71
+	const F = 0
 	TWDB.Updater.check(`${R}.${M}.${F}`)
 } catch (error) {
 	TWDB.Error.report(error, TWDB.lang._("errors.updater_check_version"))

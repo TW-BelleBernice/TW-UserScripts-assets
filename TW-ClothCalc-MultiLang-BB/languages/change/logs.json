@@ -9,13 +9,357 @@
 		{
 			"version": {
 				"R": 0,
-				"M": 58,
-				"F": 4
+				"M": 71,
+				"F": 0
+			},
+			"title": "Game language follows the script",
+			"changes": {
+				"feature": [
+					"When your script language differs from the world language, item names, set names, and matching game lines can follow the script language.",
+					"Only the selected language pack is downloaded (separate from the script's own language files)."
+				],
+				"main": [
+					"Game language packs are built from the current game cache and published under languages/game.",
+					"Locales the game does not ship are machine-translated from English instead of copying another language."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 3
+			},
+			"title": "Number separators match the game",
+			"changes": {
+				"bugfix": [
+					"Big numbers in Daily XP, market summaries, trader sell, fort battle, rankings, and related screens use the same thousand separators as the game for each language."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 2
+			},
+			"title": "Equipment manager polish",
+			"changes": {
+				"bugfix": [
+					"Equipment manager set hover keeps the item silhouette centered when the Left click tip is wider in other languages.",
+					"Opening Equipment Sets again focuses the existing Equipment manager instead of stacking another copy.",
+					"Opening Equipment Sets clears the Equipment Sets tip so it no longer floats over the manager.",
+					"Equipment manager Save no longer flashes from the full Save button to the floppy icon on open."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 1
+			},
+			"title": "Character title sort polish",
+			"changes": {
+				"bugfix": [
+					"Title list sorting ignores leftover spaces in title names, so entries like Tea drinker no longer jump to the top.",
+					"No Title stays at the top of the sorted character title list."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 0
+			},
+			"title": "Quest choice rewards grid",
+			"changes": {
+				"feature": [
+					"Quest reward choices sit in a grid of up to three per row, with \"or\" between the options.",
+					"Items packed inside one reward choice sit side by side instead of stacking.",
+					"While this is on, TWIR's quest reward layout patch stays off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 69,
+				"F": 0
+			},
+			"title": "Sorted character titles",
+			"changes": {
+				"feature": [
+					"Your character window title list is sorted A to Z instead of the game's dump order.",
+					"While this is on, TWIR's title sorting stays off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 68,
+				"F": 0
+			},
+			"title": "Work Clothes on building windows",
+			"changes": {
+				"feature": [
+					"Building windows get a Work Clothes button that finds the best items for that construction job.",
+					"While this is on, TWIR's building clothes button stays off so the two scripts do not fight."
+				],
+				"bugfix": [
+					"The Work Clothes button on building windows sits tight under the info rows, same as TWIR's layout."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 67,
+				"F": 1
+			},
+			"title": "Recruitment name filter with TWIR",
+			"changes": {
+				"bugfix": [
+					"With TW Inventory Reloaded installed, the pre-battle Recruitment tab no longer shows a second name filter beside ours."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 67,
+				"F": 0
+			},
+			"title": "Alliance join-date column",
+			"changes": {
+				"feature": [
+					"The alliance overview towns list shows how long ago each town joined, with the exact date on hover.",
+					"Join times in the alliance towns list use short units in the cell (like 9m / 9 μν.) and full words in the tooltip.",
+					"While the alliance join-date column is on, TWIR's alliance window join-date / map patch stays off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 66,
+				"F": 0
+			},
+			"title": "Cemetery KO name popups",
+			"changes": {
+				"feature": [
+					"Hovering the KO column in the fort cemetery shows the knocked-out player names in a popup.",
+					"While this is on, TWIR's cemetery KO name popups stay off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 65,
+				"F": 1
+			},
+			"title": "Skill color on item tooltips",
+			"changes": {
+				"bugfix": [
+					"Flat skill bonuses on item tooltips (like Horse head +1 Horseback Riding) show green again, same as other skills."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 65,
+				"F": 0
+			},
+			"title": "Market Map as its own window",
+			"changes": {
+				"feature": [
+					"Market Map is a button on the right bar that opens its own window, instead of a tab inside the Market.",
+					"The Market Map button sits below the Open Market button on the right bar.",
+					"Market Map has a reload button that refreshes bids and sale offers.",
+					"Mouse wheel over the Market Map collage scrolls the town list under it; the map stays put."
+				],
+				"bugfix": [
+					"Market Map uses the wide premium buy background so the window frame has no side gaps."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 64,
+				"F": 0
+			},
+			"title": "Union Pacific prices on tooltips",
+			"changes": {
+				"feature": [
+					"Item tooltips can show the current Union Pacific shop price in Bonds, Nuggets, Dollars, or Veteran Points.",
+					"A new item tooltip option turns Union Pacific prices on or off.",
+					"When Bonds and Nuggets cost the same, the tooltip uses the combined shop currency icon.",
+					"Union Pacific currency icons on tooltips stay at most 18px tall, never upscale, and sit centered with the price text.",
+					"Limited Union Pacific offer timers on tooltips show days the same way the shop does.",
+					"Union Pacific prices on tooltips use the same font size and icon spacing as the normal trader prices.",
+					"Limited Union Pacific offer timers on tooltips keep ticking while the popup is open (every minute with a day left, every second under a day)."
+				],
+				"bugfix": [
+					"Loading Union Pacific shop prices no longer crashes the game with a bad luck error when the shop request fails."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 63,
+				"F": 1
+			},
+			"title": "Settings list spacing",
+			"changes": {
+				"bugfix": [
+					"Settings rows have more space so checkboxes no longer sit on top of the line above.",
+					"Extra lines under a setting (like [Tabs …]) show as a small grey note, not a second row with a missing checkbox.",
+					"Collapsed settings groups open with spaced rows again (flex, not a tight block stack)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 63,
+				"F": 0
+			},
+			"title": "Hide settings for missing scripts",
+			"changes": {
+				"feature": [
+					"Clothcache-only settings stay hidden unless Clothcache is running.",
+					"Other settings can use the same rule for any supported script."
+				],
+				"bugfix": [
+					"Settings only shows the red Fort Battle Assistant conflict label when that userscript is actually running.",
+					"Settings only shows the red WestForts conflict label when that userscript is actually running.",
+					"Settings checkboxes line up better with their labels."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 62,
+				"F": 0
+			},
+			"title": "Quieter Version Features list",
+			"changes": {
+				"feature": [
+					"Version Features drops the FEATURE/BUGFIX/MAINTENANCE word badges and uses colored side bars instead.",
+					"A short tip explains the bar colors the first time you open the tab; dismiss it once, or hover a bar for its name."
+				],
+				"main": [
+					"Side bar colors are brighter and a bit thicker so they stay readable on the parchment background.",
+					"Version Features headers show only the version badge and title, without the word Version in front."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 61,
+				"F": 1
+			},
+			"title": "Settings label fixes",
+			"changes": {
+				"bugfix": [
+					"Multi-line setting labels keep the checkbox on the first line, with the [Tabs …] note on the next line.",
+					"Chat highlight words puts the (separate with a semicolon) hint on the next line under the text box.",
+					"Minimap short name examples (ghost, indian, center, home) sit on the next line under the checkbox.",
+					"The Scripts button setting now points at the Main menu gear icon instead of saying Esc opens that menu.",
+					"The fort battle players list setting now says players and player profiles instead of comrades and clickable names.",
+					"The Market tables setting label drops the long note in parentheses; the hover tip still explains the layout and icons."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 61,
+				"F": 0
+			},
+			"title": "Clearer Settings wording",
+			"changes": {
+				"feature": [
+					"Every Settings option shows a short hover tip that explains what it does, including hotkeys where they matter."
+				],
+				"main": [
+					"Settings labels were rewritten in plain language (English and Greek) so older players can tell what each option changes.",
+					"Settings labels use full spoken phrases again so the list is easier to read.",
+					"Greek Settings wording was tightened to one term per idea and kept close to the English length."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 60,
+				"F": 1
+			},
+			"title": "Item tooltip set bonus order",
+			"changes": {
+				"bugfix": [
+					"With the set bonus column off, Set bonus now sits right above the set piece list instead of near the bottom."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 60,
+				"F": 0
+			},
+			"title": "Map job XP and drops",
+			"changes": {
+				"bugfix": [
+					"Map job tooltips show XP and items per hour again without TWIR, by loading job details on start."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 59,
+				"F": 2
+			},
+			"channel": "dev",
+			"title": "Item tooltip set-column off layout",
+			"changes": {
+				"bugfix": [
+					"Item tooltip — set-column off (grid): still hoist set piece list above prices; park inline Set bonus after prices (not under Level reqs) with gap_lg"
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 59,
+				"F": 1
+			},
+			"title": "Fort battle popup X toggle",
+			"changes": {
+				"bugfix": [
+					"Pressing X again to show a hidden cell popup no longer pretends Alt is held and shows the terrain % tip."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 59,
+				"F": 0
 			},
 			"title": "CDN pin & hot tip files",
 			"changes": {
 				"feature": [
-					"CDN assets pin to a commit (or tag) instead of jsDelivr @main — no more week-long cache or purge waits.",
+					"CDN assets pin to a commit (or tag) instead of jsDelivr @main, so there are no more week-long cache or purge waits.",
 					"Version check and Version Features load through a small Cloudflare worker with no-store caching.",
 					"Dev builds still embed languages and changelog for fast local testing without publish."
 				]

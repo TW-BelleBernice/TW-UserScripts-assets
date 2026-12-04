@@ -14,7 +14,8 @@
 		"save": "Tallenna",
 		"preview": "Esikatselu",
 		"edit": "Muokkaa",
-		"search": "Hae"
+		"search": "Hae",
+		"thousands_separator": " "
 	},
 	"misc": {
 		"notes_title": "Muistiinpanot",

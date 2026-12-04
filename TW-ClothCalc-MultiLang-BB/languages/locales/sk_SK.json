@@ -14,7 +14,8 @@
 		"save": "Uložiť",
 		"preview": "Náhľad",
 		"edit": "Upraviť",
-		"search": "Hľadať"
+		"search": "Hľadať",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Poznámky",

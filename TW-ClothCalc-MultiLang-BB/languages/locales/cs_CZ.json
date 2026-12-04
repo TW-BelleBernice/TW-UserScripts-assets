@@ -14,7 +14,8 @@
 		"save": "Uložit",
 		"preview": "Náhled",
 		"edit": "Upravit",
-		"search": "Hledat"
+		"search": "Hledat",
+		"thousands_separator": "."
 	},
 	"misc": {
 		"notes_title": "Poznámky",

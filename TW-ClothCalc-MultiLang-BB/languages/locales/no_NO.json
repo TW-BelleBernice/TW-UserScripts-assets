@@ -14,7 +14,8 @@
 		"save": "Lagre",
 		"preview": "Forhåndsvisning",
 		"edit": "Rediger",
-		"search": "Søk"
+		"search": "Søk",
+		"thousands_separator": " "
 	},
 	"misc": {
 		"notes_title": "Notater",
