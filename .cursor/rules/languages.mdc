@@ -1,0 +1,9 @@
+---
+description: Locale scope for TW-UserScripts translation / lang work
+alwaysApply: true
+---
+
+# Languages
+
+Only work with `el_GR` and `en_DK` unless the user specifically says otherwise.
+This rule is for `TW-UserScripts*` repos only (not Minecraft / Timemod).

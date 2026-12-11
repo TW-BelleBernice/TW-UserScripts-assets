@@ -9,6 +9,358 @@
 		{
 			"version": {
 				"R": 0,
+				"M": 85,
+				"F": 0
+			},
+			"title": "Advent calendar reminder and highlight",
+			"changes": {
+				"feature": [
+					"While today's Advent calendar door is still closed, a notification icon appears so you do not forget to open it.",
+					"The icon stays after you click it and only goes away once you open a calendar door.",
+					"In the Advent calendar window, today's door gets a gold outline so it is easy to find.",
+					"When this is on, Clothcache and TWIR Advent reminders / door highlights are turned off so you do not get duplicates."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 84,
+				"F": 0
+			},
+			"title": "Multi-world login stays alive",
+			"changes": {
+				"bugfix": [
+					"Opening many worlds together no longer piles early script requests (task queue, map, forts, sleep, collector, job beans) in lockstep and trips Log out as often.",
+					"Worlds claim shared startup delay slots so tabs do not all hammer the account session at the same second.",
+					"When a world still dies, the TW-DB error log records Game session ended once (with the last request hint) instead of staying silent while the console only shows invalid session."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 83,
+				"F": 1
+			},
+			"title": "Day 5 login bonus spotlight fix",
+			"changes": {
+				"bugfix": [
+					"On day 5 of the daily login bonus, the spotlight again applies even when the dialog opens before the script finishes loading.",
+					"The extra Don't miss this label under Collect is gone; only the dim and spotlight remain."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 83,
+				"F": 0
+			},
+			"title": "Multi-world duel bar session spam",
+			"changes": {
+				"bugfix": [
+					"Opening several worlds at once no longer lets the duel motivation bar fire early Ajax on every tab in lockstep and trip Log out / invalid session.",
+					"After the game session dies, the duel bar stops retrying every second so the error log is not flooded with the same invalid session line."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 82,
+				"F": 1
+			},
+			"title": "Dev visible text scraper",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Dev tab has a Texts panel that can harvest every visible game UI string while you play.",
+					"Start it, open Market, Church, tooltips and other windows, then copy the collected texts as JSON for translation work.",
+					"The Texts harvester also reads button TextArt labels, tab names, HTML titles, job name data attributes, custom dropdowns, and text inside open windows even when rows are scrolled off-screen."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 82,
+				"F": 0
+			},
+			"title": "Set job bonuses speak your language",
+			"changes": {
+				"bugfix": [
+					"Item and set bonuses that give labor points for a job no longer keep the English job name in other languages.",
+					"Game language packs rebuild those lines from real job names, so switching language no longer shows mixed Greek or German with English leftovers.",
+					"When your script language differs from the world language, item tooltips now use that language for labor-point lines, percent bonuses, fort-battle labels, weapon types, Set bonus, and Requires.",
+					"Set-bonus lines and weapon type / Requires / Damage labels are rewritten on tooltip paint, so an English world with a Greek script language no longer leaves those lines in English.",
+					"Level requirement text on item tooltips follows the script language too when the world language differs.",
+					"Upgraded items keep the script-language name (packs often only store the base *000 id).",
+					"Job names on labor-point lines prefer the official scraped .job_names lists instead of machine translation."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 81,
+				"F": 0
+			},
+			"title": "Hide Friend online pop-ups",
+			"changes": {
+				"feature": [
+					"You can turn off the Friend online toast so friends logging in no longer flash a notice.",
+					"When this is on, the toast is skipped before it is built, so a flood of logins does not fill the notice bar.",
+					"When this is on, The West Essentials FriendsPop stays off so the two do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 80,
+				"F": 0
+			},
+			"title": "Day 5 login bonus spotlight",
+			"changes": {
+				"feature": [
+					"On day 5 of the daily login bonus, the other days fade and today stands out with a short reminder so you do not miss collecting it.",
+					"When this is on, The West Essentials MarkDaily highlight stays off so the two do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 79,
+				"F": 1
+			},
+			"title": "Hide finished achievements more reliably",
+			"changes": {
+				"bugfix": [
+					"Finished achievements stay hidden when you open the Achievements list or switch folders, without needing the spinner trick.",
+					"Clicking the same Achievements folder again shows finished ones; click once more to hide them again.",
+					"Re-clicking a main Achievements folder (for example Versus) no longer folds its subfolders; only another main folder collapses it.",
+					"Opening the Achievements tab expands General on the first load instead of leaving it folded while its list is shown.",
+					"Expanding an Achievements folder (for example Social) scrolls that folder to the top of the left list and lets you reach Events and Heroic deeds without them being cut off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 79,
+				"F": 0
+			},
+			"title": "Quest tracker, messages, and health text polish",
+			"changes": {
+				"feature": [
+					"Quest tracker tabs are no longer cut off, and there is a little space between quests.",
+					"Message filters have space between them so the labels do not run together.",
+					"Health and energy numbers use the same text shadow as the duel protection bar when that feature is on."
+				],
+				"bugfix": [
+					"The Read all telegrams button grows with longer labels so Greek (and other) text is no longer cut off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 78,
+				"F": 0
+			},
+			"title": "Version Features color legend again",
+			"changes": {
+				"feature": [
+					"If you close the Version Features color tip, Show color legend brings the FEATURE / BUGFIX / MAINTENANCE / DEV key back."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 77,
+				"F": 0
+			},
+			"title": "Advent calendar in Chest Analyzer",
+			"changes": {
+				"feature": [
+					"Opening Advent calendar doors now counts rewards in the Chest Analyzer under Advent calendar, split into on time, too early, and too late."
+				],
+				"bugfix": [
+					"Advent door rewards no longer disappear from the event view after the first open (tiers stay in sync with the recorded items)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 76,
+				"F": 0
+			},
+			"title": "Slimmer compatibility and next-action code",
+			"changes": {
+				"main": [
+					"Shared helpers cut repeated Clothcache, TWIR, and Essentials conflict handling so the same protections use less duplicate code.",
+					"Next-action source icons and free-spin rows share one table-driven path instead of copy-pasted twins.",
+					"Item tooltip modifier keys reuse the same input helpers as fort battle popups."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 75,
+				"F": 2
+			},
+			"title": "Multi-world login session errors",			"changes": {
+				"bugfix": [
+					"Logging into several worlds at once (for example Arizona, Colorado, Briscoe, Juarez) no longer piles startup requests on top of each other and trips Log out / invalid session as often.",
+					"Each world waits a different delay before early Ajax and ranking warmup so tabs do not hit the shared account session in lockstep.",
+					"When the game session dies, the Friends tab no longer writes a useless Failed to add error entry.",
+					"The error log now keeps the real message for string throws such as invalid session.",
+					"Outbound script links always use http or https, so a local file install no longer builds file links that Firefox blocks."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 75,
+				"F": 1
+			},
+			"title": "Daily experience day list cleanup",
+			"changes": {
+				"bugfix": [
+					"Closing the Daily experience window also closes its open day list so the dates do not stay on the map."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 75,
+				"F": 0
+			},
+			"title": "Login no longer kicks you out",
+			"changes": {
+				"bugfix": [
+					"Logging in with the script on no longer sometimes shows Log out with An unexpected error occurred and freezes the game on invalid session.",
+					"Startup ranking and early status requests wait until the game session is ready, and rankings load in smaller pages instead of one huge request."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 74,
+				"F": 1
+			},
+			"title": "Script language for game item names",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"In the development build, you can use your script language for game item names, set names, and matching game text when it differs from the world language.",
+					"The option is under Miscellaneous. It does not change your Account language, and needs a published language pack on the CDN."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 74,
+				"F": 0
+			},
+			"title": "Quest tracker stays normal width",
+			"changes": {
+				"bugfix": [
+					"The quest tracker no longer picks up the chat-window drag behavior from scrollable tabs, which could stretch it into a thin bar with the resize handle far to the right."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 73,
+				"F": 1
+			},
+			"title": "Error log notes long page freezes",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"When the game tab freezes for a few seconds, the development build adds a note to the error log after it recovers, with clues such as language override, ClothCache, and recent boot steps.",
+					"You can turn freeze logging off under Miscellaneous."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 73,
+				"F": 0
+			},
+			"title": "Common buttons use script language again",
+			"changes": {
+				"feature": [
+					"OK, Cancel, Yes, No, and Save buttons follow the script language files again instead of the game's built-in button words.",
+					"Shared game labels such as item types, market bidder titles, equip actions, and fort class names now come from the script language files instead of scraping the game scripts."
+				],
+				"main": [
+					"Removed the game-script locale scraper."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 72,
+				"F": 1
+			},
+			"title": "Dev embeds English and Greek language files",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"The development build includes English and Greek script language files and game language packs so those can be tested without publishing first.",
+					"Other languages still load from the CDN when you switch to them in the development build."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 72,
+				"F": 0
+			},
+			"title": "Safer full game language packs",
+			"changes": {
+				"feature": [
+					"Game language packs now also cover skill names, skill descriptions, inventory category names, employer names, and weekday names where the game stores them as safe language data.",
+					"Locales the game does not ship now get those extra game texts in their own language packs too.",
+					"Argentine and Mexican Spanish game packs are machine-translated from English instead of copying Spain Spanish."
+				],
+				"main": [
+					"Game language packs now only use vetted language data from the game cache instead of broad raw string scraping.",
+					"Pack validation now rejects broken tag text and code fragments before they can leak into tooltips or other game screens."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 71,
+				"F": 1
+			},
+			"title": "Current equipment tooltip label",
+			"changes": {
+				"bugfix": [
+					"Item tooltips no longer show stray text like ,display: above the Current equipment line on worn gear."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
 				"M": 71,
 				"F": 0
 			},

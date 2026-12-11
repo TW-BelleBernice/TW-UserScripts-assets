@@ -39,6 +39,9 @@
 		"other": "Other",
 		"offline": "While offline"
 	},
+	"advent_calendar": {
+		"notibar_tooltip": "You can open today's Advent calendar door"
+	},
 	"misc": {
 		"notes_title": "Notes",
 		"notes_alarm_title": "Alarm clock",
@@ -196,6 +199,10 @@
 	"settings": {
 		"daily_exp": "Track the experience you gained today, split by where it came from",
 		"daily_exp_help": "Tracks experience you gained today from jobs, the church, duels, NPCs, and bonuses.",
+		"mark_login_bonus": "Make the day 5 login bonus stand out so you do not miss collecting it",
+		"mark_login_bonus_help": "On day 5 of the daily login bonus, dims the other days and highlights today so the big reward is harder to miss.",
+		"advent_calendar": "Remind you about the Advent calendar and highlight today's door",
+		"advent_calendar_help": "Shows a notification icon while today's Advent door is still closed, and draws a gold outline around today's door in the calendar. The icon stays after you click it until you open a door.",
 		"save_to_reload": "Clicking \"Ok\" will automatically reload the page to apply your changes.",
 		"save_global": "Make settings global (all worlds)",
 		"save_global_hint": "Analyzer data and other data for the specific world are not transferred.",
@@ -461,6 +468,8 @@
 		"shop_sale_off_help": "Removes the SALE notice that sits under the Saloon button.",
 		"notifications_max_count": "Choose how many notice icons the main bar may show at once (2-8)",
 		"notifications_max_count_help": "How many icons the main notice bar (Saloon and the like) may show at once. From 2 to 8.",
+		"hide_friend_online_popups": "Hide the Friend online pop-ups",
+		"hide_friend_online_popups_help": "Stops the toast that says a friend came online. Friends still show as online in chat and on the Friends list.",
 		"exp_bar": "Show the numbers on the experience bar, not only how full it is",
 		"exp_bar_help": "The experience bar shows the actual numbers, not only the fill. Thanks to Leones, Slygoxx, and Belle Bernice.",
 		"event_counter": "Move the event counter on a large screen so it does not cover other buttons",
@@ -509,6 +518,8 @@
 		"move_avatar_notibar_help": "Moves your portrait and the notice bar toward the window edges. The Saloon button stays on the left.",
 		"category_messages_tabs": "Telegram/Reports tabs",
 		"category_misc": "Miscellaneous",
+		"misc_freeze_watch": "Log long page freezes in the script error log",
+		"misc_freeze_watch_help": "Development build only. When the game tab locks up for a few seconds, a note is added to the TW-DB error log after it recovers, with clues about what was running. Turn this off if you do not want those notices.",
 		"misc_analytics": "Count which features you use on this browser, without naming your character",
 		"misc_analytics_help": "Development build only. Counts which features you use and keeps that on this browser. Remote counters are optional. The count does not name your character.",
 		"misc_analytics_copy": "Copy dump",
@@ -663,7 +674,8 @@
 		"reload_after_install": "Reload the game after installation.",
 		"version_label": "Version",
 		"changelog_type_hint": "Color bars mark the change type:",
-		"changelog_type_hint_hover": "Hover a bar for its name."
+		"changelog_type_hint_hover": "Hover a bar for its name.",
+		"changelog_type_hint_show": "Show color legend"
 	},
 	"friends_list": {
 		"tab_title": "Friends",
@@ -811,6 +823,8 @@
 		"offerstat_line_counts": "$entries$ entries. $num_won$ won, $num_active$ active.",
 		"reminder_late": "Reminder is late, the auction has ended.",
 		"bidder_bid": "Bid",
+		"bidder_title_purchase": "Purchase item at auction",
+		"bidder_title_sell": "Sell item at auction",
 		"bidder_hint": "Type how many pieces you want, or a dollar budget. Bid the cheapest offers of this item, one after another, until you hit the dollar limit.",
 		"bidder_pieces": "pieces",
 		"bidder_for": "for",
@@ -961,6 +975,11 @@
 		"chest_event_unknown": "Event #$id$",
 		"chest_event_wof_id": "Travelling fair / WoF #$id$",
 		"chest_event_advent": "Advent calendar",
+		"chest_advent_doors_summary": "Doors opened: $total$",
+		"chest_advent_tier_all": "All rewards",
+		"chest_advent_tier_correct": "On time",
+		"chest_advent_tier_early": "Too early",
+		"chest_advent_tier_late": "Too late",
 		"chest_event_fair": "Travelling fair",
 		"chest_event_valentine": "Valentine's Day",
 		"chest_event_easter": "Easter Showdown",

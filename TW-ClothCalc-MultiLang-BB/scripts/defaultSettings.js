@@ -817,11 +817,6 @@ registerSetting({
 	defaultValue: true,
 })
 registerSetting({
-	id: "game_language_override",
-	langKey: "settings.game_language_override",
-	defaultValue: true,
-})
-registerSetting({
 	id: "friendslist_window_info",
 	langKey: "settings.friendslist_window_info",
 	defaultValue: true,
@@ -875,6 +870,12 @@ registerSetting({
 	apply: "instant",
 })
 registerSetting({
+	id: "hide_friend_online_popups",
+	langKey: "settings.hide_friend_online_popups",
+	defaultValue: false,
+	apply: "instant",
+})
+registerSetting({
 	id: "exp_bar",
 	langKey: "settings.exp_bar",
 	defaultValue: true,
@@ -883,6 +884,18 @@ registerSetting({
 	id: "daily_exp",
 	langKey: "settings.daily_exp",
 	defaultValue: false,
+})
+registerSetting({
+	id: "mark_login_bonus",
+	langKey: "settings.mark_login_bonus",
+	defaultValue: true,
+	apply: "instant",
+})
+registerSetting({
+	id: "advent_calendar",
+	langKey: "settings.advent_calendar",
+	defaultValue: true,
+	apply: "instant",
 })
 registerSetting({
 	id: "custom_event_counter",

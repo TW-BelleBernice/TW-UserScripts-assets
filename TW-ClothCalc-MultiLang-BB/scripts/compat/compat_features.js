@@ -1,4 +1,4 @@
-/* twdb compat pack "features" generated 2026-12-04T22:13:40.057Z — do not edit; from Compat/packs/slices/* */
+/* twdb compat pack "features" generated 2026-12-11T14:15:47.813Z — do not edit; from Compat/packs/slices/* */
 /**
  * Compat pack: features (GENERATED — do not edit).
  * Author: Compat/packs/slices/*.js via assemble_compat_pack.mjs (C+A).
@@ -17,9 +17,6 @@ let twdbProfileCraftPointsExternalHookRegistered = false
 
 /* twdbFortbattleChatTopicMitigationHookRegistered */
 let twdbFortbattleChatTopicMitigationHookRegistered = false
-
-/* twdbFortbattlePopupMitigationHookRegistered */
-let twdbFortbattlePopupMitigationHookRegistered = false
 
 /* twdbNotificationsMaxCountClampFromSettings */
 function twdbNotificationsMaxCountClampFromSettings() {
@@ -294,10 +291,31 @@ twdbCompatRegisterTwdsPrefSpecs([
 	{ settingId: "market_sellstat", prefKey: "market_sellstat", missingDefault: true, forceValue: false, ourDefaultOn: false, syncName: "twdbSyncClothcacheMarketSellstat" },
 	{ settingId: "wof_rewards_count", prefKey: "misc_wof_showcount", missingDefault: false, forceValue: false, ourDefaultOn: false, schedule: "twds_retries", syncName: "twdbSyncClothcacheWofRewardsCount", afterForce: function () { if (typeof $ !== "undefined") { $(".TWDS_wof_count").remove() } } },
 	{ settingId: "wof_nuggets_off", prefKey: "misc_avoid_nuggets", missingDefault: false, forceValue: false, ourDefaultOn: false, schedule: "twds_retries", syncName: "twdbSyncClothcacheAvoidNuggets", afterForce: function () { if (typeof changeWofNuggets === "function") { changeWofNuggets() } } },
+	{
+		settingId: "advent_calendar",
+		prefKey: "misc_adventcalendar",
+		missingDefault: true,
+		forceValue: false,
+		ourDefaultOn: true,
+		schedule: "twds_retries",
+		syncName: "twdbSyncClothcacheAdventCalendar",
+		afterForce: function () {
+			try {
+				const old = document.querySelector("#ui_notibar .TWDS_notibar_item_12700000")
+				if (old) {
+					old.dataset.obsolete = "1"
+					if (typeof $ !== "undefined") {
+						$(old).trigger("click")
+					} else {
+						old.remove()
+					}
+				}
+			} catch (_e) {
+				/* ignore */
+			}
+		},
+	},
 ])
-
-/* twdbMiniChatTabsTwdsHookRegistered */
-let twdbMiniChatTabsTwdsHookRegistered = false
 
 /* twdbMitigateClothcacheMiniChatTabs */
 function twdbMitigateClothcacheMiniChatTabs() {
@@ -318,19 +336,7 @@ function twdbMitigateClothcacheMiniChatTabs() {
 		}
 	}
 	clearTabsOnclick()
-	if (!twdbMiniChatTabsTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbMiniChatTabsTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(clearTabsOnclick)
-		} catch (_e) {
-			twdbMiniChatTabsTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(clearTabsOnclick, 0)
-	window.setTimeout(clearTabsOnclick, 100)
-	window.setTimeout(clearTabsOnclick, 500)
-	window.setTimeout(clearTabsOnclick, 1500)
-	window.setTimeout(clearTabsOnclick, 2500)
+	twdbCompatScheduleTwdsRetries(clearTabsOnclick, "twdbMiniChatTabsTwdsHookRegistered")
 }
 
 /* twdbMitigateClothcacheFortCharacterColorsConflicts */
@@ -529,9 +535,6 @@ for (let i = 0; i < TWDB_SLASH_CLOTHCACHE_CONFLICT_IDS.length; i++) {
 	twdbRegisterExternalMitigation(TWDB_SLASH_CLOTHCACHE_CONFLICT_IDS[i], twdbMitigationSlashClothcacheBundle)
 }
 
-/* twdbFriendreqClothcacheTwdsHookRegistered */
-let twdbFriendreqClothcacheTwdsHookRegistered = false
-
 /* twdbClothcacheFriendreqPrefCaptured */
 let twdbClothcacheFriendreqPrefCaptured = false
 
@@ -590,19 +593,7 @@ function twdbMitigateClothcacheFriendrequestCounter() {
 		}
 	}
 	run()
-	if (!twdbFriendreqClothcacheTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbFriendreqClothcacheTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbFriendreqClothcacheTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbFriendreqClothcacheTwdsHookRegistered")
 }
 
 /* twdbRestoreClothcacheFriendrequestCounter */
@@ -669,9 +660,6 @@ twdbRegisterExternalMitigation("minimap_nearest_job_center", twdbMitigateClothca
 /* twdbRegisterExternalMitigation(friendrequest_counter) */
 twdbRegisterExternalMitigation("friendrequest_counter", twdbMitigateClothcacheFriendrequestCounter)
 
-/* twdbFriendslistClothcacheTwdsHookRegistered */
-let twdbFriendslistClothcacheTwdsHookRegistered = false
-
 /* twdbClothcacheFriendslistPrefCaptured */
 let twdbClothcacheFriendslistPrefCaptured = false
 
@@ -710,19 +698,7 @@ function twdbMitigateClothcacheFriendslistWindow() {
 		}
 	}
 	run()
-	if (!twdbFriendslistClothcacheTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbFriendslistClothcacheTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbFriendslistClothcacheTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbFriendslistClothcacheTwdsHookRegistered")
 }
 
 /* twdbRestoreClothcacheFriendslistWindow */
@@ -760,9 +736,6 @@ function twdbSyncClothcacheFriendslistWindow(oursEnabled) {
 
 /* twdbRegisterExternalMitigation(friendslist_window_info) */
 twdbRegisterExternalMitigation("friendslist_window_info", twdbMitigateClothcacheFriendslistWindow)
-
-/* twdbEventCurrencyTwdsHookRegistered */
-let twdbEventCurrencyTwdsHookRegistered = false
 
 /* twdbClothcacheEventCurrencyFastclickCaptured */
 let twdbClothcacheEventCurrencyFastclickCaptured = false
@@ -803,17 +776,7 @@ function twdbMitigateClothcacheEventCurrencyClickSendAll() {
 		}
 	}
 	run()
-	if (!twdbEventCurrencyTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbEventCurrencyTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbEventCurrencyTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
+	twdbCompatScheduleTwdsRetries(run, "twdbEventCurrencyTwdsHookRegistered", [0, 100, 500])
 }
 
 /* twdbRestoreClothcacheEventCurrencyClickSendAll */
@@ -846,9 +809,6 @@ function twdbSyncClothcacheEventCurrencyClickSendAll(oursEnabled) {
 
 /* twdbRegisterExternalMitigation(event_currency_click_send_all) */
 twdbRegisterExternalMitigation("event_currency_click_send_all", twdbMitigateClothcacheEventCurrencyClickSendAll)
-
-/* twdbClothcacheTaskqueueFaviconTwdsHookRegistered */
-let twdbClothcacheTaskqueueFaviconTwdsHookRegistered = false
 
 /* twdbClothcacheTaskqueueFaviconPrefsCaptured */
 let twdbClothcacheTaskqueueFaviconPrefsCaptured = false
@@ -968,23 +928,7 @@ function twdbMitigateClothcacheTaskqueueFavicon() {
 		}
 	}
 	run()
-	if (
-		!twdbClothcacheTaskqueueFaviconTwdsHookRegistered &&
-		window.TWDS &&
-		typeof window.TWDS.registerStartFunc === "function"
-	) {
-		twdbClothcacheTaskqueueFaviconTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbClothcacheTaskqueueFaviconTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbClothcacheTaskqueueFaviconTwdsHookRegistered")
 }
 
 /* twdbRestoreClothcacheTaskqueueFavicon */
@@ -1049,9 +993,6 @@ let twdbClothcacheTaskqueueLogsPrefCaptured = false
 /* twdbClothcacheTaskqueueLogsUserPref */
 let twdbClothcacheTaskqueueLogsUserPref = null
 
-/* twdbClothcacheTaskqueueLogsTwdsHookRegistered */
-let twdbClothcacheTaskqueueLogsTwdsHookRegistered = false
-
 /* twdbClothcacheNextactionUpdateBackup */
 let twdbClothcacheNextactionUpdateBackup = null
 
@@ -1097,23 +1038,7 @@ function twdbMitigateClothcacheTaskqueueLogs() {
 		}
 	}
 	run()
-	if (
-		!twdbClothcacheTaskqueueLogsTwdsHookRegistered &&
-		window.TWDS &&
-		typeof window.TWDS.registerStartFunc === "function"
-	) {
-		twdbClothcacheTaskqueueLogsTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbClothcacheTaskqueueLogsTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbClothcacheTaskqueueLogsTwdsHookRegistered")
 }
 
 /* twdbRestoreClothcacheTaskqueueLogs */
@@ -1396,9 +1321,6 @@ let twdbClothcacheVipendtimePrefCaptured = false
 /* twdbClothcacheVipendtimeUserPref */
 let twdbClothcacheVipendtimeUserPref = null
 
-/* twdbVipendtimeClothcacheTwdsHookRegistered */
-let twdbVipendtimeClothcacheTwdsHookRegistered = false
-
 /* twdbVipendtimeClothcacheGuardIntervalId */
 let twdbVipendtimeClothcacheGuardIntervalId = 0
 
@@ -1445,19 +1367,7 @@ function twdbMitigateClothcacheVipendtimeShow() {
 		}
 	}
 	run()
-	if (!twdbVipendtimeClothcacheTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbVipendtimeClothcacheTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbVipendtimeClothcacheTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbVipendtimeClothcacheTwdsHookRegistered")
 	if (!twdbVipendtimeClothcacheGuardIntervalId) {
 		twdbVipendtimeClothcacheGuardIntervalId = window.setInterval(run, 5000)
 	}
@@ -1800,9 +1710,6 @@ function twdbRestoreClothcacheFortbattleBetterControlButtons() {
 	twdbClothcacheFortbattleBetterCtrlUserPref = null
 }
 
-/* twdbFortbattleBetterCtrlTwdsHookRegistered */
-let twdbFortbattleBetterCtrlTwdsHookRegistered = false
-
 /* twdbMitigateClothcacheFortbattleBetterControlButtonsBundle */
 function twdbMitigateClothcacheFortbattleBetterControlButtonsBundle() {
 	if (!Settings.get("fortbattle_better_control_buttons", true)) {
@@ -1812,30 +1719,13 @@ function twdbMitigateClothcacheFortbattleBetterControlButtonsBundle() {
 	if (typeof twdbApplyFortbattleBetterControlButtonsPatch === "function") {
 		twdbApplyFortbattleBetterControlButtonsPatch()
 	}
-	if (!twdbFortbattleBetterCtrlTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbFortbattleBetterCtrlTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(function () {
-				twdbMitigateClothcacheFortbattleBetterControlButtons()
-				if (typeof twdbApplyFortbattleBetterControlButtonsPatch === "function") {
-					twdbApplyFortbattleBetterControlButtonsPatch()
-				}
-			})
-		} catch (_e) {
-			twdbFortbattleBetterCtrlTwdsHookRegistered = false
-		}
-	}
 	const run = function () {
 		twdbMitigateClothcacheFortbattleBetterControlButtons()
 		if (typeof twdbApplyFortbattleBetterControlButtonsPatch === "function") {
 			twdbApplyFortbattleBetterControlButtonsPatch()
 		}
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbFortbattleBetterCtrlTwdsHookRegistered")
 }
 
 /* twdbSyncClothcacheFortbattleBetterControlButtons */
@@ -1856,9 +1746,6 @@ twdbRegisterExternalMitigation(
 	twdbMitigateClothcacheFortbattleBetterControlButtonsBundle
 )
 
-/* twdbNotificationsMaxCountClothcacheTwdsHookRegistered */
-let twdbNotificationsMaxCountClothcacheTwdsHookRegistered = false
-
 /* twdbMitigateClothcacheNotificationsMaxCount */
 function twdbMitigateClothcacheNotificationsMaxCount() {
 	const run = function () {
@@ -1876,23 +1763,7 @@ function twdbMitigateClothcacheNotificationsMaxCount() {
 		}
 	}
 	run()
-	if (
-		!twdbNotificationsMaxCountClothcacheTwdsHookRegistered &&
-		window.TWDS &&
-		typeof window.TWDS.registerStartFunc === "function"
-	) {
-		twdbNotificationsMaxCountClothcacheTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbNotificationsMaxCountClothcacheTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbNotificationsMaxCountClothcacheTwdsHookRegistered")
 }
 
 /* twdbRegisterExternalMitigation(notifications_max_count) */
@@ -2636,9 +2507,6 @@ function twdbUnwrapExternalItemPopupLayers() {
 	}
 }
 
-/* twdbClothcacheItemPopupTwdsHookRegistered */
-let twdbClothcacheItemPopupTwdsHookRegistered = false
-
 /* twdbClothcacheItemPopupPrefCaptured */
 let twdbClothcacheItemPopupPrefCaptured = false
 
@@ -2694,20 +2562,7 @@ function twdbMitigateClothcacheItemPopup() {
 		}
 	}
 	run()
-	if (!twdbClothcacheItemPopupTwdsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbClothcacheItemPopupTwdsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbClothcacheItemPopupTwdsHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
-	window.setTimeout(run, 3500)
+	twdbCompatScheduleTwdsRetries(run, "twdbClothcacheItemPopupTwdsHookRegistered", [0, 100, 500, 1500, 2500, 3500])
 }
 
 /* twdbRestoreClothcacheItemPopup */
@@ -3021,9 +2876,6 @@ twdbRegisterExternalMitigation("job_queue_bar_offset", twdbMitigateEssentialsPor
 /* twdbRegisterExternalMitigation(userscripts_menubar) */
 twdbRegisterExternalMitigation("userscripts_menubar", twdbMitigateEssentialsPortedFeaturesBundle)
 
-/* twdbClothcacheItemusageDomHookRegistered */
-let twdbClothcacheItemusageDomHookRegistered = false
-
 /* twdbClothcacheItemusageEventsBound */
 let twdbClothcacheItemusageEventsBound = false
 
@@ -3083,6 +2935,13 @@ function twdbEnsureClothcacheItemusageDomObserver() {
 		if (!twdbClothcacheItemusageSettingOn()) {
 			return
 		}
+		try {
+			if (typeof FreezeWatch !== "undefined" && FreezeWatch.mark && mutations.length > 20) {
+				FreezeWatch.mark("clothcache_itemusage_mo")
+			}
+		} catch (_eMark) {
+			/* ignore */
+		}
 		for (let m = 0; m < mutations.length; m++) {
 			const added = mutations[m].addedNodes
 			for (let i = 0; i < added.length; i++) {
@@ -3141,19 +3000,7 @@ function twdbSuppressClothcacheItemusageinfo() {
 			twdbClothcacheItemusageEventsBound = false
 		}
 	}
-	if (!twdbClothcacheItemusageDomHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbClothcacheItemusageDomHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbClothcacheItemusageDomHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbClothcacheItemusageDomHookRegistered")
 }
 
 /* twdbSyncClothcacheItemusageinfo */
@@ -3174,9 +3021,6 @@ let twdbClothcacheRecruitLoaderSafe = false
 
 /* twdbClothcacheRecruitOpenWrapInstalled */
 let twdbClothcacheRecruitOpenWrapInstalled = false
-
-/* twdbClothcacheRecruitHookRegistered */
-let twdbClothcacheRecruitHookRegistered = false
 
 /* twdbClothcacheRecruitHideLoader */
 function twdbClothcacheRecruitHideLoader() {
@@ -3316,19 +3160,7 @@ function twdbSuppressClothcacheRecruitingWindow() {
 		twdbPeelClothcacheRecruitingWindowLinks()
 	}
 	run()
-	if (!twdbClothcacheRecruitHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbClothcacheRecruitHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbClothcacheRecruitHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbClothcacheRecruitHookRegistered")
 }
 
 /* twdbAllowClothcacheRecruitingWindow */
@@ -3339,19 +3171,7 @@ function twdbAllowClothcacheRecruitingWindow() {
 		twdbEnsureClothcacheRecruitInfoAreaGate()
 	}
 	run()
-	if (!twdbClothcacheRecruitHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbClothcacheRecruitHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbClothcacheRecruitHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbClothcacheRecruitHookRegistered")
 }
 
 /* twdbSyncClothcacheRecruitingWindow */
@@ -3365,9 +3185,6 @@ function twdbSyncClothcacheRecruitingWindow(disableOn) {
 
 /* twdbRegisterExternalMitigation(clothcache_recruiting_window) */
 twdbRegisterExternalMitigation("clothcache_recruiting_window", twdbSuppressClothcacheRecruitingWindow)
-
-/* twdbTelegramBbCodesClothcacheHeadPeelHookRegistered */
-let twdbTelegramBbCodesClothcacheHeadPeelHookRegistered = false
 
 /* twdbTelegramHeadLayoutClothcachePeelOn */
 function twdbTelegramHeadLayoutClothcachePeelOn() {
@@ -3491,22 +3308,7 @@ function twdbMitigateClothcacheTelegramHeadForTelegramBb() {
 		twdbEnsureClothcacheInsertStylesTelegramStrip()
 	}
 	run()
-	if (
-		!twdbTelegramBbCodesClothcacheHeadPeelHookRegistered &&
-		window.TWDS &&
-		typeof window.TWDS.registerStartFunc === "function"
-	) {
-		twdbTelegramBbCodesClothcacheHeadPeelHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbTelegramBbCodesClothcacheHeadPeelHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
+	twdbCompatScheduleTwdsRetries(run, "twdbTelegramBbCodesClothcacheHeadPeelHookRegistered", [0, 100, 500, 1500])
 }
 
 /* twdbSyncTelegramBbCodesClothcacheHeadPeel */
@@ -3747,9 +3549,6 @@ function twdbMitigateClothcacheShopSearchOverlap() {
 	twdbNoopClothcacheOpenwindow("TWDS.shopsearch.openwindow")
 }
 
-/* twdbClothcacheExtrasOverlapHookRegistered */
-let twdbClothcacheExtrasOverlapHookRegistered = false
-
 /* twdbRunAllClothcacheExtrasOverlapMitigations */
 function twdbRunAllClothcacheExtrasOverlapMitigations() {
 	twdbMitigateClothcacheCollectionsOverlap()
@@ -3760,19 +3559,7 @@ function twdbRunAllClothcacheExtrasOverlapMitigations() {
 /* twdbScheduleClothcacheExtrasOverlapMitigations */
 function twdbScheduleClothcacheExtrasOverlapMitigations() {
 	twdbRunAllClothcacheExtrasOverlapMitigations()
-	if (!twdbClothcacheExtrasOverlapHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbClothcacheExtrasOverlapHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(twdbRunAllClothcacheExtrasOverlapMitigations)
-		} catch (_e) {
-			twdbClothcacheExtrasOverlapHookRegistered = false
-		}
-	}
-	window.setTimeout(twdbRunAllClothcacheExtrasOverlapMitigations, 0)
-	window.setTimeout(twdbRunAllClothcacheExtrasOverlapMitigations, 100)
-	window.setTimeout(twdbRunAllClothcacheExtrasOverlapMitigations, 500)
-	window.setTimeout(twdbRunAllClothcacheExtrasOverlapMitigations, 1500)
-	window.setTimeout(twdbRunAllClothcacheExtrasOverlapMitigations, 2500)
+	twdbCompatScheduleTwdsRetries(twdbRunAllClothcacheExtrasOverlapMitigations, "twdbClothcacheExtrasOverlapHookRegistered")
 }
 
 /* twdbMitigateClothcacheCollectionsOverlapWithRetry */
@@ -4711,6 +4498,8 @@ function twdbBuildSettingConflictIndex() {
 	twdbAddSettingConflict("build_clothes", "twir")
 	twdbAddSettingConflict("sorted_player_titles", "twir")
 	twdbAddSettingConflict("quest_reward_options_grid", "twir")
+	twdbAddSettingConflict("advent_calendar", "twir")
+	twdbAddSettingConflict("advent_calendar", "clothcache")
 	// fortbattle_popup also peels Clothcache cell popup (separate from fortbattle_popup_move gate)
 	twdbAddSettingConflict("fortbattle_popup", "clothcache")
 	twdbAddSettingConflict("fortbattle_player_icons", "twfbt")
@@ -5040,12 +4829,6 @@ function twdbMitigateSmartSpeedSetExternals() {
 	twdbMitigateTwirGatedFeature("smart_speed_set")
 }
 
-/* twdbTwirEnhancedCemeteryInitBackup */
-let twdbTwirEnhancedCemeteryInitBackup = null
-
-/* twdbTwirEnhancedCemeteryRetryTimer */
-let twdbTwirEnhancedCemeteryRetryTimer = null
-
 /** TWIR EnhancedCemeteryWindow stamps mass-message footer into showStatUpdateTable. */
 function twdbTwirEnhancedCemeterySrcLooksPatched(src) {
 	return (
@@ -5091,98 +4874,24 @@ function twdbPeelTwirEnhancedCemetery() {
 	}
 }
 
-/* twdbMitigateTwirEnhancedCemetery */
+/* twdbMitigateTwirEnhancedCemetery (via twdbCompatRegisterTwirInitNoop) */
+const twdbMitigateTwirEnhancedCemeteryApi = twdbCompatRegisterTwirInitNoop({
+	id: "enhanced_cemetery",
+	settingId: "fortbattle_cemetery_criticals",
+	ourDefaultOn: false,
+	twirModule: "EnhancedCemeteryWindow",
+	afterNoop: twdbPeelTwirEnhancedCemetery,
+})
 function twdbMitigateTwirEnhancedCemetery() {
-	if (!Settings.get("fortbattle_cemetery_criticals", false)) {
-		return
-	}
-	const attempt = function () {
-		try {
-			if (!window.TWIR || !TWIR.EnhancedCemeteryWindow) {
-				return false
-			}
-			const initFn = TWIR.EnhancedCemeteryWindow.init
-			if (typeof initFn !== "function") {
-				return false
-			}
-			if (!twdbTwirEnhancedCemeteryInitBackup && !initFn.__twdbNooped) {
-				twdbTwirEnhancedCemeteryInitBackup = initFn
-			}
-			if (!TWIR.EnhancedCemeteryWindow.init.__twdbNooped) {
-				TWIR.EnhancedCemeteryWindow.init = function () {}
-				TWIR.EnhancedCemeteryWindow.init.__twdbNooped = true
-			}
-			twdbPeelTwirEnhancedCemetery()
-			return true
-		} catch (_e) {
-			return false
-		}
-	}
-	if (attempt()) {
-		if (twdbTwirEnhancedCemeteryRetryTimer !== null) {
-			clearInterval(twdbTwirEnhancedCemeteryRetryTimer)
-			twdbTwirEnhancedCemeteryRetryTimer = null
-		}
-		return
-	}
-	if (twdbTwirEnhancedCemeteryRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbTwirEnhancedCemeteryRetryTimer = setInterval(function () {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbTwirEnhancedCemeteryRetryTimer)
-			twdbTwirEnhancedCemeteryRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateTwirEnhancedCemeteryApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreTwirEnhancedCemetery */
 function twdbRestoreTwirEnhancedCemetery() {
-	if (twdbTwirEnhancedCemeteryRetryTimer !== null) {
-		clearInterval(twdbTwirEnhancedCemeteryRetryTimer)
-		twdbTwirEnhancedCemeteryRetryTimer = null
-	}
-	try {
-		if (
-			window.TWIR &&
-			TWIR.EnhancedCemeteryWindow &&
-			typeof twdbTwirEnhancedCemeteryInitBackup === "function"
-		) {
-			TWIR.EnhancedCemeteryWindow.init = twdbTwirEnhancedCemeteryInitBackup
-			delete TWIR.EnhancedCemeteryWindow.init.__twdbNooped
-			if (
-				Array.isArray(TWIR.loaded) &&
-				TWIR.loaded.indexOf("EnhancedCemeteryWindow") >= 0
-			) {
-				try {
-					twdbTwirEnhancedCemeteryInitBackup.call(TWIR.EnhancedCemeteryWindow)
-				} catch (_e2) {
-					/* ignore */
-				}
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbTwirEnhancedCemeteryInitBackup = null
+	return twdbMitigateTwirEnhancedCemeteryApi.restore.apply(this, arguments)
+}
+function twdbSyncTwirEnhancedCemetery() {
+	return twdbMitigateTwirEnhancedCemeteryApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncTwirEnhancedCemetery */
-function twdbSyncTwirEnhancedCemetery(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateTwirEnhancedCemetery()
-	} else {
-		twdbRestoreTwirEnhancedCemetery()
-	}
-}
-
-/* twdbTwirEnhanceAllianceWindowInitBackup */
-let twdbTwirEnhanceAllianceWindowInitBackup = null
-
-/* twdbTwirEnhanceAllianceWindowRetryTimer */
-let twdbTwirEnhanceAllianceWindowRetryTimer = null
 
 /** TWIR EnhanceAllianceWindow stamps join-date column / mass-msg / clickable map. */
 function twdbTwirEnhanceAllianceSrcLooksPatched(src) {
@@ -5249,98 +4958,24 @@ function twdbPeelTwirEnhanceAllianceWindow() {
 	}
 }
 
-/* twdbMitigateTwirEnhanceAllianceWindow */
+/* twdbMitigateTwirEnhanceAllianceWindow (via twdbCompatRegisterTwirInitNoop) */
+const twdbMitigateTwirEnhanceAllianceWindowApi = twdbCompatRegisterTwirInitNoop({
+	id: "enhance_alliance_window",
+	settingId: "alliance_join_date",
+	ourDefaultOn: true,
+	twirModule: "EnhanceAllianceWindow",
+	afterNoop: twdbPeelTwirEnhanceAllianceWindow,
+})
 function twdbMitigateTwirEnhanceAllianceWindow() {
-	if (!Settings.get("alliance_join_date", true)) {
-		return
-	}
-	const attempt = function () {
-		try {
-			if (!window.TWIR || !TWIR.EnhanceAllianceWindow) {
-				return false
-			}
-			const initFn = TWIR.EnhanceAllianceWindow.init
-			if (typeof initFn !== "function") {
-				return false
-			}
-			if (!twdbTwirEnhanceAllianceWindowInitBackup && !initFn.__twdbNooped) {
-				twdbTwirEnhanceAllianceWindowInitBackup = initFn
-			}
-			if (!TWIR.EnhanceAllianceWindow.init.__twdbNooped) {
-				TWIR.EnhanceAllianceWindow.init = function () {}
-				TWIR.EnhanceAllianceWindow.init.__twdbNooped = true
-			}
-			twdbPeelTwirEnhanceAllianceWindow()
-			return true
-		} catch (_e) {
-			return false
-		}
-	}
-	if (attempt()) {
-		if (twdbTwirEnhanceAllianceWindowRetryTimer !== null) {
-			clearInterval(twdbTwirEnhanceAllianceWindowRetryTimer)
-			twdbTwirEnhanceAllianceWindowRetryTimer = null
-		}
-		return
-	}
-	if (twdbTwirEnhanceAllianceWindowRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbTwirEnhanceAllianceWindowRetryTimer = setInterval(function () {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbTwirEnhanceAllianceWindowRetryTimer)
-			twdbTwirEnhanceAllianceWindowRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateTwirEnhanceAllianceWindowApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreTwirEnhanceAllianceWindow */
 function twdbRestoreTwirEnhanceAllianceWindow() {
-	if (twdbTwirEnhanceAllianceWindowRetryTimer !== null) {
-		clearInterval(twdbTwirEnhanceAllianceWindowRetryTimer)
-		twdbTwirEnhanceAllianceWindowRetryTimer = null
-	}
-	try {
-		if (
-			window.TWIR &&
-			TWIR.EnhanceAllianceWindow &&
-			typeof twdbTwirEnhanceAllianceWindowInitBackup === "function"
-		) {
-			TWIR.EnhanceAllianceWindow.init = twdbTwirEnhanceAllianceWindowInitBackup
-			delete TWIR.EnhanceAllianceWindow.init.__twdbNooped
-			if (
-				Array.isArray(TWIR.loaded) &&
-				TWIR.loaded.indexOf("EnhanceAllianceWindow") >= 0
-			) {
-				try {
-					twdbTwirEnhanceAllianceWindowInitBackup.call(TWIR.EnhanceAllianceWindow)
-				} catch (_e2) {
-					/* ignore */
-				}
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbTwirEnhanceAllianceWindowInitBackup = null
+	return twdbMitigateTwirEnhanceAllianceWindowApi.restore.apply(this, arguments)
+}
+function twdbSyncTwirEnhanceAllianceWindow() {
+	return twdbMitigateTwirEnhanceAllianceWindowApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncTwirEnhanceAllianceWindow */
-function twdbSyncTwirEnhanceAllianceWindow(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateTwirEnhanceAllianceWindow()
-	} else {
-		twdbRestoreTwirEnhanceAllianceWindow()
-	}
-}
-
-/* twdbTwirBestClothes4BuildInitBackup */
-let twdbTwirBestClothes4BuildInitBackup = null
-
-/* twdbTwirBestClothes4BuildRetryTimer */
-let twdbTwirBestClothes4BuildRetryTimer = null
 
 /** TWIR BestClothes4Build rewrites BuildWindow.init via toString/eval and stamps twir_bestWear. */
 function twdbTwirBestClothesSrcLooksPatched(src) {
@@ -5396,98 +5031,24 @@ function twdbPeelTwirBestClothes4Build() {
 	}
 }
 
-/* twdbMitigateTwirBestClothes4Build */
+/* twdbMitigateTwirBestClothes4Build (via twdbCompatRegisterTwirInitNoop) */
+const twdbMitigateTwirBestClothes4BuildApi = twdbCompatRegisterTwirInitNoop({
+	id: "best_clothes_4_build",
+	settingId: "build_clothes",
+	ourDefaultOn: true,
+	twirModule: "BestClothes4Build",
+	afterNoop: twdbPeelTwirBestClothes4Build,
+})
 function twdbMitigateTwirBestClothes4Build() {
-	if (!Settings.get("build_clothes", true)) {
-		return
-	}
-	const attempt = function () {
-		try {
-			if (!window.TWIR || !TWIR.BestClothes4Build) {
-				return false
-			}
-			const initFn = TWIR.BestClothes4Build.init
-			if (typeof initFn !== "function") {
-				return false
-			}
-			if (!twdbTwirBestClothes4BuildInitBackup && !initFn.__twdbNooped) {
-				twdbTwirBestClothes4BuildInitBackup = initFn
-			}
-			if (!TWIR.BestClothes4Build.init.__twdbNooped) {
-				TWIR.BestClothes4Build.init = function () {}
-				TWIR.BestClothes4Build.init.__twdbNooped = true
-			}
-			twdbPeelTwirBestClothes4Build()
-			return true
-		} catch (_e) {
-			return false
-		}
-	}
-	if (attempt()) {
-		if (twdbTwirBestClothes4BuildRetryTimer !== null) {
-			clearInterval(twdbTwirBestClothes4BuildRetryTimer)
-			twdbTwirBestClothes4BuildRetryTimer = null
-		}
-		return
-	}
-	if (twdbTwirBestClothes4BuildRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbTwirBestClothes4BuildRetryTimer = setInterval(function () {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbTwirBestClothes4BuildRetryTimer)
-			twdbTwirBestClothes4BuildRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateTwirBestClothes4BuildApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreTwirBestClothes4Build */
 function twdbRestoreTwirBestClothes4Build() {
-	if (twdbTwirBestClothes4BuildRetryTimer !== null) {
-		clearInterval(twdbTwirBestClothes4BuildRetryTimer)
-		twdbTwirBestClothes4BuildRetryTimer = null
-	}
-	try {
-		if (
-			window.TWIR &&
-			TWIR.BestClothes4Build &&
-			typeof twdbTwirBestClothes4BuildInitBackup === "function"
-		) {
-			TWIR.BestClothes4Build.init = twdbTwirBestClothes4BuildInitBackup
-			delete TWIR.BestClothes4Build.init.__twdbNooped
-			if (
-				Array.isArray(TWIR.loaded) &&
-				TWIR.loaded.indexOf("BestClothes4Build") >= 0
-			) {
-				try {
-					twdbTwirBestClothes4BuildInitBackup.call(TWIR.BestClothes4Build)
-				} catch (_e2) {
-					/* ignore */
-				}
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbTwirBestClothes4BuildInitBackup = null
+	return twdbMitigateTwirBestClothes4BuildApi.restore.apply(this, arguments)
+}
+function twdbSyncTwirBestClothes4Build() {
+	return twdbMitigateTwirBestClothes4BuildApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncTwirBestClothes4Build */
-function twdbSyncTwirBestClothes4Build(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateTwirBestClothes4Build()
-	} else {
-		twdbRestoreTwirBestClothes4Build()
-	}
-}
-
-/* twdbTwirSortedPlayerTitlesInitBackup */
-let twdbTwirSortedPlayerTitlesInitBackup = null
-
-/* twdbTwirSortedPlayerTitlesRetryTimer */
-let twdbTwirSortedPlayerTitlesRetryTimer = null
 
 /** TWIR SortedPlayerTitles wraps `_initTitleBox` and sorts guiSelect.items. */
 function twdbTwirSortedPlayerTitlesSrcLooksPatched(src) {
@@ -5575,98 +5136,24 @@ function twdbPeelTwirSortedPlayerTitles() {
 	}
 }
 
-/* twdbMitigateTwirSortedPlayerTitles */
+/* twdbMitigateTwirSortedPlayerTitles (via twdbCompatRegisterTwirInitNoop) */
+const twdbMitigateTwirSortedPlayerTitlesApi = twdbCompatRegisterTwirInitNoop({
+	id: "sorted_player_titles",
+	settingId: "sorted_player_titles",
+	ourDefaultOn: true,
+	twirModule: "SortedPlayerTitles",
+	afterNoop: twdbPeelTwirSortedPlayerTitles,
+})
 function twdbMitigateTwirSortedPlayerTitles() {
-	if (!Settings.get("sorted_player_titles", true)) {
-		return
-	}
-	const attempt = function () {
-		try {
-			if (!window.TWIR || !TWIR.SortedPlayerTitles) {
-				return false
-			}
-			const initFn = TWIR.SortedPlayerTitles.init
-			if (typeof initFn !== "function") {
-				return false
-			}
-			if (!twdbTwirSortedPlayerTitlesInitBackup && !initFn.__twdbNooped) {
-				twdbTwirSortedPlayerTitlesInitBackup = initFn
-			}
-			if (!TWIR.SortedPlayerTitles.init.__twdbNooped) {
-				TWIR.SortedPlayerTitles.init = function () {}
-				TWIR.SortedPlayerTitles.init.__twdbNooped = true
-			}
-			twdbPeelTwirSortedPlayerTitles()
-			return true
-		} catch (_e) {
-			return false
-		}
-	}
-	if (attempt()) {
-		if (twdbTwirSortedPlayerTitlesRetryTimer !== null) {
-			clearInterval(twdbTwirSortedPlayerTitlesRetryTimer)
-			twdbTwirSortedPlayerTitlesRetryTimer = null
-		}
-		return
-	}
-	if (twdbTwirSortedPlayerTitlesRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbTwirSortedPlayerTitlesRetryTimer = setInterval(function () {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbTwirSortedPlayerTitlesRetryTimer)
-			twdbTwirSortedPlayerTitlesRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateTwirSortedPlayerTitlesApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreTwirSortedPlayerTitles */
 function twdbRestoreTwirSortedPlayerTitles() {
-	if (twdbTwirSortedPlayerTitlesRetryTimer !== null) {
-		clearInterval(twdbTwirSortedPlayerTitlesRetryTimer)
-		twdbTwirSortedPlayerTitlesRetryTimer = null
-	}
-	try {
-		if (
-			window.TWIR &&
-			TWIR.SortedPlayerTitles &&
-			typeof twdbTwirSortedPlayerTitlesInitBackup === "function"
-		) {
-			TWIR.SortedPlayerTitles.init = twdbTwirSortedPlayerTitlesInitBackup
-			delete TWIR.SortedPlayerTitles.init.__twdbNooped
-			if (
-				Array.isArray(TWIR.loaded) &&
-				TWIR.loaded.indexOf("SortedPlayerTitles") >= 0
-			) {
-				try {
-					twdbTwirSortedPlayerTitlesInitBackup.call(TWIR.SortedPlayerTitles)
-				} catch (_e2) {
-					/* ignore */
-				}
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbTwirSortedPlayerTitlesInitBackup = null
+	return twdbMitigateTwirSortedPlayerTitlesApi.restore.apply(this, arguments)
+}
+function twdbSyncTwirSortedPlayerTitles() {
+	return twdbMitigateTwirSortedPlayerTitlesApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncTwirSortedPlayerTitles */
-function twdbSyncTwirSortedPlayerTitles(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateTwirSortedPlayerTitles()
-	} else {
-		twdbRestoreTwirSortedPlayerTitles()
-	}
-}
-
-/* twdbTwirFixQuestRewardsInitBackup */
-let twdbTwirFixQuestRewardsInitBackup = null
-
-/* twdbTwirFixQuestRewardsRetryTimer */
-let twdbTwirFixQuestRewardsRetryTimer = null
 
 /* twdbTwirAddCssFixQuestRewardsBackup */
 let twdbTwirAddCssFixQuestRewardsBackup = null
@@ -5738,89 +5225,115 @@ function twdbEnsureTwirAddCssFixQuestRewardsGate() {
 	}
 }
 
-/* twdbMitigateTwirFixQuestRewards */
-function twdbMitigateTwirFixQuestRewards() {
-	if (!Settings.get("quest_reward_options_grid", true)) {
-		return
-	}
-	const attempt = function () {
+/* twdbMitigateTwirFixQuestRewards (via twdbCompatRegisterTwirInitNoop) */
+const twdbMitigateTwirFixQuestRewardsApi = twdbCompatRegisterTwirInitNoop({
+	id: "fix_quest_rewards",
+	settingId: "quest_reward_options_grid",
+	ourDefaultOn: true,
+	twirModule: "FixQuestRewards",
+	afterNoop: function () {
+		twdbEnsureTwirAddCssFixQuestRewardsGate()
+		twdbStripTwirFixQuestRewardsCss()
+	},
+	beforeRestore: function () {
 		try {
-			if (!window.TWIR || !TWIR.FixQuestRewards) {
-				return false
+			if (
+				window.TWIR &&
+				TWIR.Util &&
+				typeof twdbTwirAddCssFixQuestRewardsBackup === "function" &&
+				TWIR.Util.addCss &&
+				TWIR.Util.addCss.__twdbFixQuestRewardsGate
+			) {
+				TWIR.Util.addCss = twdbTwirAddCssFixQuestRewardsBackup
 			}
-			twdbEnsureTwirAddCssFixQuestRewardsGate()
-			const initFn = TWIR.FixQuestRewards.init
-			if (typeof initFn !== "function") {
-				return false
-			}
-			if (!twdbTwirFixQuestRewardsInitBackup && !initFn.__twdbNooped) {
-				twdbTwirFixQuestRewardsInitBackup = initFn
-			}
-			if (!TWIR.FixQuestRewards.init.__twdbNooped) {
-				TWIR.FixQuestRewards.init = function () {}
-				TWIR.FixQuestRewards.init.__twdbNooped = true
-			}
-			twdbStripTwirFixQuestRewardsCss()
-			return true
-		} catch (_e) {
-			return false
+		} catch (_eCss) {
+			/* ignore */
 		}
-	}
-	if (attempt()) {
-		if (twdbTwirFixQuestRewardsRetryTimer !== null) {
-			clearInterval(twdbTwirFixQuestRewardsRetryTimer)
-			twdbTwirFixQuestRewardsRetryTimer = null
-		}
-		return
-	}
-	if (twdbTwirFixQuestRewardsRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbTwirFixQuestRewardsRetryTimer = setInterval(function () {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbTwirFixQuestRewardsRetryTimer)
-			twdbTwirFixQuestRewardsRetryTimer = null
-		}
-	}, 250)
+		twdbTwirAddCssFixQuestRewardsBackup = null
+	},
+})
+function twdbMitigateTwirFixQuestRewards() {
+	return twdbMitigateTwirFixQuestRewardsApi.mitigate.apply(this, arguments)
+}
+function twdbRestoreTwirFixQuestRewards() {
+	return twdbMitigateTwirFixQuestRewardsApi.restore.apply(this, arguments)
+}
+function twdbSyncTwirFixQuestRewards() {
+	return twdbMitigateTwirFixQuestRewardsApi.sync.apply(this, arguments)
 }
 
-/* twdbRestoreTwirFixQuestRewards */
-function twdbRestoreTwirFixQuestRewards() {
-	if (twdbTwirFixQuestRewardsRetryTimer !== null) {
-		clearInterval(twdbTwirFixQuestRewardsRetryTimer)
-		twdbTwirFixQuestRewardsRetryTimer = null
-	}
+function twdbPeelTwirHighlightAdventCalendarDoor() {
 	try {
-		if (
-			window.TWIR &&
-			TWIR.Util &&
-			typeof twdbTwirAddCssFixQuestRewardsBackup === "function" &&
-			TWIR.Util.addCss &&
-			TWIR.Util.addCss.__twdbFixQuestRewardsGate
-		) {
-			TWIR.Util.addCss = twdbTwirAddCssFixQuestRewardsBackup
+		if (typeof AdventCalendarWindow === "undefined") {
+			return
 		}
-	} catch (_eCss) {
+		if (typeof AdventCalendarWindow.twir_initContent === "function") {
+			AdventCalendarWindow.initContent = AdventCalendarWindow.twir_initContent
+			try {
+				delete AdventCalendarWindow.twir_initContent
+			} catch (_eDel) {
+				AdventCalendarWindow.twir_initContent = undefined
+			}
+		}
+		if (typeof $ !== "undefined") {
+			$(".twir_highlight_yellow").removeClass("twir_highlight_yellow")
+		}
+	} catch (_e) {
 		/* ignore */
 	}
-	twdbTwirAddCssFixQuestRewardsBackup = null
+}
+
+/* twdbMitigateTwirHighlightAdventCalendarDoor (via twdbCompatRegisterTwirInitNoop) */
+const twdbMitigateTwirHighlightAdventCalendarDoorApi = twdbCompatRegisterTwirInitNoop({
+	id: "highlight_advent_calendar_door",
+	settingId: "advent_calendar",
+	ourDefaultOn: true,
+	twirModule: "HighlightAdventCalendarDoor",
+	afterNoop: twdbPeelTwirHighlightAdventCalendarDoor,
+})
+function twdbMitigateTwirHighlightAdventCalendarDoor() {
+	return twdbMitigateTwirHighlightAdventCalendarDoorApi.mitigate.apply(this, arguments)
+}
+function twdbRestoreTwirHighlightAdventCalendarDoor() {
+	return twdbMitigateTwirHighlightAdventCalendarDoorApi.restore.apply(this, arguments)
+}
+function twdbSyncTwirHighlightAdventCalendarDoor() {
+	return twdbMitigateTwirHighlightAdventCalendarDoorApi.sync.apply(this, arguments)
+}
+
+/** Backup for TWIR.Reminder.initAdvent (advent gametip only; leave other Reminder paths alone). */
+let twdbTwirAdventReminderBackup = null
+
+function twdbStripTwirAdventReminderUi() {
 	try {
-		if (
-			window.TWIR &&
-			TWIR.FixQuestRewards &&
-			typeof twdbTwirFixQuestRewardsInitBackup === "function"
-		) {
-			TWIR.FixQuestRewards.init = twdbTwirFixQuestRewardsInitBackup
-			delete TWIR.FixQuestRewards.init.__twdbNooped
-			if (
-				Array.isArray(TWIR.loaded) &&
-				TWIR.loaded.indexOf("FixQuestRewards") >= 0
-			) {
+		const rem = window.TWIR && window.TWIR.Reminder
+		if (!rem) {
+			return
+		}
+		if (rem.calendar_t) {
+			window.clearTimeout(rem.calendar_t)
+			rem.calendar_t = null
+		}
+		const calId = 12700000
+		if (rem.itemEl && rem.itemEl[calId]) {
+			try {
+				rem.itemEl[calId].getMainDiv().remove()
+			} catch (_eRm) {
+				/* ignore */
+			}
+			delete rem.itemEl[calId]
+		}
+		if (rem.DivItemSlots && typeof $ !== "undefined") {
+			rem.DivItemSlots.children().each(function () {
+				const id = $(this).data("itemId")
+				if (Number(id) === calId) {
+					$(this).remove()
+				}
+			})
+			if (!rem.DivItemSlots.children().length && rem.GuiGametip) {
 				try {
-					twdbTwirFixQuestRewardsInitBackup.call(TWIR.FixQuestRewards)
-				} catch (_e2) {
+					rem.GuiGametip.getMainDiv().remove()
+				} catch (_eTip) {
 					/* ignore */
 				}
 			}
@@ -5828,15 +5341,67 @@ function twdbRestoreTwirFixQuestRewards() {
 	} catch (_e) {
 		/* ignore */
 	}
-	twdbTwirFixQuestRewardsInitBackup = null
 }
 
-/* twdbSyncTwirFixQuestRewards */
-function twdbSyncTwirFixQuestRewards(oursEnabled) {
+/* twdbMitigateTwirAdventReminder — noop Reminder.initAdvent only */
+function twdbMitigateTwirAdventReminder() {
+	if (!Settings.get("advent_calendar", true)) {
+		return
+	}
+	const attempt = function () {
+		try {
+			if (!window.TWIR || !window.TWIR.Reminder || typeof window.TWIR.Reminder.initAdvent !== "function") {
+				return false
+			}
+			const rem = window.TWIR.Reminder
+			if (!rem.initAdvent.__twdbNooped) {
+				if (!twdbTwirAdventReminderBackup) {
+					twdbTwirAdventReminderBackup = rem.initAdvent
+				}
+				rem.initAdvent = function () {
+					return false
+				}
+				rem.initAdvent.__twdbNooped = true
+			}
+			twdbStripTwirAdventReminderUi()
+			return true
+		} catch (_e) {
+			return false
+		}
+	}
+	twdbCompatRetryUntil(attempt, "twir_init_advent_reminder")
+}
+
+function twdbRestoreTwirAdventReminder() {
+	twdbCompatRetryUntilStop("twir_init_advent_reminder")
+	try {
+		if (window.TWIR && window.TWIR.Reminder && typeof twdbTwirAdventReminderBackup === "function") {
+			const rem = window.TWIR.Reminder
+			rem.initAdvent = twdbTwirAdventReminderBackup
+			try {
+				delete rem.initAdvent.__twdbNooped
+			} catch (_eDel) {
+				/* ignore */
+			}
+			if (Array.isArray(window.TWIR.loaded) && window.TWIR.loaded.indexOf("Reminder") >= 0) {
+				try {
+					twdbTwirAdventReminderBackup.call(rem)
+				} catch (_eRe) {
+					/* ignore */
+				}
+			}
+		}
+	} catch (_e) {
+		/* ignore */
+	}
+	twdbTwirAdventReminderBackup = null
+}
+
+function twdbSyncTwirAdventReminder(oursEnabled) {
 	if (oursEnabled) {
-		twdbMitigateTwirFixQuestRewards()
+		twdbMitigateTwirAdventReminder()
 	} else {
-		twdbRestoreTwirFixQuestRewards()
+		twdbRestoreTwirAdventReminder()
 	}
 }
 
@@ -5980,15 +5545,6 @@ function twdbEssentialsReinitFeature() {
 	}
 }
 
-/* twdbEssentialsEquipManagerPlusRetryTimer */
-let twdbEssentialsEquipManagerPlusRetryTimer = null
-
-/* twdbEssentialsEquipManagerPlusPrefCaptured */
-let twdbEssentialsEquipManagerPlusPrefCaptured = false
-
-/* twdbEssentialsEquipManagerPlusUserPref */
-let twdbEssentialsEquipManagerPlusUserPref = true
-
 /* twdbPeelEssentialsTwxHook */
 function twdbPeelEssentialsTwxHook(obj, methodName, ourBackupKey, oursMarkers) {
 	if (!obj || typeof obj[`${methodName}_twx`] !== "function") {
@@ -6112,201 +5668,46 @@ function twdbNeutralizeEssentialsEquipManagerPlusHooks() {
 	}
 }
 
-/* twdbMitigateEssentialsEquipManagerPlus */
+/* twdbMitigateEssentialsEquipManagerPlus (via twdbCompatRegisterEssentialsFeatureGate) */
+const twdbMitigateEssentialsEquipManagerPlusApi = twdbCompatRegisterEssentialsFeatureGate({
+	id: "equip_manager_plus",
+	settingId: "equip_manager_plus",
+	ourDefaultOn: true,
+	twltKey: "EquipManagerPlus",
+	afterForce: twdbNeutralizeEssentialsEquipManagerPlusHooks,
+})
 function twdbMitigateEssentialsEquipManagerPlus() {
-	if (!Settings.get("equip_manager_plus", true)) {
-		return
-	}
-	const attempt = () => {
-		const twx = window.TWX
-		if (!twx || !twx.Skript || typeof twx.Skript.updateFeat !== "function") {
-			return false
-		}
-		try {
-			twdbEnsureEssentialsMitigationGetFeatureWrap()
-			twdbEnsureEssentialsMitigationUpdateFeatWrap()
-			twdbEnsureEssentialsFeatureGuards()
-			if (typeof twx.Data !== "object" || twx.Data === null) {
-				twx.Data = {}
-			}
-			if (!twdbEssentialsEquipManagerPlusPrefCaptured) {
-				twdbEssentialsEquipManagerPlusUserPref = twdbReadTwltBool("EquipManagerPlus", true)
-				twdbEssentialsEquipManagerPlusPrefCaptured = true
-			}
-			twx.Data.EquipManagerPlus = false
-			twdbEnsureEssentialsFeatureInitGuard("EquipManagerPlus", () => Settings.get("equip_manager_plus", true))
-			twdbNeutralizeEssentialsEquipManagerPlusHooks()
-			const loaded = twx.loaded
-			if (Array.isArray(loaded) && loaded.includes("EquipManagerPlus")) {
-				const i = loaded.indexOf("EquipManagerPlus")
-				if (i !== -1) {
-					loaded.splice(i, 1)
-				}
-			}
-			twdbForceEssentialsGatedCheckboxesOff()
-		} catch (_e) {
-			/* ignore */
-		}
-		return true
-	}
-	if (attempt()) {
-		if (twdbEssentialsEquipManagerPlusRetryTimer !== null) {
-			clearInterval(twdbEssentialsEquipManagerPlusRetryTimer)
-			twdbEssentialsEquipManagerPlusRetryTimer = null
-		}
-		return
-	}
-	if (twdbEssentialsEquipManagerPlusRetryTimer !== null) {
-		return
-	}
-	let n = 0
-	twdbEssentialsEquipManagerPlusRetryTimer = setInterval(() => {
-		n++
-		if (attempt() || n >= 40) {
-			clearInterval(twdbEssentialsEquipManagerPlusRetryTimer)
-			twdbEssentialsEquipManagerPlusRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateEssentialsEquipManagerPlusApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreEssentialsEquipManagerPlus */
 function twdbRestoreEssentialsEquipManagerPlus() {
-	try {
-		const twx = window.TWX
-		if (!twx || typeof twx.Data !== "object" || twx.Data === null) {
-			twdbEssentialsEquipManagerPlusPrefCaptured = false
-			return
-		}
-		if (twdbEssentialsEquipManagerPlusPrefCaptured) {
-			twx.Data.EquipManagerPlus = twdbEssentialsEquipManagerPlusUserPref
-			if (twdbEssentialsEquipManagerPlusUserPref) {
-				twdbEssentialsReinitFeature()
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbEssentialsEquipManagerPlusPrefCaptured = false
+	return twdbMitigateEssentialsEquipManagerPlusApi.restore.apply(this, arguments)
+}
+function twdbSyncEssentialsEquipManagerPlus() {
+	return twdbMitigateEssentialsEquipManagerPlusApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncEssentialsEquipManagerPlus */
-function twdbSyncEssentialsEquipManagerPlus(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateEssentialsEquipManagerPlus()
-	} else {
-		twdbRestoreEssentialsEquipManagerPlus()
-	}
-}
 
 /* twdbRegisterExternalMitigation(equip_manager_plus) */
 twdbRegisterExternalMitigation("equip_manager_plus", twdbMitigateEssentialsEquipManagerPlus)
 
-/* twdbEssentialsJobProductsRetryTimer */
-let twdbEssentialsJobProductsRetryTimer = null
-
-/* twdbEssentialsJobProductsPrefCaptured */
-let twdbEssentialsJobProductsPrefCaptured = false
-
-/* twdbEssentialsJobProductsUserPref */
-let twdbEssentialsJobProductsUserPref = true
-
-/* twdbMitigateEssentialsJobProducts */
+/* twdbMitigateEssentialsJobProducts (via twdbCompatRegisterEssentialsFeatureGate) */
+const twdbMitigateEssentialsJobProductsApi = twdbCompatRegisterEssentialsFeatureGate({
+	id: "job_products",
+	settingId: "map_job_owned_count",
+	ourDefaultOn: true,
+	twltKey: "JobProducts",
+	afterForce: function () { const handler = window.GameMap && window.GameMap.PopupHandler; if (handler && typeof twdbReassertMapJobPopupOwnedCountHook === "function") { twdbReassertMapJobPopupOwnedCountHook() } },
+})
 function twdbMitigateEssentialsJobProducts() {
-	if (!Settings.get("map_job_owned_count", true)) {
-		return
-	}
-	const attempt = () => {
-		const twx = window.TWX
-		if (!twx || !twx.Skript || typeof twx.Skript.updateFeat !== "function") {
-			return false
-		}
-		try {
-			twdbEnsureEssentialsMitigationGetFeatureWrap()
-			twdbEnsureEssentialsMitigationUpdateFeatWrap()
-			twdbEnsureEssentialsFeatureGuards()
-			if (typeof twx.Data !== "object" || twx.Data === null) {
-				twx.Data = {}
-			}
-			if (!twdbEssentialsJobProductsPrefCaptured) {
-				twdbEssentialsJobProductsUserPref = twdbReadTwltBool("JobProducts", true)
-				twdbEssentialsJobProductsPrefCaptured = true
-			}
-			twx.Data.JobProducts = false
-			twdbEnsureEssentialsFeatureInitGuard("JobProducts", () => Settings.get("map_job_owned_count", true))
-			const loaded = twx.loaded
-			const handler = window.GameMap?.PopupHandler
-			if (Array.isArray(loaded) && loaded.includes("JobProducts")) {
-				const index = loaded.indexOf("JobProducts")
-				if (index !== -1) {
-					loaded.splice(index, 1)
-				}
-			}
-			if (handler && typeof twdbReassertMapJobPopupOwnedCountHook === "function") {
-				twdbReassertMapJobPopupOwnedCountHook()
-			}
-			twdbForceEssentialsGatedCheckboxesOff()
-		} catch (_e) {
-			/* ignore */
-		}
-		return true
-	}
-	if (attempt()) {
-		if (twdbEssentialsJobProductsRetryTimer !== null) {
-			clearInterval(twdbEssentialsJobProductsRetryTimer)
-			twdbEssentialsJobProductsRetryTimer = null
-		}
-		return
-	}
-	if (twdbEssentialsJobProductsRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbEssentialsJobProductsRetryTimer = setInterval(() => {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbEssentialsJobProductsRetryTimer)
-			twdbEssentialsJobProductsRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateEssentialsJobProductsApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreEssentialsJobProducts */
 function twdbRestoreEssentialsJobProducts() {
-	try {
-		const twx = window.TWX
-		if (!twx || typeof twx.Data !== "object" || twx.Data === null) {
-			twdbEssentialsJobProductsPrefCaptured = false
-			return
-		}
-		if (twdbEssentialsJobProductsPrefCaptured) {
-			twx.Data.JobProducts = twdbEssentialsJobProductsUserPref
-			if (twdbEssentialsJobProductsUserPref) {
-				twdbEssentialsReinitFeature()
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbEssentialsJobProductsPrefCaptured = false
+	return twdbMitigateEssentialsJobProductsApi.restore.apply(this, arguments)
+}
+function twdbSyncEssentialsJobProducts() {
+	return twdbMitigateEssentialsJobProductsApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncEssentialsJobProducts */
-function twdbSyncEssentialsJobProducts(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateEssentialsJobProducts()
-	} else {
-		twdbRestoreEssentialsJobProducts()
-	}
-}
-
-/* twdbEssentialsMarketRightsRetryTimer */
-let twdbEssentialsMarketRightsRetryTimer = null
-
-/* twdbEssentialsMarketRightsPrefCaptured */
-let twdbEssentialsMarketRightsPrefCaptured = false
-
-/* twdbEssentialsMarketRightsUserPref */
-let twdbEssentialsMarketRightsUserPref = true
 
 /* twdbNeutralizeEssentialsMarketRights */
 function twdbNeutralizeEssentialsMarketRights() {
@@ -6325,100 +5726,27 @@ function twdbNeutralizeEssentialsMarketRights() {
 	])
 }
 
-/* twdbMitigateEssentialsMarketRights */
+/* twdbMitigateEssentialsMarketRights (via twdbCompatRegisterEssentialsFeatureGate) */
+const twdbMitigateEssentialsMarketRightsApi = twdbCompatRegisterEssentialsFeatureGate({
+	id: "market_rights",
+	settingId: "improved_market",
+	ourDefaultOn: false,
+	twltKey: "MarketRights",
+	afterForce: twdbNeutralizeEssentialsMarketRights,
+})
 function twdbMitigateEssentialsMarketRights() {
-	if (!Settings.get("improved_market", false)) {
-		return
-	}
-	const attempt = () => {
-		const twx = window.TWX
-		if (!twx || !twx.Skript || typeof twx.Skript.updateFeat !== "function") {
-			return false
-		}
-		try {
-			twdbEnsureEssentialsFeatureGuards()
-			twdbEnsureEssentialsMitigationGetFeatureWrap()
-			twdbEnsureEssentialsMitigationUpdateFeatWrap()
-			if (typeof twx.Data !== "object" || twx.Data === null) {
-				twx.Data = {}
-			}
-			if (!twdbEssentialsMarketRightsPrefCaptured) {
-				twdbEssentialsMarketRightsUserPref = twdbReadTwltBool("MarketRights", true)
-				twdbEssentialsMarketRightsPrefCaptured = true
-			}
-			twx.Data.MarketRights = false
-			twdbEnsureEssentialsFeatureInitGuard("MarketRights", () => Settings.get("improved_market", false))
-			const loaded = twx.loaded
-			if (Array.isArray(loaded) && loaded.includes("MarketRights")) {
-				loaded.splice(loaded.indexOf("MarketRights"), 1)
-			}
-			twdbNeutralizeEssentialsMarketRights()
-			twdbForceEssentialsGatedCheckboxesOff()
-		} catch (_e) {
-			/* ignore */
-		}
-		return true
-	}
-	if (attempt()) {
-		if (twdbEssentialsMarketRightsRetryTimer !== null) {
-			clearInterval(twdbEssentialsMarketRightsRetryTimer)
-			twdbEssentialsMarketRightsRetryTimer = null
-		}
-		return
-	}
-	if (twdbEssentialsMarketRightsRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbEssentialsMarketRightsRetryTimer = setInterval(() => {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbEssentialsMarketRightsRetryTimer)
-			twdbEssentialsMarketRightsRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateEssentialsMarketRightsApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreEssentialsMarketRights */
 function twdbRestoreEssentialsMarketRights() {
-	try {
-		const twx = window.TWX
-		if (!twx || typeof twx.Data !== "object" || twx.Data === null) {
-			twdbEssentialsMarketRightsPrefCaptured = false
-			return
-		}
-		if (twdbEssentialsMarketRightsPrefCaptured) {
-			twx.Data.MarketRights = twdbEssentialsMarketRightsUserPref
-			if (twdbEssentialsMarketRightsUserPref) {
-				twdbEssentialsReinitFeature()
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbEssentialsMarketRightsPrefCaptured = false
+	return twdbMitigateEssentialsMarketRightsApi.restore.apply(this, arguments)
+}
+function twdbSyncEssentialsMarketRights() {
+	return twdbMitigateEssentialsMarketRightsApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncEssentialsMarketRights */
-function twdbSyncEssentialsMarketRights(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateEssentialsMarketRights()
-	} else {
-		twdbRestoreEssentialsMarketRights()
-	}
-}
 
 /* twdbRegisterExternalMitigation(improved_market) */
 twdbRegisterExternalMitigation("improved_market", twdbMitigateEssentialsMarketRights)
-
-/* twdbEssentialsMarketMessageRetryTimer */
-let twdbEssentialsMarketMessageRetryTimer = null
-
-/* twdbEssentialsMarketMessagePrefCaptured */
-let twdbEssentialsMarketMessagePrefCaptured = false
-
-/* twdbEssentialsMarketMessageUserPref */
-let twdbEssentialsMarketMessageUserPref = true
 
 /* twdbEssentialsMarketMessageListenWrapped */
 let twdbEssentialsMarketMessageListenWrapped = false
@@ -6491,90 +5819,25 @@ function twdbNeutralizeEssentialsMarketMessage() {
 	}
 }
 
-/* twdbMitigateEssentialsMarketMessage */
+/* twdbMitigateEssentialsMarketMessage (via twdbCompatRegisterEssentialsFeatureGate) */
+const twdbMitigateEssentialsMarketMessageApi = twdbCompatRegisterEssentialsFeatureGate({
+	id: "market_message",
+	settingId: "auto_deposit",
+	ourDefaultOn: false,
+	twltKey: "MarketMessage",
+	afterForce: twdbNeutralizeEssentialsMarketMessage,
+	attemptEarly: function () { twdbEnsureEssentialsMarketMessageListenWrap(); return !!(typeof EventHandler !== "undefined" && EventHandler.listen && EventHandler.listen.__twdbMarketMessageGate) },
+})
 function twdbMitigateEssentialsMarketMessage() {
-	if (!Settings.get("auto_deposit", false)) {
-		return
-	}
-	const attempt = () => {
-		const twx = window.TWX
-		if (!twx || !twx.Skript || typeof twx.Skript.updateFeat !== "function") {
-			twdbEnsureEssentialsMarketMessageListenWrap()
-			return !!(typeof EventHandler !== "undefined" && EventHandler.listen?.__twdbMarketMessageGate)
-		}
-		try {
-			twdbEnsureEssentialsFeatureGuards()
-			twdbEnsureEssentialsMitigationGetFeatureWrap()
-			twdbEnsureEssentialsMitigationUpdateFeatWrap()
-			twdbEnsureEssentialsMarketMessageListenWrap()
-			if (typeof twx.Data !== "object" || twx.Data === null) {
-				twx.Data = {}
-			}
-			if (!twdbEssentialsMarketMessagePrefCaptured) {
-				twdbEssentialsMarketMessageUserPref = twdbReadTwltBool("MarketMessage", true)
-				twdbEssentialsMarketMessagePrefCaptured = true
-			}
-			twx.Data.MarketMessage = false
-			twdbEnsureEssentialsFeatureInitGuard("MarketMessage", () => Settings.get("auto_deposit", false))
-			const loaded = twx.loaded
-			if (Array.isArray(loaded) && loaded.includes("MarketMessage")) {
-				loaded.splice(loaded.indexOf("MarketMessage"), 1)
-			}
-			twdbNeutralizeEssentialsMarketMessage()
-			twdbForceEssentialsGatedCheckboxesOff()
-		} catch (_e) {
-			/* ignore */
-		}
-		return true
-	}
-	if (attempt()) {
-		if (twdbEssentialsMarketMessageRetryTimer !== null) {
-			clearInterval(twdbEssentialsMarketMessageRetryTimer)
-			twdbEssentialsMarketMessageRetryTimer = null
-		}
-		return
-	}
-	if (twdbEssentialsMarketMessageRetryTimer !== null) {
-		return
-	}
-	let attempts = 0
-	twdbEssentialsMarketMessageRetryTimer = setInterval(() => {
-		attempts++
-		if (attempt() || attempts >= 40) {
-			clearInterval(twdbEssentialsMarketMessageRetryTimer)
-			twdbEssentialsMarketMessageRetryTimer = null
-		}
-	}, 250)
+	return twdbMitigateEssentialsMarketMessageApi.mitigate.apply(this, arguments)
 }
-
-/* twdbRestoreEssentialsMarketMessage */
 function twdbRestoreEssentialsMarketMessage() {
-	try {
-		const twx = window.TWX
-		if (!twx || typeof twx.Data !== "object" || twx.Data === null) {
-			twdbEssentialsMarketMessagePrefCaptured = false
-			return
-		}
-		if (twdbEssentialsMarketMessagePrefCaptured) {
-			twx.Data.MarketMessage = twdbEssentialsMarketMessageUserPref
-			if (twdbEssentialsMarketMessageUserPref) {
-				twdbEssentialsReinitFeature()
-			}
-		}
-	} catch (_e) {
-		/* ignore */
-	}
-	twdbEssentialsMarketMessagePrefCaptured = false
+	return twdbMitigateEssentialsMarketMessageApi.restore.apply(this, arguments)
+}
+function twdbSyncEssentialsMarketMessage() {
+	return twdbMitigateEssentialsMarketMessageApi.sync.apply(this, arguments)
 }
 
-/* twdbSyncEssentialsMarketMessage */
-function twdbSyncEssentialsMarketMessage(oursEnabled) {
-	if (oursEnabled) {
-		twdbMitigateEssentialsMarketMessage()
-	} else {
-		twdbRestoreEssentialsMarketMessage()
-	}
-}
 
 /* twdbEssentialsGateUserPrefs */
 const twdbEssentialsGateUserPrefs = Object.create(null)
@@ -6585,6 +5848,8 @@ const TWDB_ESSENTIALS_TWLT_GATES = [
 	{ twltKey: "JobProducts", settingId: "map_job_owned_count", defaultOn: true },
 	{ twltKey: "EquipManagerPlus", settingId: "equip_manager_plus", defaultOn: true },
 	{ twltKey: "AchievHide", settingId: "hide_completed_achievements", defaultOn: true },
+	{ twltKey: "MarkDaily", settingId: "mark_login_bonus", defaultOn: true },
+	{ twltKey: "FriendsPop", settingId: "hide_friend_online_popups", defaultOn: false },
 	{ twltKey: "CityTravel", settingId: "city_travel_time", defaultOn: true },
 	{ twltKey: "ChatProfessions", settingId: "chat_profession_icons", defaultOn: true },
 	{ twltKey: "QuestBookSearch", settingId: "solved_quest_search", defaultOn: true },
@@ -7072,6 +6337,8 @@ function twdbMitigateEssentialsCalcTwdb() {
 /* TWDB_ESSENTIALS_PORTED_FEATURES */
 const TWDB_ESSENTIALS_PORTED_FEATURES = [
 	["hide_completed_achievements", "AchievHide", true],
+	["mark_login_bonus", "MarkDaily", true],
+	["hide_friend_online_popups", "FriendsPop", false],
 	["city_travel_time", "CityTravel", true],
 	["chat_profession_icons", "ChatProfessions", true],
 	["solved_quest_search", "QuestBookSearch", true],
@@ -7205,10 +6472,49 @@ function twdbNeutralizeEssentialsChatProfessions() {
 function twdbNeutralizeEssentialsAchievHide() {
 	const root = typeof twdbGameRoot === "function" ? twdbGameRoot() : window
 	const aw = root.AchievementWindow
+	// Ours wraps showTab only to install Explorer.updateContent; peel Essentials AchievHide.
 	twdbPeelEssentialsTwxHook(aw, "showTab", "showTab__twdbHideCompleted", [
 		"showTab__twdbHideCompleted",
-		"twdbHideCompleted",
+		"updateContent__twdbHideCompleted",
+		"snippetsEnsureHideCompletedExplorerHook",
 	])
+}
+
+/* twdbNeutralizeEssentialsMarkDaily */
+function twdbNeutralizeEssentialsMarkDaily() {
+	const root = typeof twdbGameRoot === "function" ? twdbGameRoot() : window
+	const proto = root.west?.player?.LoginBonus?.prototype
+	twdbPeelEssentialsTwxHook(proto, "show", "show__twdbMarkLoginBonus", [
+		"show__twdbMarkLoginBonus",
+		"snippetsApplyMarkLoginBonusSpotlight",
+		"twdb_login_bonus_spotlight",
+	])
+	try {
+		$(".loginbonus .reward-row").css("border", "")
+	} catch (_e) {
+		/* ignore */
+	}
+}
+
+/* twdbNeutralizeEssentialsFriendsPop */
+function twdbNeutralizeEssentialsFriendsPop() {
+	const root = typeof twdbGameRoot === "function" ? twdbGameRoot() : window
+	const proto = root.west?.notification?.ToastOnlineNotification?.prototype
+	if (!proto || !Object.prototype.hasOwnProperty.call(proto, "show") || typeof proto.show !== "function") {
+		return
+	}
+	try {
+		const src = Function.prototype.toString.call(proto.show)
+		const looksLikeOurs =
+			src.indexOf("show__twdbHideFriendOnlinePopups") >= 0 || src.indexOf("hide_friend_online_popups") >= 0
+		const looksLikeRealToast = src.indexOf("ui_notifications") >= 0
+		// Essentials replaces show with an empty function (no _twx backup). Drop it so ours / parent show win.
+		if (!looksLikeOurs && !looksLikeRealToast) {
+			delete proto.show
+		}
+	} catch (_e) {
+		/* ignore */
+	}
 }
 
 /* twdbNeutralizeEssentialsMoveJobs */
@@ -7269,6 +6575,12 @@ function twdbEnsureEssentialsPortedInitGuards() {
 	if (Settings.get("hide_completed_achievements", true)) {
 		twdbEnsureEssentialsFeatureInitGuard("AchievHide", () => Settings.get("hide_completed_achievements", true))
 	}
+	if (Settings.get("mark_login_bonus", true)) {
+		twdbEnsureEssentialsFeatureInitGuard("MarkDaily", () => Settings.get("mark_login_bonus", true))
+	}
+	if (Settings.get("hide_friend_online_popups", false)) {
+		twdbEnsureEssentialsFeatureInitGuard("FriendsPop", () => Settings.get("hide_friend_online_popups", false))
+	}
 	if (Settings.get("city_travel_time", true)) {
 		twdbEnsureEssentialsFeatureInitGuard("CityTravel", () => Settings.get("city_travel_time", true))
 	}
@@ -7304,6 +6616,12 @@ function twdbNeutralizeEssentialsPortedRuntimeHooks() {
 		twdbEnsureEssentialsPortedInitGuards()
 		if (Settings.get("hide_completed_achievements", true)) {
 			twdbNeutralizeEssentialsAchievHide()
+		}
+		if (Settings.get("mark_login_bonus", true)) {
+			twdbNeutralizeEssentialsMarkDaily()
+		}
+		if (Settings.get("hide_friend_online_popups", false)) {
+			twdbNeutralizeEssentialsFriendsPop()
 		}
 		if (Settings.get("chat_profession_icons", true)) {
 			twdbNeutralizeEssentialsChatProfessions()
@@ -7799,12 +7117,7 @@ function twdbMitigateTwToolkitCriticalHits() {
 		twdbEnsureTwToolkitCritHitsInitGuard()
 		twdbPeelTwToolkitCritHitsHooks()
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
-	window.setTimeout(run, 4000)
+	twdbCompatScheduleTwdsRetries(run, "toolkit_critical_hits", [0, 100, 500, 1500, 2500, 4000])
 }
 
 /* twdbMitigateTwToolkitFbHits */
@@ -7817,12 +7130,7 @@ function twdbMitigateTwToolkitFbHits() {
 		twdbMitigateTwToolkitGatedPref("fb_hits")
 		twdbPeelTwToolkitFbHitsHooks()
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
-	window.setTimeout(run, 4000)
+	twdbCompatScheduleTwdsRetries(run, "toolkit_fb_hits", [0, 100, 500, 1500, 2500, 4000])
 }
 
 /* twdbMitigateTwToolkitFbInfo */
@@ -7835,12 +7143,7 @@ function twdbMitigateTwToolkitFbInfo() {
 		twdbMitigateTwToolkitGatedPref("fb_info")
 		twdbPeelTwToolkitFbInfoHooks()
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
-	window.setTimeout(run, 4000)
+	twdbCompatScheduleTwdsRetries(run, "toolkit_fb_info", [0, 100, 500, 1500, 2500, 4000])
 }
 
 /* twdbMitigateTwToolkitOwnedForts */
@@ -8683,26 +7986,11 @@ function twdbMitigateTownwindowAllianceExternals() {
 	twdbMitigateClothcacheTownwindowAlliance()
 	twdbMitigateTwirTownwindowAlliance()
 	twdbEnsureTownwindowAllianceHookAlive()
-	if (!twdbTwirTownwindowAllianceHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbTwirTownwindowAllianceHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(function () {
-				twdbMitigateTwirTownwindowAlliance()
-				twdbEnsureTownwindowAllianceHookAlive()
-			})
-		} catch (_e) {
-			twdbTwirTownwindowAllianceHookRegistered = false
-		}
-	}
 	const run = function () {
 		twdbMitigateTwirTownwindowAlliance()
 		twdbEnsureTownwindowAllianceHookAlive()
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbTwirTownwindowAllianceHookRegistered")
 }
 
 /* twdbSyncTownwindowAllianceExternals */
@@ -8725,23 +8013,7 @@ function twdbMitigateProfileCraftPointsExternals() {
 		twdbMitigateTwirProfileCraftPoints()
 	}
 	run()
-	if (
-		!twdbProfileCraftPointsExternalHookRegistered &&
-		window.TWDS &&
-		typeof window.TWDS.registerStartFunc === "function"
-	) {
-		twdbProfileCraftPointsExternalHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(run)
-		} catch (_e) {
-			twdbProfileCraftPointsExternalHookRegistered = false
-		}
-	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbProfileCraftPointsExternalHookRegistered")
 }
 
 /* twdbSyncProfileCraftPointsExternals */
@@ -8825,32 +8097,13 @@ function twdbMitigateTwirFbCharIconsBundle() {
 	if (typeof twdbApplyFbCharIconsPatch === "function") {
 		twdbApplyFbCharIconsPatch()
 	}
-	if (!twdbTwirFbCharIconsHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbTwirFbCharIconsHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(function () {
-				twdbMitigateTwirFbCharIcons()
-				if (typeof twdbApplyFbCharIconsPatch === "function") {
-					twdbApplyFbCharIconsPatch()
-				}
-			})
-		} catch (_e) {
-			twdbTwirFbCharIconsHookRegistered = false
-		}
-	}
 	const run = function () {
 		twdbMitigateTwirFbCharIcons()
 		if (typeof twdbApplyFbCharIconsPatch === "function") {
 			twdbApplyFbCharIconsPatch()
 		}
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
-	window.setTimeout(run, 4000)
-	window.setTimeout(run, 8000)
+	twdbCompatScheduleTwdsRetries(run, "twdbTwirFbCharIconsHookRegistered", [0, 100, 500, 1500, 2500, 4000, 8000])
 }
 
 /* twdbRegisterExternalMitigation(fortbattle_player_icons) */
@@ -8879,27 +8132,6 @@ function twdbMitigateFortbattleChatTopicExternalsBundle() {
 	if (typeof twdbFortBattleRefreshRenderPreBattleChain === "function") {
 		twdbFortBattleRefreshRenderPreBattleChain()
 	}
-	if (!twdbFortbattleChatTopicMitigationHookRegistered && window.TWDS && typeof window.TWDS.registerStartFunc === "function") {
-		twdbFortbattleChatTopicMitigationHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(function () {
-				twdbMitigateClothcacheFbChattopic()
-				twdbMitigateTwirFbTopicUnwrap()
-				if (typeof twdbFortBattleEnsureBackupSlotGuards === "function") {
-					try {
-						twdbFortBattleEnsureBackupSlotGuards()
-					} catch (_g2) {
-						/* ignore */
-					}
-				}
-				if (typeof twdbFortBattleRefreshRenderPreBattleChain === "function") {
-					twdbFortBattleRefreshRenderPreBattleChain()
-				}
-			})
-		} catch (_e) {
-			twdbFortbattleChatTopicMitigationHookRegistered = false
-		}
-	}
 	const run = function () {
 		twdbMitigateClothcacheFbChattopic()
 		twdbMitigateTwirFbTopicUnwrap()
@@ -8914,11 +8146,7 @@ function twdbMitigateFortbattleChatTopicExternalsBundle() {
 			twdbFortBattleRefreshRenderPreBattleChain()
 		}
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
+	twdbCompatScheduleTwdsRetries(run, "twdbFortbattleChatTopicMitigationHookRegistered")
 }
 
 /* twdbRegisterExternalMitigation(fortbattle_chat_topic) */
@@ -9026,26 +8254,6 @@ function twdbMitigateFortbattlePopupExternalsBundle() {
 	if (typeof twdbInstallFortbattlePopupPatches === "function") {
 		twdbInstallFortbattlePopupPatches()
 	}
-	if (
-		!twdbFortbattlePopupMitigationHookRegistered &&
-		window.TWDS &&
-		typeof window.TWDS.registerStartFunc === "function"
-	) {
-		twdbFortbattlePopupMitigationHookRegistered = true
-		try {
-			window.TWDS.registerStartFunc(function () {
-				twdbMitigateTwirGatedFeature("fb_online_status")
-				twdbMitigateTwirGatedFeature("fb_ranks")
-				twdbMitigateTwToolkitFbPopup()
-				twdbMitigateClothcacheFortbattlePopupMove()
-				if (typeof twdbInstallFortbattlePopupPatches === "function") {
-					twdbInstallFortbattlePopupPatches()
-				}
-			})
-		} catch (_e) {
-			twdbFortbattlePopupMitigationHookRegistered = false
-		}
-	}
 	const run = function () {
 		twdbMitigateTwirGatedFeature("fb_online_status")
 		twdbMitigateTwirGatedFeature("fb_ranks")
@@ -9055,12 +8263,9 @@ function twdbMitigateFortbattlePopupExternalsBundle() {
 			twdbInstallFortbattlePopupPatches()
 		}
 	}
-	window.setTimeout(run, 0)
-	window.setTimeout(run, 100)
-	window.setTimeout(run, 500)
-	window.setTimeout(run, 1500)
-	window.setTimeout(run, 2500)
-	window.setTimeout(run, 4000)
+	twdbCompatScheduleTwdsRetries(run, "twdbFortbattlePopupMitigationHookRegistered", [
+		0, 100, 500, 1500, 2500, 4000,
+	])
 }
 
 /* twdbRestoreFortbattlePopupExternals */
@@ -9183,6 +8388,47 @@ twdbRegisterExternalMitigation(
 	"quest_reward_options_grid",
 	twdbMitigateQuestRewardOptionsGridExternals
 )
+
+/* twdbMitigateAdventCalendarExternals — overwrites clothcache-only pref registration */
+function twdbMitigateAdventCalendarExternals() {
+	if (typeof twdbMitigateTwirHighlightAdventCalendarDoor === "function") {
+		twdbMitigateTwirHighlightAdventCalendarDoor()
+	}
+	if (typeof twdbMitigateTwirAdventReminder === "function") {
+		twdbMitigateTwirAdventReminder()
+	}
+	if (typeof twdbCompatRunTwdsPrefMitigate === "function") {
+		twdbCompatRunTwdsPrefMitigate("advent_calendar")
+	}
+}
+
+/* twdbSyncAdventCalendarExternals */
+function twdbSyncAdventCalendarExternals(oursEnabled) {
+	if (typeof twdbSyncTwirHighlightAdventCalendarDoor === "function") {
+		twdbSyncTwirHighlightAdventCalendarDoor(oursEnabled)
+	}
+	if (typeof twdbSyncTwirAdventReminder === "function") {
+		twdbSyncTwirAdventReminder(oursEnabled)
+	}
+	if (typeof twdbSyncClothcacheAdventCalendar === "function") {
+		twdbSyncClothcacheAdventCalendar(oursEnabled)
+	} else if (oursEnabled) {
+		if (typeof twdbCompatRunTwdsPrefMitigate === "function") {
+			twdbCompatRunTwdsPrefMitigate("advent_calendar")
+		}
+	} else if (typeof twdbCompatRunTwdsPrefRestore === "function") {
+		twdbCompatRunTwdsPrefRestore("advent_calendar")
+	}
+}
+
+/* twdbRegisterExternalMitigation(advent_calendar) */
+twdbRegisterExternalMitigation("advent_calendar", twdbMitigateAdventCalendarExternals)
+if (typeof TWDB !== "undefined" && TWDB.Compat && typeof TWDB.Compat.install === "function") {
+	TWDB.Compat.install("twdbSyncAdventCalendarExternals", twdbSyncAdventCalendarExternals)
+	TWDB.Compat.install("twdbRestore_advent_calendar", function () {
+		twdbSyncAdventCalendarExternals(false)
+	})
+}
 
 /* twdbMitigateAutoDepositExternals */
 function twdbMitigateAutoDepositExternals() {

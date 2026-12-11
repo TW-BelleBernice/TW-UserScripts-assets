@@ -1,7 +1,9 @@
 {
 	"v": 1,
-	"generated": "2026-12-04T21:57:58.643Z",
+	"generated": "2026-12-09T18:18:28.580Z",
 	"mt_locales": {
+		"es_AR": "es",
+		"es_MX": "es",
 		"fi_FI": "fi",
 		"hr_HR": "hr",
 		"no_NO": "nb",
@@ -9,10 +11,7 @@
 		"sr_RS": "sr-Latn",
 		"uk_UA": "uk"
 	},
-	"cache_aliases": {
-		"es_AR": "es_ES",
-		"es_MX": "es_ES"
-	},
+	"cache_aliases": {},
 	"locales": [
 		"cs_CZ",
 		"da_DK",
