@@ -1,4 +1,4 @@
-/* twdb compat pack "features" generated 2026-12-11T14:15:47.813Z — do not edit; from Compat/packs/slices/* */
+/* twdb compat pack "features" generated 2026-12-19T13:51:35.832Z — do not edit; from Compat/packs/slices/* */
 /**
  * Compat pack: features (GENERATED — do not edit).
  * Author: Compat/packs/slices/*.js via assemble_compat_pack.mjs (C+A).
@@ -2612,6 +2612,55 @@ let twdbClothcacheQuestAddUtilButtonsUserPref = null
 /* twdbClothcacheQuestShowItemcountUserPref */
 let twdbClothcacheQuestShowItemcountUserPref = null
 
+/**
+ * Clothcache `TWDS.delegate` calls `ev.target.closest` raw. Clicks on text nodes
+ * throw TypeError and can stall Clothcache `dostartfuncs` retries.
+ */
+function twdbMitigateTwdsDelegateClosest() {
+	if (typeof twdbIsClothcachePresent === "function" && !twdbIsClothcachePresent()) {
+		return false
+	}
+	try {
+		const twds = window.TWDS
+		if (!twds || typeof twds.delegate !== "function") {
+			return false
+		}
+		if (twds.delegate.__twdb_closest_safe) {
+			return true
+		}
+		twds.__twdb_delegate_backup = twds.delegate
+		twds.delegate = function (root, evname, selector, func) {
+			const h = function (ev) {
+				let node = ev && ev.target
+				if (node && node.nodeType === 3) {
+					node = node.parentElement || node.parentNode
+				}
+				if (!node || typeof node.closest !== "function") {
+					return
+				}
+				const tg = node.closest(selector)
+				if (tg) {
+					func(ev, tg)
+				}
+			}
+			root.removeEventListener(evname, h)
+			root.addEventListener(evname, h)
+		}
+		twds.delegate.__twdb_closest_safe = true
+		return true
+	} catch (_e) {
+		return false
+	}
+}
+
+/* twdbMitigateTwdsDelegateClosestWithRetry */
+function twdbMitigateTwdsDelegateClosestWithRetry() {
+	twdbMitigateTwdsDelegateClosest()
+	twdbCompatScheduleTwdsRetries(twdbMitigateTwdsDelegateClosest, "twdbTwdsDelegateClosestHookRegistered", [
+		0, 100, 500, 1500, 2500, 4000,
+	])
+}
+
 /* twdbMitigateClothcacheQuestUtilButtons */
 function twdbMitigateClothcacheQuestUtilButtons() {
 	if (!twdbQuestUtilRowFeatureEnabledForMitigation()) {
@@ -2637,6 +2686,7 @@ function twdbMitigateClothcacheQuestUtilButtons() {
 	} catch (_e) {
 		/* ignore */
 	}
+	twdbMitigateTwdsDelegateClosest()
 }
 
 /* twdbRestoreClothcacheQuestUtilButtons */
@@ -2669,6 +2719,7 @@ function twdbRestoreClothcacheQuestUtilButtons() {
 
 /* twdbMitigateClothcacheQuestUtilButtonsWithRetry */
 function twdbMitigateClothcacheQuestUtilButtonsWithRetry() {
+	twdbMitigateTwdsDelegateClosestWithRetry()
 	twdbMitigateClothcacheQuestUtilButtons()
 	if (twdbClothcacheQuestUtilRetryTimer !== null) {
 		return
@@ -2767,23 +2818,177 @@ function twdbMitigateClothcacheQuestCancel() {
 /* twdbRegisterExternalMitigation(quest_cancel) */
 twdbRegisterExternalMitigation("quest_cancel", twdbMitigateClothcacheQuestCancel)
 
+/* twdbClothcacheCollectorSellRetryTimer */
+let twdbClothcacheCollectorSellRetryTimer = null
+
+/**
+ * Kill Clothcache town-shop sellDialog wrap (town_shop_maxminus1). Their backup is
+ * often the wrapper itself → `too much recursion` on sell to gunsmith/tailor/general.
+ * Re-applies our mobile-style town sell dialog (`collector_sell`).
+ * @returns {"peeled"|"clean"|"wait"}
+ */
+function twdbPeelClothcacheTraderSellDialog() {
+	if (typeof Trader === "undefined" || typeof Trader.sellDialog !== "function") {
+		return "wait"
+	}
+	const twds = window.TWDS
+	const clothFn = twds && twds.trader && twds.trader.selldialog
+	const cur = Trader.sellDialog
+	if (cur && cur.__twdb_collector_sell_town) {
+		return "peeled"
+	}
+	if (!clothFn) {
+		return "wait"
+	}
+	if (cur === clothFn) {
+		const backup = Trader._twds_backup_sellDialog
+		const backupOk =
+			typeof backup === "function" &&
+			backup !== clothFn &&
+			backup !== cur &&
+			!backup.__twdb_collector_sell_town
+		if (backupOk) {
+			Trader.sellDialog = backup
+		}
+	}
+	if (
+		typeof GameInject !== "undefined" &&
+		typeof GameInject.injectTownShopSellDialog === "function"
+	) {
+		GameInject.injectTownShopSellDialog()
+	}
+	if (Trader.sellDialog && Trader.sellDialog.__twdb_collector_sell_town) {
+		return "peeled"
+	}
+	// Cloth fn exists but is not live yet (startFunc pending) → keep watching.
+	if (typeof Trader._twds_backup_sellDialog === "undefined") {
+		return "wait"
+	}
+	return "clean"
+}
+
+/**
+ * Kill Clothcache mobile-trader showSellDialog wrap; ensure a single TWDB max-1 wrap.
+ * Never re-inject on top of our own wrapper (that caused showSellDialog recursion).
+ * @returns {"peeled"|"clean"|"wait"}
+ */
+function twdbPeelClothcacheUpshopShowSellDialog() {
+	const root = typeof twdbGameRoot === "function" ? twdbGameRoot() : window
+	const proto =
+		root.west && root.west.window && root.west.window.shop && root.west.window.shop.view
+			? root.west.window.shop.view.__proto__
+			: null
+	if (!proto || typeof proto.showSellDialog !== "function") {
+		return "wait"
+	}
+	const twds = window.TWDS
+	const clothFn = twds && twds.upshop && twds.upshop.showSellDialog
+	if (!clothFn) {
+		return "wait"
+	}
+	const backup = proto.TWDS_backup_showSellDialog
+	const backupOk =
+		typeof backup === "function" && backup !== clothFn && !backup.__twdb_collector_sell
+	const saved = proto.__twdb__showSellDialog
+	// Repair corrupted chain: __twdb__ pointing at our wrap or at Cloth.
+	if (saved === clothFn || (saved && saved.__twdb_collector_sell)) {
+		if (backupOk) {
+			proto.__twdb__showSellDialog = backup
+		}
+	} else if (saved === undefined && backupOk) {
+		/* startFunc not done yet */
+	}
+	if (proto.showSellDialog === clothFn) {
+		if (backupOk) {
+			proto.showSellDialog = backup
+		} else if (typeof saved === "function" && saved !== clothFn && !saved.__twdb_collector_sell) {
+			proto.showSellDialog = saved
+		} else if (typeof saved === "function" && saved.__twdb_collector_sell) {
+			proto.showSellDialog = saved
+		}
+	}
+	const live = proto.showSellDialog
+	if (live === clothFn) {
+		return "wait"
+	}
+	if (!live.__twdb_collector_sell) {
+		if (
+			typeof GameInject !== "undefined" &&
+			typeof GameInject.injectWanderingTraderSellDialog === "function"
+		) {
+			GameInject.injectWanderingTraderSellDialog()
+		}
+		return proto.showSellDialog && proto.showSellDialog.__twdb_collector_sell
+			? "peeled"
+			: typeof proto.TWDS_backup_showSellDialog === "undefined"
+				? "wait"
+				: "clean"
+	}
+	// Our wrap is live; ensure base under it is not Cloth / not ourselves.
+	if (proto.__twdb__showSellDialog === clothFn && backupOk) {
+		proto.__twdb__showSellDialog = backup
+	}
+	if (
+		proto.__twdb__showSellDialog &&
+		proto.__twdb__showSellDialog.__twdb_collector_sell &&
+		backupOk
+	) {
+		proto.__twdb__showSellDialog = backup
+	}
+	if (typeof proto.TWDS_backup_showSellDialog === "undefined") {
+		return "wait"
+	}
+	return "clean"
+}
+
 /* twdbMitigateClothcacheUpshopSellMaxMinus1 */
 function twdbMitigateClothcacheUpshopSellMaxMinus1() {
 	if (!Settings.get("collector_sell", true)) {
-		return
-	}
-	if (typeof twdbIsClothcachePresent === "function" && !twdbIsClothcachePresent()) {
-		return
-	}
-	try {
-		const twds = window.TWDS
-		if (twds && twds.settings && typeof twds.settings === "object") {
-			twds.settings.upshop_sell_max_minus_1 = false
-			twds.settings.town_shop_maxminus1 = false
+		if (twdbClothcacheCollectorSellRetryTimer !== null) {
+			clearInterval(twdbClothcacheCollectorSellRetryTimer)
+			twdbClothcacheCollectorSellRetryTimer = null
 		}
-	} catch (_e) {
-		/* ignore */
+		return
 	}
+	const attempt = () => {
+		if (typeof twdbIsClothcachePresent === "function" && !twdbIsClothcachePresent()) {
+			return "wait"
+		}
+		try {
+			const twds = window.TWDS
+			if (twds && twds.settings && typeof twds.settings === "object") {
+				twds.settings.upshop_sell_max_minus_1 = false
+				twds.settings.town_shop_maxminus1 = false
+			}
+			const town = twdbPeelClothcacheTraderSellDialog()
+			const up = twdbPeelClothcacheUpshopShowSellDialog()
+			if (town === "wait" || up === "wait") {
+				return "wait"
+			}
+			return "done"
+		} catch (_e) {
+			return "wait"
+		}
+	}
+	const first = attempt()
+	if (first === "done") {
+		if (twdbClothcacheCollectorSellRetryTimer !== null) {
+			clearInterval(twdbClothcacheCollectorSellRetryTimer)
+			twdbClothcacheCollectorSellRetryTimer = null
+		}
+		return
+	}
+	if (twdbClothcacheCollectorSellRetryTimer !== null) {
+		return
+	}
+	let attempts = 0
+	twdbClothcacheCollectorSellRetryTimer = setInterval(() => {
+		attempts++
+		if (attempt() === "done" || attempts >= 40) {
+			clearInterval(twdbClothcacheCollectorSellRetryTimer)
+			twdbClothcacheCollectorSellRetryTimer = null
+		}
+	}, 250)
 }
 
 /* twdbRegisterExternalMitigation(colored_quest) */
@@ -3551,6 +3756,7 @@ function twdbMitigateClothcacheShopSearchOverlap() {
 
 /* twdbRunAllClothcacheExtrasOverlapMitigations */
 function twdbRunAllClothcacheExtrasOverlapMitigations() {
+	twdbMitigateTwdsDelegateClosest()
 	twdbMitigateClothcacheCollectionsOverlap()
 	twdbMitigateClothcacheAllianceMapOverlap()
 	twdbMitigateClothcacheShopSearchOverlap()
@@ -4056,7 +4262,6 @@ const TWDB_TWIR_FEATURE_GATES = [
 	{ key: "pop_short_currency", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
 	{ key: "pop_market_price", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
 	{ key: "pop_ups_price", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
-	{ key: "pop_min_market_price", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
 	{ key: "pop_avg_dmg", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
 	{ key: "pop_bonus_calc", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
 	{ key: "pop_trader", settings: [["item_tooltip_v3", true]], warn: "tooltip" },
@@ -6622,6 +6827,10 @@ function twdbNeutralizeEssentialsPortedRuntimeHooks() {
 		}
 		if (Settings.get("hide_friend_online_popups", false)) {
 			twdbNeutralizeEssentialsFriendsPop()
+			/* Peel may drop Essentials' empty show; reinstall our wrapper if the snippet loaded. */
+			if (typeof snippetsPatchHideFriendOnlinePopups === "function") {
+				snippetsPatchHideFriendOnlinePopups()
+			}
 		}
 		if (Settings.get("chat_profession_icons", true)) {
 			twdbNeutralizeEssentialsChatProfessions()

@@ -9,6 +9,801 @@
 		{
 			"version": {
 				"R": 0,
+				"M": 106,
+				"F": 0
+			},
+			"title": "Smooth game scrollbars",
+			"changes": {
+				"feature": [
+					"Mouse-wheel scrolling in game windows flicks and coasts smoothly instead of jumping in steps. Works on the usual game scrollbars. You can turn it off in settings."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 105,
+				"F": 0
+			},
+			"title": "Town shop sell window",
+			"changes": {
+				"feature": [
+					"Sell all but one now uses the same sell window at town shops as at the Mobile Trader, including the Max-1 button when you own three or more."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 4
+			},
+			"title": "Mobile trader sell dialog",
+			"changes": {
+				"bugfix": [
+					"Selling at the Mobile Trader / Union Pacific sell bag no longer locks up the page after the Clothcache sell conflict fix."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 3
+			},
+			"title": "Item tip width after Ctrl shortcuts",
+			"changes": {
+				"bugfix": [
+					"Holding Ctrl for shortcut tips no longer leaves a huge empty tip shell after you release Ctrl, and the item body fills the tip width again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 2
+			},
+			"title": "Town shop sell with Clothcache",
+			"changes": {
+				"bugfix": [
+					"With Sell all but one on, Clothcache's town shop sell hook is disabled so selling to the gunsmith, tailor, or general store no longer locks up the page."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 1
+			},
+			"title": "Item tip shortcut width",
+			"changes": {
+				"bugfix": [
+					"Item tips grow with the shortcut tips row (including Greek Ctrl Hold to show shortcuts), so that line is no longer clipped and the tip no longer jumps narrower on the next pointer move."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 0
+			},
+			"title": "Bag trader and market badges",
+			"changes": {
+				"feature": [
+					"At the Mobile Trader and town shops, bag items that cannot be sold show the same crossed dollar mark as in the Union Pacific shop.",
+					"On the Market Sell tab, bag items that cannot be auctioned show that same crossed dollar mark."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 103,
+				"F": 0
+			},
+			"title": "Item tip trader sell status",
+			"changes": {
+				"feature": [
+					"Item tips always show buy and sell dollar prices when the item can go to the trader or the market.",
+					"Trader sellable and Not trader sellable now sit in the tip footer under Upgradeable, with Market auctionable below that.",
+					"Items that cannot go to the trader and cannot go to the market no longer show buy or sell dollar prices."
+				],
+				"main": [
+					"Removed the old lowest Market price line and its setting from improved item tips."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 102,
+				"F": 0
+			},
+			"title": "UP shop longtimer medal prices",
+			"changes": {
+				"feature": [
+					"Union Pacific longtimer offers sync as the matching bonus-medal items, with nugget prices for each duration (3, 14, 90, 365 days)."
+				],
+				"bugfix": [
+					"Item tips always prefer the live Union Pacific shop price when that offer is in the shop, even if the saved catalog row is locked. Locked still keeps the saved row for when the offer is gone.",
+					"Union Pacific sync now reads object-shaped shop buckets, so longtimer offers are no longer skipped."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 101,
+				"F": 2
+			},
+			"title": "Dev UP shop category edit",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Expanded UP shop price cards include a shop category field, so manually added offers can get a category before you copy JSON.",
+					"Shop category icons sit next to that field so you can pick an existing tab; type in the field when you need a new key.",
+					"The Hot tab is left out of those icons, since those offers already belong under another shop category.",
+					"The same shop category icons also filter the top toolbar list (click again to clear)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 101,
+				"F": 1
+			},
+			"title": "Item tip width for shortcuts",
+			"changes": {
+				"bugfix": [
+					"Item tips stay at least as wide as the shortcut tips row, so the tip no longer shrinks on the next pointer move when the item body is narrower than Ctrl Hold to show shortcuts."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 101,
+				"F": 0
+			},
+			"title": "Current equipment label badge",
+			"changes": {
+				"feature": [
+					"The Current equipment line and shortcut tips bar now share one strip on worn-item tips, with bold Current equipment text."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 5
+			},
+			"title": "Current equipment tip on chat item links",
+			"changes": {
+				"bugfix": [
+					"Hovering a wearable item link in chat now shows the Current equipment compare tip, same as Notes, notebook, and the bag."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 4
+			},
+			"title": "Item tips work again after a chat or notes hover",
+			"changes": {
+				"bugfix": [
+					"After hovering one item link in chat, notebook, or Notes, the next tip (there or in the bag) shows again. You no longer need a second bag hover to unstick it."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 3
+			},
+			"title": "Chat and notes item tips park like the bag",
+			"changes": {
+				"bugfix": [
+					"Item links in chat, notebook, Notes, and the quest tracker park beside the link and stay put, same as Inventory or Bag, instead of sliding with the mouse."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 2
+			},
+			"title": "Item tooltips near chat and notes follow the cursor",
+			"changes": {
+				"bugfix": [
+					"Hovering an item link in chat, notebook, or Notes no longer parks the big tooltip down by the Chat rooms panel; it stays with the cursor again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 1
+			},
+			"title": "TW-DB loading text breath feels slower and complete",
+			"changes": {
+				"bugfix": [
+					"The splash \"Loading …\" breath starts fully visible, runs up to about 3 seconds (two slow fades), and the trailing \"...\" fades with the words."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 0
+			},
+			"title": "Sidebar button uses the script name locale",
+			"changes": {
+				"feature": [
+					"The TW-DB menubar button tooltip now comes from the script.name translation (\"TW-DB.info | BB\").",
+					"The splash end label is \"Loading\" plus script.name (localized via script.loading)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 99,
+				"F": 0
+			},
+			"title": "TW-DB loading text breathes before the map opens",
+			"changes": {
+				"feature": [
+					"\"Loading TW-DB\" gently fades in and out at least twice before the splash closes and the game continues."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 7
+			},
+			"title": "TW-DB loading text stays on the last step",
+			"changes": {
+				"bugfix": [
+					"\"Loading TW-DB\" no longer appears mid-bar (around 58%). It waits until the last progress step, then stays until the splash closes."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 6
+			},
+			"title": "TW-DB loading text waits for the last bar step",
+			"changes": {
+				"bugfix": [
+					"\"Loading TW-DB\" now waits until the game progress bar is on its last step, instead of appearing around 14% when the game becomes ready."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 5
+			},
+			"title": "TW-DB loading text only at the very end",
+			"changes": {
+				"bugfix": [
+					"\"Loading TW-DB\" no longer jumps in as the second loading message, and it no longer shows with a double \"...\"."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 4
+			},
+			"title": "Early features wait for a real $",
+			"changes": {
+				"bugfix": [
+					"TW-DB no longer throws \"$ is not a function\" during a slow login when the town forum blink or work notification clear features start too early."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 3
+			},
+			"title": "TW-DB loading text shows at the end",
+			"changes": {
+				"bugfix": [
+					"The loading screen keeps the normal game messages first. \"Loading TW-DB...\" only appears at the end, when TW-DB is the last step."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 2
+			},
+			"title": "Loading-screen gate waits for the real game",
+			"changes": {
+				"bugfix": [
+					"TW-DB waits for the game client (not only jQuery) before starting, so language files load and buttons show real text again.",
+					"Login no longer sits on the loading screen for minutes with raw keys like banking.deposit_money."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 1
+			},
+			"title": "Loading-screen gate waits for jQuery",
+			"changes": {
+				"bugfix": [
+					"TW-DB no longer crashes on login with \"jQuery is not defined\" when it starts before the game finishes loading."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 0
+			},
+			"title": "Game stays on the loading screen until TW-DB is ready",
+			"changes": {
+				"feature": [
+					"The West loading screen stays up until TW-DB finishes loading, so you do not see the map half-ready.",
+					"If the loading screen already closed, TW-DB brings it back (or a simple black cover) until it is ready."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 97,
+				"F": 2
+			},
+			"title": "Replace equipment Yes/No works again",
+			"changes": {
+				"bugfix": [
+					"Replace equipment, Rename, and Delete confirm windows close when you press Yes or No instead of sticking on screen.",
+					"Delete equipment set confirmation is wider with more space between the text and the Yes/No buttons.",
+					"Delete confirmation puts \"This cannot be undone.\" on its own centered line in a soft red."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 97,
+				"F": 1
+			},
+			"title": "Advent calendar follows server time",
+			"changes": {
+				"bugfix": [
+					"The surprise calendar reminder and midnight refresh use the same server clock as the chat bar, not your PC's local day."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 97,
+				"F": 0
+			},
+			"title": "Equipment manager confirmations stay on top",
+			"changes": {
+				"feature": [
+					"Deleting an equipment set asks for confirmation first, so a misclick does not wipe the set."
+				],
+				"bugfix": [
+					"Replace equipment and Rename windows open in front of the Equipment manager instead of behind it."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 4
+			},
+			"title": "Global toggles and language dropdown stay in sync",
+			"changes": {
+				"bugfix": [
+					"Turning on one setting with global settings enabled no longer lets another world's older off values wipe that toggle in the shared bag.",
+					"The language dropdown matches the language the settings window is actually using, instead of staying on English while the rest of the window is Greek."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 3
+			},
+			"title": "No map-center button for Saloon quest givers",
+			"changes": {
+				"bugfix": [
+					"Quest giver windows for NPCs that only live in the Saloon (Henry, the Sheriff, Waupee, Kiki, Lili, Mimi, and the others there) no longer show the map-center button in the title."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 2
+			},
+			"title": "Global settings no longer overwritten by other worlds",
+			"changes": {
+				"bugfix": [
+					"With global settings on, opening another world no longer writes that world's older toggles over the shared settings, so a feature you just enabled stays on everywhere after a reload."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 1
+			},
+			"title": "Hidden fort battle reminders clear after the battle",
+			"changes": {
+				"bugfix": [
+					"A fort battle you hid with X is dropped from the hidden list once that battle has ended, even if you were offline when it finished."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 0
+			},
+			"title": "Go to walk finds map quest places",
+			"changes": {
+				"feature": [
+					"Go to … walk (for example Bonnie's Farm) uses a built-in list of map quest places so travel works even when that tile is not loaded on the map yet.",
+					"Quest giver windows use the same map-center icon in the title as fort battle, instead of a walk icon next to the employer name.",
+					"Go to … walk icons only appear on those requirements: before the text while active, after the text when the step is completed."
+				],
+				"bugfix": [
+					"Places you have already seen on the map are remembered for later Go to walks, so the same destination keeps working after a reload.",
+					"Go to … walk icons also appear when the game leaves out the walk type on the requirement (before and after accepting).",
+					"The quest giver window map-center icon shows more reliably when the employer window opens."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 95,
+				"F": 2
+			},
+			"title": "UP shop prices auto-sync on open",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Opening the UP shop prices Dev panel syncs from the shop once per session, like Set events and Quest job drops."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 95,
+				"F": 1
+			},
+			"title": "Quest reward \"or\" centered on the choices",
+			"changes": {
+				"bugfix": [
+					"When quest reward choices stack, the \"or\" label is centered on the reward boxes instead of sitting on the left of the empty row."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 95,
+				"F": 0
+			},
+			"title": "Chest analyzer view icons",
+			"changes": {
+				"feature": [
+					"The Chests / events dropdown in the message analyzer shows a small icon next to each entry (chests, advent calendar, fair, Oktoberfest, and the other event types) so they are easier to tell apart."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 94,
+				"F": 1
+			},
+			"title": "UP shop prices Dev actions",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"UP shop prices cards keep Revert and drop Delete, matching Set events: undo overrides back to the shipped catalog.",
+					"UP shop prices toolbar puts add, Sync, and Copy JSON in the same order and chrome as Quest job drops.",
+					"UP shop prices has a Needs review flag filter like Set events and Quest job drops (defaults to review).",
+					"UP shop prices Dev panel nav uses the iconset dollar sprite instead of the shop currency glyph."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 94,
+				"F": 0
+			},
+			"title": "Walk button on Go to quest steps",
+			"changes": {
+				"feature": [
+					"Go to … quest requirements (quest window and Quest Tracker) show the Equip walk icon so you can travel to that place in one click, not only to the quest giver name."
+				],
+				"bugfix": [
+					"The Go to walk icon always appears even when map coordinates are not loaded yet; if a click cannot start the walk, you get a clear message instead of a silent no-op."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 93,
+				"F": 0
+			},
+			"title": "Script buttons keep label padding",
+			"changes": {
+				"feature": [
+					"Buttons added by the script grow with their label and keep a little side padding, so long text is not cut off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 92,
+				"F": 1
+			},
+			"title": "Quest reward \"or\" sits between wrapped choices",
+			"changes": {
+				"bugfix": [
+					"When quest reward choices wrap (wide boxes or a 4th/5th choice), the \"or\" label sits centered between the rows instead of hanging to the left of the next box."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 92,
+				"F": 0
+			},
+			"title": "Trader strip above item picture",
+			"changes": {
+				"feature": [
+					"The Union Pacific Trader strip sits above the item picture, still using the shop category name."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 91,
+				"F": 1
+			},
+			"title": "Quest reward \"or\" stays with the next choice",
+			"changes": {
+				"bugfix": [
+					"When quest reward choices wrap to the next line, the \"or\" label moves with the next choice instead of sitting alone beside the first box."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 91,
+				"F": 0
+			},
+			"title": "Trader strip under prices",
+			"changes": {
+				"feature": [
+					"The Union Pacific Trader strip sits under the prices (before craft / other blocks), with a slightly larger icon and label.",
+					"The strip label uses the Union Pacific Shop category name (same text as the Mobile Trader tab hover)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 90,
+				"F": 1
+			},
+			"title": "Clothcache click crash with quest utilities",
+			"changes": {
+				"bugfix": [
+					"With Clothcache installed, clicks no longer throw ev.target.closest is not a function when the click lands on text (that crash could also keep Clothcache startup retrying).",
+					"Quest Tracker utility refresh no longer force-rebuilds every quest through updateQuest, which was fighting Clothcache quest hooks during load."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 90,
+				"F": 0
+			},
+			"title": "Quest utilities on Quest Tracker",
+			"changes": {
+				"bugfix": [
+					"Walk to quest giver finds map coordinates more reliably (quest coords, active employer, or map markers) so the Equip icon actually appears and starts the walk.",
+					"Quest Tracker refreshes after quest utilities load, so craft / market / shop / wear / item count icons show on tracked requirements instead of only in the quest window."
+				],
+				"feature": [
+					"Walk to quest giver also shows on the Quest Tracker title row."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 89,
+				"F": 0
+			},
+			"title": "Trader strip under item name",
+			"changes": {
+				"feature": [
+					"The Union Pacific Trader marker sits as a strip under the item name with the trader icon and label, instead of a small corner badge on the picture."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 88,
+				"F": 1
+			},
+			"title": "UP shop prices skip Trader tab",
+			"channel": "dev",
+			"changes": {
+				"bugfix": [
+					"UP shop prices no longer pull or show Trader-tab offers; those stay only for the Trader icon. Other shop categories still sync and edit as before."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 88,
+				"F": 0
+			},
+			"title": "Union Pacific Trader icon on tooltips",
+			"changes": {
+				"feature": [
+					"Item tooltips can show the Union Pacific Trader icon on the item picture when that item is currently in the Trader shop tab."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 3
+			},
+			"title": "Dev tab UP shop prices layout",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"UP shop prices cards match Set events and Quest job drops: item box, badges, collapse/expand, and a price preview line.",
+					"Currency filters and offer toggles use the shop currency icons instead of letter checkboxes.",
+					"Offer short name and category are badges next to the item title; discount and limited-time fields are no longer edited in the panel."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 2
+			},
+			"title": "Hide Friend online pop-ups works again",
+			"changes": {
+				"bugfix": [
+					"With Hide the Friend online pop-ups on, the Friend online toast no longer appears when a friend logs in."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 1
+			},
+			"title": "Quest reward choices stay on the page",
+			"changes": {
+				"bugfix": [
+					"Quest reward choices with several items no longer run off the right edge of the quest book; they still sit up to three per row with \"or\" between them, and wrap when the page is too narrow."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 0
+			},
+			"title": "Walk to quest giver from the quest window",
+			"changes": {
+				"feature": [
+					"Quest windows can show the Equip icon next to the quest giver name so you can walk there in one click.",
+					"Turn it on under Quest window utilities. If Use Speed Set is on, the sign post dialog still offers that choice."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 86,
+				"F": 0
+			},
+			"title": "Read all telegrams button width",
+			"changes": {
+				"bugfix": [
+					"The Read all telegrams button grows with its label and keeps the normal game side padding, so long text is not cut off in the footer."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 85,
+				"F": 2
+			},
+			"title": "Dev tab UP shop prices editor",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Dev tab has a new UP shop prices panel to browse, edit, lock, add, delete, and export Union Pacific shop offers used in item tooltips.",
+					"Offers are stored in assets/up_shop_prices.json like set events: sync from the live shop, save overrides, then copy JSON to commit.",
+					"Locked catalog offers stay when you refresh from the shop so you can keep test prices."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 85,
+				"F": 1
+			},
+			"title": "Settings conflict labels on beta",
+			"changes": {
+				"bugfix": [
+					"Beta and release again show the red conflicting userscript labels in Settings when another script is installed.",
+					"Opening Settings loads the conflict list if it was still missing, so the labels appear without a full page reload.",
+					"Other overlapping-script protections (feature guards, preference scrubbing, Advent / item tooltip sync, friend popup peels) again run on beta and release after the shared conflict pack loads."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
 				"M": 85,
 				"F": 0
 			},

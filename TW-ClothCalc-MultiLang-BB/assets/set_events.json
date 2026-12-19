@@ -5901,25 +5901,25 @@
 		"event": "xmas",
 		"year": 2026,
 		"winner": false,
-		"source": "regex",
-		"needsReview": true,
-		"locked": false
+		"source": "manual",
+		"needsReview": false,
+		"locked": true
 	},
 	"holiday_2026_set_2": {
 		"event": "xmas",
 		"year": 2026,
 		"winner": false,
-		"source": "regex",
-		"needsReview": true,
-		"locked": false
+		"source": "manual",
+		"needsReview": false,
+		"locked": true
 	},
 	"holiday_2026_set_3": {
 		"event": "xmas",
 		"year": 2026,
 		"winner": false,
-		"source": "regex",
-		"needsReview": true,
-		"locked": false
+		"source": "manual",
+		"needsReview": false,
+		"locked": true
 	},
 	"valentine_2027_set_1": {
 		"event": "valentine",

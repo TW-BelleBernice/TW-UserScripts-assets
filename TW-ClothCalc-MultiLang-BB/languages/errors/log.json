@@ -40,6 +40,7 @@
 		"images_json_load_error": "Failed to load images.json",
 		"set_events_not_loaded": "Failed to load set_events.json",
 		"quest_job_drops_not_loaded": "Failed to load quest_job_drops.json",
+		"up_shop_prices_not_loaded": "Failed to load up_shop_prices.json",
 		"loader_api_registration": "Error registering API in Loader",
 		"loader_process_queue": "Error processing Loader queue",
 		"loader_check_game_readiness": "Error checking game readiness",
@@ -283,6 +284,7 @@
 		"work_notifications_clear": "Error adding work notifications clear button",
 		"fortbattle_reminder": "Error adding fort battle reminder hide buttons",
 		"trader_multi_sell": "Error enabling trader multi-sell",
+		"bag_trade_badges": "Error enabling bag trade status badges",
 		"chat_profession_icons": "Error showing chat profession icons",
 		"chat_fort_traitor": "Error applying fort-battle chat traitor redaction",
 		"solved_quest_search": "Error adding solved quest search",
@@ -302,6 +304,7 @@
 		"snippets_read_all_telegrams": "Error marking all telegrams as read",
 		"snippets_read_all_telegrams_inject": "Error injecting read-all telegrams button",
 		"snippets_scrollable_window_tabs": "Scrollable window tabs",
+		"snippets_smooth_scrollbars": "Smooth scrollbars",
 		"snippets_townwindow_alliance": "Town window alliance label",
 		"snippets_vipendtime_show": "VIP endtime display",
 		"ui_disable_scrollbars": "Error toggling scrollbars"

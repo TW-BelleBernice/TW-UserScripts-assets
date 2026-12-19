@@ -1,6 +1,6 @@
 try {
 	const R = 0
-	const M = 85
+	const M = 106
 	const F = 0
 	TWDB.Updater.check(`${R}.${M}.${F}`)
 } catch (error) {

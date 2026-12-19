@@ -120,15 +120,15 @@ registerSetting({
 	groupLangKey: "settings.item_tooltip_group",
 })
 registerSetting({
-	id: "item_tooltip_min_market_price",
-	langKey: "settings.item_tooltip_min_market_price",
+	id: "item_tooltip_up_price",
+	langKey: "settings.item_tooltip_up_price",
 	defaultValue: true,
 	apply: "instant",
 	groupLangKey: "settings.item_tooltip_group",
 })
 registerSetting({
-	id: "item_tooltip_up_price",
-	langKey: "settings.item_tooltip_up_price",
+	id: "item_tooltip_up_trader",
+	langKey: "settings.item_tooltip_up_trader",
 	defaultValue: true,
 	apply: "instant",
 	groupLangKey: "settings.item_tooltip_group",
@@ -190,6 +190,13 @@ registerSetting({
 	langKey: "settings.quest_util_kb_link",
 	groupLangKey: "settings.quest_util_group",
 	defaultValue: false,
+})
+registerSetting({
+	id: "quest_util_employer_travel",
+	langKey: "settings.quest_util_employer_travel",
+	groupLangKey: "settings.quest_util_group",
+	defaultValue: false,
+	apply: "instant",
 })
 registerSetting({
 	id: "quest_util_craft",
@@ -541,6 +548,11 @@ registerSetting({
 registerSetting({
 	id: "trader_multi_sell",
 	langKey: "settings.trader_multi_sell",
+	defaultValue: true,
+})
+registerSetting({
+	id: "bag_trade_badges",
+	langKey: "settings.bag_trade_badges",
 	defaultValue: true,
 })
 registerSetting({
@@ -906,6 +918,12 @@ registerSetting({
 	id: "scrollbars_off",
 	langKey: "settings.scrollbars_off",
 	defaultValue: false,
+	apply: "instant",
+})
+registerSetting({
+	id: "smooth_scrollbars",
+	langKey: "settings.smooth_scrollbars",
+	defaultValue: true,
 	apply: "instant",
 })
 registerSetting({
