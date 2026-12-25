@@ -16,6 +16,7 @@
 			"changes": {
 				"feature": [
 					"Your saved data is copied automatically before the script moves it to its new place. In the settings, the new Backups window lists the copies. You can restore one, save it as a file, or open such a file again.",
+					"In the Backups window you can now also delete old copies. The newest one always stays.",
 					"Many more options now work right away when you turn them on or off, without refreshing the game.",
 					"If a feature breaks after a game update, we can now pause it for everyone until it is fixed. You see a message in the settings that explains it.",
 					"The message that you can craft again now really appears. The option was already in the settings but did nothing.",
@@ -30,12 +31,19 @@
 					"The chat colors and the task list log now also turn on and off without refreshing the game.",
 					"In the chat, press Alt again to get the next name that fits. This now also works for names with spaces.",
 					"The task list log updates as soon as something becomes ready.",
+					"There are two more whisper sounds to choose from: Quick wood and Bell.",
 					"The player card in fort battles now also turns on and off without refreshing the game, and shows the new way of a player right away.",
 					"Item tooltips now open much faster, and stay calm when you move over many items.",
 					"When you save your settings to a file, your pinned items are now in it too.",
 					"When you turn off one of our features, the same feature of your other userscripts comes back right away."
 				],
 				"bugfix": [
+					"The button to pin items in the Inventory shows again. It was hidden under the upgrade button in our window, and missing in the window of TW Inventory Reloaded.",
+					"Options you turned off for all worlds now also stay off the first time you open another world.",
+					"Turning off an option now works even when the browser storage is full.",
+					"The friends list in the chat now turns off together with the wider chat it needs.",
+					"When we pause a broken feature for everyone, it now also stops if the game is already open.",
+					"When you turn off an option, what it added to open windows, the map and the notification bars now goes away too.",
 					"The fort battle statistics counted some shots of a round twice. The numbers per round are now right.",
 					"The combo calculator sometimes missed better clothes when set items were involved.",
 					"The inventory highlighter removes its mark when you no longer have enough of an item to sell.",
@@ -71,14 +79,19 @@
 					"With Alt, the item tooltip now shows all bonuses per level, also in the comparison with what you wear.",
 					"Lines in the item comparison that do not change anything are gray again.",
 					"Loading saved Analyzer numbers now also adds the products of your jobs, and never counts the same file twice.",
-					"Your choices in the options of other userscripts stay as you left them. If one does nothing because ours is on, a message tells you when you click it."
+					"When ours replaces an option of another userscript, that option now looks off there and cannot be turned on. A message tells you why when you click it. Your own choice is kept, and comes back when you turn ours off.",
+					"In the combo calculator, the last row of skills no longer lies on top of the level field, and the plus and minus fit on their icons.",
+					"Saving your settings no longer changes the language of the script in your other worlds. Only picking another language does. Pick the language of the game to follow the game in every world again.",
+					"The Use Speed Set button now puts your own clothes back on when the game refuses a piece or the connection is lost.",
+					"With settings for all worlds, your last chat colors and your saved Market text, days and prices now stay in their own world.",
+					"Messages of the game in the chat no longer cause an error."
 				],
 				"main": [
 					"The script now comes in smaller parts: a main script and five add-on files. Your userscript manager downloads them for you.",
 					"If one of the add-on files is missing, the rest still works and you see one message about it.",
 					"Parts you do not use are no longer started, so the game loads a bit less.",
 					"Statistics of the Analyzer are now kept in a larger storage of your browser. The old ones are taken over and stay where they are.",
-					"Three whisper sounds that belonged to other programs were replaced with new ones: Drop, Blip and Bell."
+					"Three whisper sounds that belonged to other programs were replaced with new ones: Drop, Blip and Soft fourth."
 				]
 			}
 		},

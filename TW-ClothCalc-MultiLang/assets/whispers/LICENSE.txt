@@ -1,5 +1,5 @@
-bell.mp3, blip.mp3, drop.mp3
-============================
+bell.mp3, blip.mp3, drop.mp3, quick_wood.mp3, soft_fourth.mp3
+=============================================================
 Original sounds, made from plain tones for TW-DB Cloth Calc.
 
 License: CC0 1.0 Universal (public domain dedication)
