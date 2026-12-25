@@ -1,0 +1,8 @@
+bell.mp3, blip.mp3, drop.mp3
+============================
+Original sounds, made from plain tones for TW-DB Cloth Calc.
+
+License: CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The other sounds in this folder came with the old script. See docs/third_party.md.

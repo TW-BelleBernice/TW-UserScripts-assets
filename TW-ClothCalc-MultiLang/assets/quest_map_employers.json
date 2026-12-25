@@ -1,0 +1,65 @@
+{
+	"_comment": "Map quest-giver keys + world coords (shared across worlds). Names: en_DK + el_GR for Go-to matching. Seeded from tw-calc.net employer pages.",
+	"employers": [
+		{
+			"key": "mainstory_fortmencer_farm",
+			"names": ["Bonnie's Farm", "Το αγρόκτημα των Bonnie", "Bonnies Farm"],
+			"coords": [[14419, 5741]]
+		},
+		{
+			"key": "doctor_jane",
+			"names": ["Doctor Jane"],
+			"coords": [[28709, 5167]]
+		},
+		{
+			"key": "old_mine",
+			"names": ["Old Mine", "Παλιό ορυχείο", "Old mine"],
+			"coords": [[21963, 1371]]
+		},
+		{
+			"key": "ghosttown",
+			"names": ["Ghost town", "Πόλη φάντασμα", "Ghost Town"],
+			"coords": [[1728, 2081]]
+		},
+		{
+			"key": "indianvillage",
+			"names": ["Waupee's Indian village", "Το Ινδιάνικο χωριό του Waupee"],
+			"coords": [[28002, 16658]]
+		},
+		{
+			"key": "grandpa",
+			"names": ["Waupee's Grandfather"],
+			"coords": [[44926, 17992]]
+		},
+		{
+			"key": "chivington",
+			"names": ["Chivington's farm"],
+			"coords": [[8254, 1154]]
+		},
+		{
+			"key": "cunningham_farm",
+			"names": ["Cunningham's farm", "Το αγρόκτημα του Cunningham"],
+			"coords": [[8353, 14893]]
+		},
+		{
+			"key": "uncle_scott",
+			"names": ["Scott Williams' farm"],
+			"coords": [[28709, 5167]]
+		},
+		{
+			"key": "bourbon",
+			"names": ["Big Bourbon"],
+			"coords": [[18541, 14375]]
+		},
+		{
+			"key": "native_camp",
+			"names": ["Indian village", "Ινδιάνικο χωριό"],
+			"coords": [[28002, 16658]]
+		},
+		{
+			"key": "indian_reservat",
+			"names": ["Newly settled reservation", "Νέος οικισμός"],
+			"coords": [[23003, 9823]]
+		}
+	]
+}

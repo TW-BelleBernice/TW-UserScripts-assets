@@ -1,0 +1,3616 @@
+{
+	"changelog_types": {
+		"feature": "FEATURE",
+		"bugfix": "BUGFIX",
+		"main": "MAINTENANCE",
+		"dev": "DEV"
+	},
+	"changelog": [
+		{
+			"version": {
+				"R": 0,
+				"M": 136,
+				"F": 0
+			},
+			"title": "The rewritten script",
+			"changes": {
+				"feature": [
+					"Your saved data is copied automatically before the script moves it to its new place. In the settings, the new Backups window lists the copies. You can restore one, save it as a file, or open such a file again.",
+					"Many more options now work right away when you turn them on or off, without refreshing the game.",
+					"If a feature breaks after a game update, we can now pause it for everyone until it is fixed. You see a message in the settings that explains it.",
+					"The message that you can craft again now really appears. The option was already in the settings but did nothing.",
+					"The inventory highlighter, the combo calculator, the combo comparison, the speed set button and the alliances on the map now also turn on and off without refreshing the game.",
+					"The combo calculator keeps your level and weapon when you change tabs.",
+					"The duel map asks you first when a duel would end your own duel protection.",
+					"The price buttons in the sell window of the Market now also work without Clothcache.",
+					"Go to steps in quests now find many more places, in every language of the game.",
+					"Pasting coordinates like 123 - 456 on the minimap fills both fields.",
+					"The bank and sleep buttons, your notes, the duel motivation and the three Analyzers now also turn on and off without refreshing the game.",
+					"The history in the Duel Analyzer now sorts by the numbers you see.",
+					"The chat colors and the task list log now also turn on and off without refreshing the game.",
+					"In the chat, press Alt again to get the next name that fits. This now also works for names with spaces.",
+					"The task list log updates as soon as something becomes ready.",
+					"The player card in fort battles now also turns on and off without refreshing the game, and shows the new way of a player right away.",
+					"Item tooltips now open much faster, and stay calm when you move over many items.",
+					"When you save your settings to a file, your pinned items are now in it too.",
+					"When you turn off one of our features, the same feature of your other userscripts comes back right away."
+				],
+				"bugfix": [
+					"The fort battle statistics counted some shots of a round twice. The numbers per round are now right.",
+					"The combo calculator sometimes missed better clothes when set items were involved.",
+					"The inventory highlighter removes its mark when you no longer have enough of an item to sell.",
+					"If the game refuses a new name for an equipment set, you no longer see a message that it was saved.",
+					"In the fort battle replay, the card of a player now shows their alliance and stays up to date in later rounds.",
+					"The Duel Analyzer reads damage numbers with a dot or comma correctly again.",
+					"When you change the language in the game's own options, the script now follows it.",
+					"Saving your settings to a file and loading them again now uses your newest settings.",
+					"Greek players no longer see two English texts in the item list.",
+					"Players with a game language that the script does not have now see English texts instead of code names.",
+					"The alarm sound of your notes plays again.",
+					"Some short notices, for example when you cancel an import, looked like errors. They are now shown as notices.",
+					"The Market bidder no longer raises your own highest bid, and never plans to spend more money than you have.",
+					"The player list before a fort battle now shows the right name for everyone.",
+					"Friends who are online now also show as online in the chat list.",
+					"Saved clothes now also keep the shoes when you replace a set.",
+					"The Inventory filters now count bonuses that grow with your level.",
+					"Deleting a Market reminder really stops it.",
+					"On the minimap, resetting Silver bonus jobs deleted the Gold ones, and the other way around. Each button now resets its own kind.",
+					"A list of bonus jobs that you export can now be imported again.",
+					"The icon that shows coordinates on the map now also hides them again.",
+					"The sleep button now also finds forts with a level 5 barracks.",
+					"When you deposit with the button, an open bank window stays as it is.",
+					"An alarm no longer throws away what you are writing in your notes.",
+					"The Job Analyzer counted too many products. New reports are now counted right.",
+					"The Duel Analyzer now shows the date of each duel, and not the date on which it was read.",
+					"The Analyzers no longer skip reports when the game does not answer, and never count a report twice.",
+					"The color buttons in the chat now show the color that is really sent.",
+					"When you turn off our chat commands, those of Clothcache come back.",
+					"The player card in fort battles shows the chat rank and who is online again.",
+					"The player card in fort battles no longer shows clothes from an older battle at the same fort.",
+					"Set bonuses in the item tooltip were too high for upgraded items. They are now the same as in the game.",
+					"With Alt, the item tooltip now shows all bonuses per level, also in the comparison with what you wear.",
+					"Lines in the item comparison that do not change anything are gray again.",
+					"Loading saved Analyzer numbers now also adds the products of your jobs, and never counts the same file twice.",
+					"Your choices in the options of other userscripts stay as you left them. If one does nothing because ours is on, a message tells you when you click it."
+				],
+				"main": [
+					"The script now comes in smaller parts: a main script and five add-on files. Your userscript manager downloads them for you.",
+					"If one of the add-on files is missing, the rest still works and you see one message about it.",
+					"Parts you do not use are no longer started, so the game loads a bit less.",
+					"Statistics of the Analyzer are now kept in a larger storage of your browser. The old ones are taken over and stay where they are.",
+					"Three whisper sounds that belonged to other programs were replaced with new ones: Drop, Blip and Bell."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 135,
+				"F": 0
+			},
+			"title": "Safer saved data and no hidden downloads",
+			"changes": {
+				"feature": [
+					"Items you cannot sell to the Trader or auction on the Market are now really marked in your bag. The option was already in the settings but did nothing."
+				],
+				"bugfix": [
+					"When the browser storage is full, your older saved data is kept instead of being erased.",
+					"Saved data that cannot be read is set aside instead of being erased.",
+					"A feature that fails while starting is no longer started a second time.",
+					"The rest of the script now starts when the game does not answer the request for the minimap.",
+					"Changing an option while the game is still loading can no longer reset your other options.",
+					"Duel reports in the Greek game are now counted in the Duel Analyzer. Older reports without extra details were skipped."
+				],
+				"main": [
+					"The list of settings is now part of the script, so your settings load even when the download server is down.",
+					"The script no longer looks for new versions by itself. Your userscript manager already does that.",
+					"The donation button no longer loads pictures from PayPal.",
+					"Adds the MIT license and names WestForts Staff as the source of the WestForts import button."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 134,
+				"F": 0
+			},
+			"title": "Inventory window and latest items",
+			"changes": {
+				"feature": [
+					"Latest changed items fill the visible grid based on its row and column settings."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 133,
+				"F": 0
+			},
+			"title": "Greasy Fork upload checker",
+			"changes": {
+				"main": [
+					"Adds a checker for common Greasy Fork upload requirements and review warnings."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 132,
+				"F": 1
+			},
+			"title": "Tall Inventory frame",
+			"changes": {
+				"bugfix": [
+					"The Inventory frame now keeps its corners and edges clean when the window is tall."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 132,
+				"F": 0
+			},
+			"title": "Bag page length up to 999",
+			"changes": {
+				"feature": [
+					"Bag page length can go up to 999 rows, matching TW Inventory Reloaded.",
+					"Setting more than 120 rows shows a warning that higher numbers can cause lag while scrolling."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 131,
+				"F": 2
+			},
+			"title": "Inventory sort menu height",
+			"changes": {
+				"bugfix": [
+					"The Sort menu no longer leaves a large empty gap under the last option."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 131,
+				"F": 1
+			},
+			"title": "Inventory window frame stretch",
+			"changes": {
+				"bugfix": [
+					"Tall Inventory windows no longer repeat the snowy top frame in the middle of the parchment."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 131,
+				"F": 0
+			},
+			"title": "Inventory page length restored",
+			"changes": {
+				"feature": [
+					"Bag page length (rows) is back as its own setting (6 to 120, default 45): how many item rows load on one page.",
+					"Bag height (rows) stays separate (6 to 14): how tall the Inventory window is. Page length taller than height scrolls inside the page."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 130,
+				"F": 0
+			},
+			"title": "Category menu length 14",
+			"changes": {
+				"feature": [
+					"Category menu length can go up to 14 entries."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 129,
+				"F": 1
+			},
+			"title": "Inventory filter icon picker",
+			"changes": {
+				"bugfix": [
+					"The filter icon picker is a compact grid of icons with tooltips. Enabled icons use the inventory hover art; disabled ones stay greyed out.",
+					"Usable sub-filters (Events, Premium, Bonds, and the rest) are no longer separate picker icons; they stay inside Usable or Crafting."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 129,
+				"F": 0
+			},
+			"title": "Inventory bag size 14",
+			"changes": {
+				"feature": [
+					"Bag width and bag height can go up to 14 columns and 14 rows."
+				],
+				"bugfix": [
+					"Inventory parchment backgrounds stretch to fill the window and bag at large sizes, so 14x14 no longer leaves empty holes under the texture."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 128,
+				"F": 2
+			},
+			"title": "Import battle from clipboard",
+			"changes": {
+				"bugfix": [
+					"Import battle reads the clipboard first, then falls back to the paste box if that fails."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 128,
+				"F": 1
+			},
+			"title": "Item tip scroll suppress everywhere",
+			"changes": {
+				"bugfix": [
+					"Scrolling lists with item tips (bag, Equipment, Mobile Trader, UP Shop, and the rest) no longer flashes tips on and off or lags the window."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 128,
+				"F": 0
+			},
+			"title": "Inventory filter icon picker",
+			"changes": {
+				"feature": [
+					"You choose which category filter icons sit on the bag bar, including Bonds, Events, Premium, Recipes, Avatar parts, Cards, Collectibles, and Sets.",
+					"Icons that do not fit the bag width open from an Other menu instead of shrinking."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 127,
+				"F": 2
+			},
+			"title": "Wear tip during bag scroll",
+			"changes": {
+				"bugfix": [
+					"While you scroll the bag, item tips stay closed on Equipment slots too, so hovering Wear no longer flashes tips and lags."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 127,
+				"F": 1
+			},
+			"title": "Inventory sort across pages",
+			"changes": {
+				"bugfix": [
+					"Sorting (name, price, and the rest) now runs on the full bag before paging, so A–Z / high–low order is correct across every page."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 127,
+				"F": 0
+			},
+			"title": "Inventory bag height rows",
+			"changes": {
+				"feature": [
+					"Bag height (rows) replaces bag page length: the Inventory window grows taller with more rows, like bag width does with columns.",
+					"Row height tops out around the Mobile Trader / Union Pacific Shop window so the bag does not tower over it."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 126,
+				"F": 0
+			},
+			"title": "Inventory filter icons larger",
+			"changes": {
+				"feature": [
+					"Category filter icons are larger (45px) so they match the Menu Items art better and stay easier to click."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 125,
+				"F": 1
+			},
+			"title": "Inventory sort menu sections",
+			"changes": {
+				"bugfix": [
+					"The sort menu splits Order (Ascending / Descending) from Sort by (Item id, Name, and the rest) with clear section labels."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 125,
+				"F": 0
+			},
+			"title": "Inventory bag defaults",
+			"changes": {
+				"feature": [
+					"New installs default bag width to 9 columns, bag page length to 45 rows, and category menu length to 7."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 124,
+				"F": 4
+			},
+			"title": "Inventory category menu below",
+			"changes": {
+				"bugfix": [
+					"Usable, Buffs, Crafting, and Products menus open under the filter button again instead of floating above the inventory on the map."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 124,
+				"F": 3
+			},
+			"title": "Inventory sort menu click",
+			"changes": {
+				"bugfix": [
+					"Clicking the yellow sort arrow opens the sort list again. It was getting a bad mouse position and could open off the top of the window."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 124,
+				"F": 2
+			},
+			"title": "Inventory sort button menu",
+			"changes": {
+				"bugfix": [
+					"The empty sort bar in the inventory title is gone. The yellow arrow button opens the full sort menu (Ascending, Descending, and every sort key)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 124,
+				"F": 1
+			},
+			"title": "Inventory search keys parchment",
+			"changes": {
+				"bugfix": [
+					"The Inventory search keys window stretches the parchment background across the full frame so the map no longer shows through at the top."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 124,
+				"F": 0
+			},
+			"title": "Inventory sort direction button",
+			"changes": {
+				"feature": [
+					"Ascending and descending is its own yellow arrow button next to Search, like the game resize control, instead of a second dropdown."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 123,
+				"F": 1
+			},
+			"title": "Bag scroll tip thrash",
+			"changes": {
+				"bugfix": [
+					"Scrolling a bag while the mouse moves no longer flashes item tooltips on and off and lag the inventory.",
+					"Item tips stay closed through Smooth Scrollbars coasting too, not only while the wheel is moving."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 123,
+				"F": 0
+			},
+			"title": "Inventory bag width columns",
+			"changes": {
+				"feature": [
+					"You can set bag width from 6 to 12 columns, like the small and large game bags, together with the row setting for page size.",
+					"Category filter icons shrink or merge into a Products menu so the filter bar still fits every column width.",
+					"Category filter icons use the Menu Items sprite sheet, with hover and selected states from that art."
+				],
+				"bugfix": [
+					"Bonus, Work, and Quest product tabs clear leftover Usable/Buffs filters and leftover search text so the bag is not left empty.",
+					"Sort dropdowns use the game select boxes and open upward so they cover less of the item grid.",
+					"Inventory search keys window is taller so the last key and Save/Defaults/Cancel fit."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 122,
+				"F": 1
+			},
+			"title": "Inventory title no longer covers the bag icon",
+			"changes": {
+				"bugfix": [
+					"Inventory window title no longer starts with ClothCalc, so the name does not sit on top of the bag icon and the sort controls."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 122,
+				"F": 0
+			},
+			"title": "Inventory page and category menu sizes",
+			"changes": {
+				"feature": [
+					"Bag page length can go down to 6 rows so one page fills the window without an inner scrollbar.",
+					"Category menu length can go down to 5 entries."
+				],
+				"bugfix": [
+					"Category menus (Usable, Buffs, Crafting) respect the length setting and scroll when there are more entries."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 121,
+				"F": 3
+			},
+			"title": "Item tip on bag scroll",
+			"changes": {
+				"bugfix": [
+					"Item tooltips close when you scroll a bag inventory, so the tip no longer covers the items you are browsing."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 121,
+				"F": 2
+			},
+			"title": "Inventory ClothCache pins",
+			"changes": {
+				"bugfix": [
+					"ClothCache pinning-bucket items show again at the front of ClothCalc Inventory, with the same gold outline."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 121,
+				"F": 1
+			},
+			"title": "Inventory scroll setup",
+			"changes": {
+				"bugfix": [
+					"ClothCalc Inventory finishes opening instead of dying when the bag scroll pane is built."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 121,
+				"F": 0
+			},
+			"title": "Inventory search keys",
+			"changes": {
+				"feature": [
+					"You can change the special characters used in Inventory search from Settings or the gear next to bag search."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 120,
+				"F": 1
+			},
+			"title": "Inventory window empty",
+			"changes": {
+				"bugfix": [
+					"ClothCalc Inventory opens with categories, search, and items again instead of an empty parchment window."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 120,
+				"F": 0
+			},
+			"title": "World maps tabs",
+			"changes": {
+				"feature": [
+					"Duel map, Ghost towns, Storesearch, Market Map, and Alliance Map share one World maps window with tabs, like Settings.",
+					"A World maps button on the right bar is on by default and opens the shared window.",
+					"Separate Duel map, Ghost towns, Storesearch, Market Map, and Alliance Map buttons stay off unless you turn them on.",
+					"Turning on any separate map button hides the shared World maps button, because that shortcut already opens the same tabbed window.",
+					"World maps tabs are ordered Market Map, Storesearch, Ghost towns, Alliance Map, then Duel map."
+				],
+				"bugfix": [
+					"The World maps window stretches the premium parchment background across the full frame again, instead of a flat grey strip behind the tabs and toolbars."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 119,
+				"F": 0
+			},
+			"title": "Duel map column icons",
+			"changes": {
+				"feature": [
+					"Duel map column headers for name, town, XP, waytime, start duel, and center map use game icons instead of long text.",
+					"Duel map level columns are labeled LvL and D-LvL."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 118,
+				"F": 2
+			},
+			"title": "Map windows sticky",
+			"changes": {
+				"bugfix": [
+					"The Ghost towns world map stays visible while you scroll the low and high construction lists, like the Duel map.",
+					"The Alliance map world map stays visible while you scroll the ranking list, like the Duel map.",
+					"The Shop search world map stays visible while you scroll the town results list, like the Duel map.",
+					"The Market map county collage stays visible while you scroll the town offers list, like the Duel map."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 118,
+				"F": 1
+			},
+			"title": "Duel map frame fit",
+			"changes": {
+				"feature": [
+					"The Duel map search bar and loading bar sit above the map so the controls stay visible while you look at the map.",
+					"Duel map waytime and player-count filters use the game dropdowns instead of plain browser selects."
+				],
+				"bugfix": [
+					"The Duel map progress bar and opponent list stay inside the window frame instead of spilling over the right and bottom edges.",
+					"Duel map list and progress bar sizing and padding line up cleanly with the window frame."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 118,
+				"F": 0
+			},
+			"title": "Ghost towns map",
+			"changes": {
+				"feature": [
+					"Ghost towns opens at Market Map size with the same stretched parchment background, and a world map of ghost towns above the low and high construction lists.",
+					"Map markers are green for low construction, orange for high, and gray for the rest. Click a marker or a list position to center the world map."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 117,
+				"F": 2
+			},
+			"title": "Overlay HUD drag",
+			"changes": {
+				"bugfix": [
+					"Dragging the Overlay HUD keeps the full solid panel under the cursor, instead of a faint half-gone ghost that was hard to place."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 117,
+				"F": 1
+			},
+			"title": "Map parchment backgrounds",
+			"changes": {
+				"bugfix": [
+					"The Alliance map window uses the same stretched parchment background as Market Map instead of a dark empty plate behind the list.",
+					"The Shop search window uses the same stretched parchment background as Market Map instead of showing the world map through the sides."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 117,
+				"F": 0
+			},
+			"title": "Duel map own window",
+			"changes": {
+				"feature": [
+					"The Duel map is only on the right bar now. It opens its own window (same size as Market Map) instead of a tab inside Duels."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 116,
+				"F": 0
+			},
+			"title": "Ghost towns button",
+			"changes": {
+				"feature": [
+					"A right bar button opens a list of ghost towns sorted by construction points: low on the left, high on the right. Click a position to center the map.",
+					"While this is on, Clothcache's Ghosttowns entry stays off so the two scripts do not show the same list twice."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 115,
+				"F": 1
+			},
+			"title": "Overlay HUD defaults",
+			"changes": {
+				"feature": [
+					"Overlay HUD starts on with basics, bonuses, fort battle, and event shop visible. Duel values and the note stay off until you turn them on."
+				],
+				"bugfix": [
+					"While Overlay HUD is on, Clothcache's Overlay checkboxes stay off and cannot be turned back on from Clothcache settings.",
+					"Trying to turn Clothcache Overlay back on is blocked before it can show, with the same warning used for other Clothcache conflicts."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 115,
+				"F": 0
+			},
+			"title": "Market offer amount limits",
+			"changes": {
+				"feature": [
+					"When creating a market offer, Amount and Auctions are number fields capped to how many of that item you have in your bag."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 114,
+				"F": 0
+			},
+			"title": "Bigger inventory window",
+			"changes": {
+				"feature": [
+					"The bag can use a larger window with category icons, search, and sorting.",
+					"While this is on, TW Inventory Reloaded's bag window stays off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 113,
+				"F": 0
+			},
+			"title": "Fort battle statistics",
+			"changes": {
+				"feature": [
+					"A sword on the Last battles list opens detailed fort battle statistics: team, ranking, weapons, rounds, and a player log.",
+					"Export copies the battle or a single statistic table to the clipboard, and Import battle in the script window pastes a saved export back in.",
+					"While this is on, Fortbattle Tool's matching battle statistics stay off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 112,
+				"F": 0
+			},
+			"title": "Overlay HUD",
+			"changes": {
+				"feature": [
+					"A movable Overlay HUD can show class, duel values, equipment bonuses, fort battle numbers, limited event shop items, and a small notebook on the screen.",
+					"While the Overlay HUD is on, Clothcache's Overlay stays off so the two scripts do not stack the same panel."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 111,
+				"F": 1
+			},
+			"title": "Clothcache Extras clicks",
+			"changes": {
+				"bugfix": [
+					"Clothcache Extras buttons open their windows again when TW-DB is also running."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 111,
+				"F": 0
+			},
+			"title": "Duel map sidebar button",
+			"changes": {
+				"feature": [
+					"A Duel map button on the right bar opens the Duels window straight on the Duel map tab."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 110,
+				"F": 0
+			},
+			"title": "Combo calculator",
+			"changes": {
+				"feature": [
+					"A Combo calculator button on the sidebar opens next to your equipment and finds strong outfits for skills, fort battle, or other bonuses.",
+					"A Combo comparison button lets you put two outfits side by side and compare their bonuses, including full, item-only, or set-only modes.",
+					"While these are on, TW Inventory Reloaded's matching combo windows stay off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 109,
+				"F": 2
+			},
+			"title": "Cemetery TWIR conflict peel",
+			"changes": {
+				"bugfix": [
+					"While cemetery critical hits are on, TW Inventory Reloaded’s KO-name popups are cleared more reliably so both scripts do not stack the same cemetery tips."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 109,
+				"F": 1
+			},
+			"title": "Alliance join-date units",
+			"changes": {
+				"bugfix": [
+					"Alliance join ages use Y, M, and D for years, months, and days so they do not look like hours, minutes, or seconds."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 109,
+				"F": 0
+			},
+			"title": "Smart chat formatting",
+			"changes": {
+				"feature": [
+					"Chat can show image and video embeds, *bold* text, and [item=…] links with item tooltips.",
+					"While this is on, TW Inventory Reloaded's matching smart-chat option stays off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 108,
+				"F": 0
+			},
+			"title": "Duel map tab",
+			"changes": {
+				"feature": [
+					"Duels window gets a Duel map tab with a county map of nearby opponents, travel filters, and start-duel links. Same map size as Market Map. While this is on, Clothcache and Essentials duel maps stay off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 107,
+				"F": 0
+			},
+			"title": "Map window sizes",
+			"changes": {
+				"feature": [
+					"The Alliance map sidebar window and world map are larger, matching the Market map window size.",
+					"The Shop search sidebar window and world map are larger, matching the Market map window size."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 106,
+				"F": 0
+			},
+			"title": "Smooth game scrollbars",
+			"changes": {
+				"feature": [
+					"Mouse-wheel scrolling in game windows flicks and coasts smoothly instead of jumping in steps. Works on the usual game scrollbars. You can turn it off in settings."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 105,
+				"F": 0
+			},
+			"title": "Town shop sell window",
+			"changes": {
+				"feature": [
+					"Sell all but one now uses the same sell window at town shops as at the Mobile Trader, including the Max-1 button when you own three or more."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 4
+			},
+			"title": "Mobile trader sell dialog",
+			"changes": {
+				"bugfix": [
+					"Selling at the Mobile Trader / Union Pacific sell bag no longer locks up the page after the Clothcache sell conflict fix."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 3
+			},
+			"title": "Item tip width after Ctrl shortcuts",
+			"changes": {
+				"bugfix": [
+					"Holding Ctrl for shortcut tips no longer leaves a huge empty tip shell after you release Ctrl, and the item body fills the tip width again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 2
+			},
+			"title": "Town shop sell with Clothcache",
+			"changes": {
+				"bugfix": [
+					"With Sell all but one on, Clothcache's town shop sell hook is disabled so selling to the gunsmith, tailor, or general store no longer locks up the page."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 1
+			},
+			"title": "Item tip shortcut width",
+			"changes": {
+				"bugfix": [
+					"Item tips grow with the shortcut tips row (including Greek Ctrl Hold to show shortcuts), so that line is no longer clipped and the tip no longer jumps narrower on the next pointer move."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 104,
+				"F": 0
+			},
+			"title": "Bag trader and market badges",
+			"changes": {
+				"feature": [
+					"At the Mobile Trader and town shops, bag items that cannot be sold show the same crossed dollar mark as in the Union Pacific shop.",
+					"On the Market Sell tab, bag items that cannot be auctioned show that same crossed dollar mark."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 103,
+				"F": 0
+			},
+			"title": "Item tip trader sell status",
+			"changes": {
+				"feature": [
+					"Item tips always show buy and sell dollar prices when the item can go to the trader or the market.",
+					"Trader sellable and Not trader sellable now sit in the tip footer under Upgradeable, with Market auctionable below that.",
+					"Items that cannot go to the trader and cannot go to the market no longer show buy or sell dollar prices."
+				],
+				"main": [
+					"Removed the old lowest Market price line and its setting from improved item tips."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 102,
+				"F": 0
+			},
+			"title": "UP shop longtimer medal prices",
+			"changes": {
+				"feature": [
+					"Union Pacific longtimer offers sync as the matching bonus-medal items, with nugget prices for each duration (3, 14, 90, 365 days)."
+				],
+				"bugfix": [
+					"Item tips always prefer the live Union Pacific shop price when that offer is in the shop, even if the saved catalog row is locked. Locked still keeps the saved row for when the offer is gone.",
+					"Union Pacific sync now reads object-shaped shop buckets, so longtimer offers are no longer skipped."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 101,
+				"F": 2
+			},
+			"title": "Dev UP shop category edit",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Expanded UP shop price cards include a shop category field, so manually added offers can get a category before you copy JSON.",
+					"Shop category icons sit next to that field so you can pick an existing tab; type in the field when you need a new key.",
+					"The Hot tab is left out of those icons, since those offers already belong under another shop category.",
+					"The same shop category icons also filter the top toolbar list (click again to clear)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 101,
+				"F": 1
+			},
+			"title": "Item tip width for shortcuts",
+			"changes": {
+				"bugfix": [
+					"Item tips stay at least as wide as the shortcut tips row, so the tip no longer shrinks on the next pointer move when the item body is narrower than Ctrl Hold to show shortcuts."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 101,
+				"F": 0
+			},
+			"title": "Current equipment label badge",
+			"changes": {
+				"feature": [
+					"The Current equipment line and shortcut tips bar now share one strip on worn-item tips, with bold Current equipment text."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 5
+			},
+			"title": "Current equipment tip on chat item links",
+			"changes": {
+				"bugfix": [
+					"Hovering a wearable item link in chat now shows the Current equipment compare tip, same as Notes, notebook, and the bag."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 4
+			},
+			"title": "Item tips work again after a chat or notes hover",
+			"changes": {
+				"bugfix": [
+					"After hovering one item link in chat, notebook, or Notes, the next tip (there or in the bag) shows again. You no longer need a second bag hover to unstick it."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 3
+			},
+			"title": "Chat and notes item tips park like the bag",
+			"changes": {
+				"bugfix": [
+					"Item links in chat, notebook, Notes, and the quest tracker park beside the link and stay put, same as Inventory or Bag, instead of sliding with the mouse."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 2
+			},
+			"title": "Item tooltips near chat and notes follow the cursor",
+			"changes": {
+				"bugfix": [
+					"Hovering an item link in chat, notebook, or Notes no longer parks the big tooltip down by the Chat rooms panel; it stays with the cursor again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 1
+			},
+			"title": "TW-DB loading text breath feels slower and complete",
+			"changes": {
+				"bugfix": [
+					"The splash \"Loading …\" breath starts fully visible, runs up to about 3 seconds (two slow fades), and the trailing \"...\" fades with the words."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 100,
+				"F": 0
+			},
+			"title": "Sidebar button uses the script name locale",
+			"changes": {
+				"feature": [
+					"The TW-DB menubar button tooltip now comes from the script.name translation (\"TW-DB.info | BB\").",
+					"The splash end label is \"Loading\" plus script.name (localized via script.loading)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 99,
+				"F": 0
+			},
+			"title": "TW-DB loading text breathes before the map opens",
+			"changes": {
+				"feature": [
+					"\"Loading TW-DB\" gently fades in and out at least twice before the splash closes and the game continues."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 7
+			},
+			"title": "TW-DB loading text stays on the last step",
+			"changes": {
+				"bugfix": [
+					"\"Loading TW-DB\" no longer appears mid-bar (around 58%). It waits until the last progress step, then stays until the splash closes."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 6
+			},
+			"title": "TW-DB loading text waits for the last bar step",
+			"changes": {
+				"bugfix": [
+					"\"Loading TW-DB\" now waits until the game progress bar is on its last step, instead of appearing around 14% when the game becomes ready."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 5
+			},
+			"title": "TW-DB loading text only at the very end",
+			"changes": {
+				"bugfix": [
+					"\"Loading TW-DB\" no longer jumps in as the second loading message, and it no longer shows with a double \"...\"."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 4
+			},
+			"title": "Early features wait for a real $",
+			"changes": {
+				"bugfix": [
+					"TW-DB no longer throws \"$ is not a function\" during a slow login when the town forum blink or work notification clear features start too early."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 3
+			},
+			"title": "TW-DB loading text shows at the end",
+			"changes": {
+				"bugfix": [
+					"The loading screen keeps the normal game messages first. \"Loading TW-DB...\" only appears at the end, when TW-DB is the last step."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 2
+			},
+			"title": "Loading-screen gate waits for the real game",
+			"changes": {
+				"bugfix": [
+					"TW-DB waits for the game client (not only jQuery) before starting, so language files load and buttons show real text again.",
+					"Login no longer sits on the loading screen for minutes with raw keys like banking.deposit_money."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 1
+			},
+			"title": "Loading-screen gate waits for jQuery",
+			"changes": {
+				"bugfix": [
+					"TW-DB no longer crashes on login with \"jQuery is not defined\" when it starts before the game finishes loading."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 98,
+				"F": 0
+			},
+			"title": "Game stays on the loading screen until TW-DB is ready",
+			"changes": {
+				"feature": [
+					"The West loading screen stays up until TW-DB finishes loading, so you do not see the map half-ready.",
+					"If the loading screen already closed, TW-DB brings it back (or a simple black cover) until it is ready."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 97,
+				"F": 2
+			},
+			"title": "Replace equipment Yes/No works again",
+			"changes": {
+				"bugfix": [
+					"Replace equipment, Rename, and Delete confirm windows close when you press Yes or No instead of sticking on screen.",
+					"Delete equipment set confirmation is wider with more space between the text and the Yes/No buttons.",
+					"Delete confirmation puts \"This cannot be undone.\" on its own centered line in a soft red."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 97,
+				"F": 1
+			},
+			"title": "Advent calendar follows server time",
+			"changes": {
+				"bugfix": [
+					"The surprise calendar reminder and midnight refresh use the same server clock as the chat bar, not your PC's local day."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 97,
+				"F": 0
+			},
+			"title": "Equipment manager confirmations stay on top",
+			"changes": {
+				"feature": [
+					"Deleting an equipment set asks for confirmation first, so a misclick does not wipe the set."
+				],
+				"bugfix": [
+					"Replace equipment and Rename windows open in front of the Equipment manager instead of behind it."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 4
+			},
+			"title": "Global toggles and language dropdown stay in sync",
+			"changes": {
+				"bugfix": [
+					"Turning on one setting with global settings enabled no longer lets another world's older off values wipe that toggle in the shared bag.",
+					"The language dropdown matches the language the settings window is actually using, instead of staying on English while the rest of the window is Greek."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 3
+			},
+			"title": "No map-center button for Saloon quest givers",
+			"changes": {
+				"bugfix": [
+					"Quest giver windows for NPCs that only live in the Saloon (Henry, the Sheriff, Waupee, Kiki, Lili, Mimi, and the others there) no longer show the map-center button in the title."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 2
+			},
+			"title": "Global settings no longer overwritten by other worlds",
+			"changes": {
+				"bugfix": [
+					"With global settings on, opening another world no longer writes that world's older toggles over the shared settings, so a feature you just enabled stays on everywhere after a reload."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 1
+			},
+			"title": "Hidden fort battle reminders clear after the battle",
+			"changes": {
+				"bugfix": [
+					"A fort battle you hid with X is dropped from the hidden list once that battle has ended, even if you were offline when it finished."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 96,
+				"F": 0
+			},
+			"title": "Go to walk finds map quest places",
+			"changes": {
+				"feature": [
+					"Go to … walk (for example Bonnie's Farm) uses a built-in list of map quest places so travel works even when that tile is not loaded on the map yet.",
+					"Quest giver windows use the same map-center icon in the title as fort battle, instead of a walk icon next to the employer name.",
+					"Go to … walk icons only appear on those requirements: before the text while active, after the text when the step is completed."
+				],
+				"bugfix": [
+					"Places you have already seen on the map are remembered for later Go to walks, so the same destination keeps working after a reload.",
+					"Go to … walk icons also appear when the game leaves out the walk type on the requirement (before and after accepting).",
+					"The quest giver window map-center icon shows more reliably when the employer window opens."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 95,
+				"F": 2
+			},
+			"title": "UP shop prices auto-sync on open",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Opening the UP shop prices Dev panel syncs from the shop once per session, like Set events and Quest job drops."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 95,
+				"F": 1
+			},
+			"title": "Quest reward \"or\" centered on the choices",
+			"changes": {
+				"bugfix": [
+					"When quest reward choices stack, the \"or\" label is centered on the reward boxes instead of sitting on the left of the empty row."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 95,
+				"F": 0
+			},
+			"title": "Chest analyzer view icons",
+			"changes": {
+				"feature": [
+					"The Chests / events dropdown in the message analyzer shows a small icon next to each entry (chests, advent calendar, fair, Oktoberfest, and the other event types) so they are easier to tell apart."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 94,
+				"F": 1
+			},
+			"title": "UP shop prices Dev actions",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"UP shop prices cards keep Revert and drop Delete, matching Set events: undo overrides back to the shipped catalog.",
+					"UP shop prices toolbar puts add, Sync, and Copy JSON in the same order and chrome as Quest job drops.",
+					"UP shop prices has a Needs review flag filter like Set events and Quest job drops (defaults to review).",
+					"UP shop prices Dev panel nav uses the iconset dollar sprite instead of the shop currency glyph."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 94,
+				"F": 0
+			},
+			"title": "Walk button on Go to quest steps",
+			"changes": {
+				"feature": [
+					"Go to … quest requirements (quest window and Quest Tracker) show the Equip walk icon so you can travel to that place in one click, not only to the quest giver name."
+				],
+				"bugfix": [
+					"The Go to walk icon always appears even when map coordinates are not loaded yet; if a click cannot start the walk, you get a clear message instead of a silent no-op."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 93,
+				"F": 0
+			},
+			"title": "Script buttons keep label padding",
+			"changes": {
+				"feature": [
+					"Buttons added by the script grow with their label and keep a little side padding, so long text is not cut off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 92,
+				"F": 1
+			},
+			"title": "Quest reward \"or\" sits between wrapped choices",
+			"changes": {
+				"bugfix": [
+					"When quest reward choices wrap (wide boxes or a 4th/5th choice), the \"or\" label sits centered between the rows instead of hanging to the left of the next box."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 92,
+				"F": 0
+			},
+			"title": "Trader strip above item picture",
+			"changes": {
+				"feature": [
+					"The Union Pacific Trader strip sits above the item picture, still using the shop category name."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 91,
+				"F": 1
+			},
+			"title": "Quest reward \"or\" stays with the next choice",
+			"changes": {
+				"bugfix": [
+					"When quest reward choices wrap to the next line, the \"or\" label moves with the next choice instead of sitting alone beside the first box."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 91,
+				"F": 0
+			},
+			"title": "Trader strip under prices",
+			"changes": {
+				"feature": [
+					"The Union Pacific Trader strip sits under the prices (before craft / other blocks), with a slightly larger icon and label.",
+					"The strip label uses the Union Pacific Shop category name (same text as the Mobile Trader tab hover)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 90,
+				"F": 1
+			},
+			"title": "Clothcache click crash with quest utilities",
+			"changes": {
+				"bugfix": [
+					"With Clothcache installed, clicks no longer throw ev.target.closest is not a function when the click lands on text (that crash could also keep Clothcache startup retrying).",
+					"Quest Tracker utility refresh no longer force-rebuilds every quest through updateQuest, which was fighting Clothcache quest hooks during load."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 90,
+				"F": 0
+			},
+			"title": "Quest utilities on Quest Tracker",
+			"changes": {
+				"bugfix": [
+					"Walk to quest giver finds map coordinates more reliably (quest coords, active employer, or map markers) so the Equip icon actually appears and starts the walk.",
+					"Quest Tracker refreshes after quest utilities load, so craft / market / shop / wear / item count icons show on tracked requirements instead of only in the quest window."
+				],
+				"feature": [
+					"Walk to quest giver also shows on the Quest Tracker title row."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 89,
+				"F": 0
+			},
+			"title": "Trader strip under item name",
+			"changes": {
+				"feature": [
+					"The Union Pacific Trader marker sits as a strip under the item name with the trader icon and label, instead of a small corner badge on the picture."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 88,
+				"F": 1
+			},
+			"title": "UP shop prices skip Trader tab",
+			"channel": "dev",
+			"changes": {
+				"bugfix": [
+					"UP shop prices no longer pull or show Trader-tab offers; those stay only for the Trader icon. Other shop categories still sync and edit as before."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 88,
+				"F": 0
+			},
+			"title": "Union Pacific Trader icon on tooltips",
+			"changes": {
+				"feature": [
+					"Item tooltips can show the Union Pacific Trader icon on the item picture when that item is currently in the Trader shop tab."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 3
+			},
+			"title": "Dev tab UP shop prices layout",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"UP shop prices cards match Set events and Quest job drops: item box, badges, collapse/expand, and a price preview line.",
+					"Currency filters and offer toggles use the shop currency icons instead of letter checkboxes.",
+					"Offer short name and category are badges next to the item title; discount and limited-time fields are no longer edited in the panel."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 2
+			},
+			"title": "Hide Friend online pop-ups works again",
+			"changes": {
+				"bugfix": [
+					"With Hide the Friend online pop-ups on, the Friend online toast no longer appears when a friend logs in."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 1
+			},
+			"title": "Quest reward choices stay on the page",
+			"changes": {
+				"bugfix": [
+					"Quest reward choices with several items no longer run off the right edge of the quest book; they still sit up to three per row with \"or\" between them, and wrap when the page is too narrow."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 87,
+				"F": 0
+			},
+			"title": "Walk to quest giver from the quest window",
+			"changes": {
+				"feature": [
+					"Quest windows can show the Equip icon next to the quest giver name so you can walk there in one click.",
+					"Turn it on under Quest window utilities. If Use Speed Set is on, the sign post dialog still offers that choice."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 86,
+				"F": 0
+			},
+			"title": "Read all telegrams button width",
+			"changes": {
+				"bugfix": [
+					"The Read all telegrams button grows with its label and keeps the normal game side padding, so long text is not cut off in the footer."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 85,
+				"F": 2
+			},
+			"title": "Dev tab UP shop prices editor",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Dev tab has a new UP shop prices panel to browse, edit, lock, add, delete, and export Union Pacific shop offers used in item tooltips.",
+					"Offers are stored in assets/up_shop_prices.json like set events: sync from the live shop, save overrides, then copy JSON to commit.",
+					"Locked catalog offers stay when you refresh from the shop so you can keep test prices."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 85,
+				"F": 1
+			},
+			"title": "Settings conflict labels on beta",
+			"changes": {
+				"bugfix": [
+					"Beta and release again show the red conflicting userscript labels in Settings when another script is installed.",
+					"Opening Settings loads the conflict list if it was still missing, so the labels appear without a full page reload.",
+					"Other overlapping-script protections (feature guards, preference scrubbing, Advent / item tooltip sync, friend popup peels) again run on beta and release after the shared conflict pack loads."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 85,
+				"F": 0
+			},
+			"title": "Advent calendar reminder and highlight",
+			"changes": {
+				"feature": [
+					"While today's Advent calendar door is still closed, a notification icon appears so you do not forget to open it.",
+					"The icon stays after you click it and only goes away once you open a calendar door.",
+					"In the Advent calendar window, today's door gets a gold outline so it is easy to find.",
+					"When this is on, Clothcache and TWIR Advent reminders / door highlights are turned off so you do not get duplicates."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 84,
+				"F": 0
+			},
+			"title": "Multi-world login stays alive",
+			"changes": {
+				"bugfix": [
+					"Opening many worlds together no longer piles early script requests (task queue, map, forts, sleep, collector, job beans) in lockstep and trips Log out as often.",
+					"Worlds claim shared startup delay slots so tabs do not all hammer the account session at the same second.",
+					"When a world still dies, the TW-DB error log records Game session ended once (with the last request hint) instead of staying silent while the console only shows invalid session."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 83,
+				"F": 1
+			},
+			"title": "Day 5 login bonus spotlight fix",
+			"changes": {
+				"bugfix": [
+					"On day 5 of the daily login bonus, the spotlight again applies even when the dialog opens before the script finishes loading.",
+					"The extra Don't miss this label under Collect is gone; only the dim and spotlight remain."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 83,
+				"F": 0
+			},
+			"title": "Multi-world duel bar session spam",
+			"changes": {
+				"bugfix": [
+					"Opening several worlds at once no longer lets the duel motivation bar fire early Ajax on every tab in lockstep and trip Log out / invalid session.",
+					"After the game session dies, the duel bar stops retrying every second so the error log is not flooded with the same invalid session line."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 82,
+				"F": 1
+			},
+			"title": "Dev visible text scraper",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Dev tab has a Texts panel that can harvest every visible game UI string while you play.",
+					"Start it, open Market, Church, tooltips and other windows, then copy the collected texts as JSON for translation work.",
+					"The Texts harvester also reads button TextArt labels, tab names, HTML titles, job name data attributes, custom dropdowns, and text inside open windows even when rows are scrolled off-screen."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 82,
+				"F": 0
+			},
+			"title": "Set job bonuses speak your language",
+			"changes": {
+				"bugfix": [
+					"Item and set bonuses that give labor points for a job no longer keep the English job name in other languages.",
+					"Game language packs rebuild those lines from real job names, so switching language no longer shows mixed Greek or German with English leftovers.",
+					"When your script language differs from the world language, item tooltips now use that language for labor-point lines, percent bonuses, fort-battle labels, weapon types, Set bonus, and Requires.",
+					"Set-bonus lines and weapon type / Requires / Damage labels are rewritten on tooltip paint, so an English world with a Greek script language no longer leaves those lines in English.",
+					"Level requirement text on item tooltips follows the script language too when the world language differs.",
+					"Upgraded items keep the script-language name (packs often only store the base *000 id).",
+					"Job names on labor-point lines prefer the official scraped .job_names lists instead of machine translation."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 81,
+				"F": 0
+			},
+			"title": "Hide Friend online pop-ups",
+			"changes": {
+				"feature": [
+					"You can turn off the Friend online toast so friends logging in no longer flash a notice.",
+					"When this is on, the toast is skipped before it is built, so a flood of logins does not fill the notice bar.",
+					"When this is on, The West Essentials FriendsPop stays off so the two do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 80,
+				"F": 0
+			},
+			"title": "Day 5 login bonus spotlight",
+			"changes": {
+				"feature": [
+					"On day 5 of the daily login bonus, the other days fade and today stands out with a short reminder so you do not miss collecting it.",
+					"When this is on, The West Essentials MarkDaily highlight stays off so the two do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 79,
+				"F": 1
+			},
+			"title": "Hide finished achievements more reliably",
+			"changes": {
+				"bugfix": [
+					"Finished achievements stay hidden when you open the Achievements list or switch folders, without needing the spinner trick.",
+					"Clicking the same Achievements folder again shows finished ones; click once more to hide them again.",
+					"Re-clicking a main Achievements folder (for example Versus) no longer folds its subfolders; only another main folder collapses it.",
+					"Opening the Achievements tab expands General on the first load instead of leaving it folded while its list is shown.",
+					"Expanding an Achievements folder (for example Social) scrolls that folder to the top of the left list and lets you reach Events and Heroic deeds without them being cut off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 79,
+				"F": 0
+			},
+			"title": "Quest tracker, messages, and health text polish",
+			"changes": {
+				"feature": [
+					"Quest tracker tabs are no longer cut off, and there is a little space between quests.",
+					"Message filters have space between them so the labels do not run together.",
+					"Health and energy numbers use the same text shadow as the duel protection bar when that feature is on."
+				],
+				"bugfix": [
+					"The Read all telegrams button grows with longer labels so Greek (and other) text is no longer cut off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 78,
+				"F": 0
+			},
+			"title": "Version Features color legend again",
+			"changes": {
+				"feature": [
+					"If you close the Version Features color tip, Show color legend brings the FEATURE / BUGFIX / MAINTENANCE / DEV key back."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 77,
+				"F": 0
+			},
+			"title": "Advent calendar in Chest Analyzer",
+			"changes": {
+				"feature": [
+					"Opening Advent calendar doors now counts rewards in the Chest Analyzer under Advent calendar, split into on time, too early, and too late."
+				],
+				"bugfix": [
+					"Advent door rewards no longer disappear from the event view after the first open (tiers stay in sync with the recorded items)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 76,
+				"F": 0
+			},
+			"title": "Slimmer compatibility and next-action code",
+			"changes": {
+				"main": [
+					"Shared helpers cut repeated Clothcache, TWIR, and Essentials conflict handling so the same protections use less duplicate code.",
+					"Next-action source icons and free-spin rows share one table-driven path instead of copy-pasted twins.",
+					"Item tooltip modifier keys reuse the same input helpers as fort battle popups."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 75,
+				"F": 2
+			},
+			"title": "Multi-world login session errors",
+			"changes": {
+				"bugfix": [
+					"Logging into several worlds at once (for example Arizona, Colorado, Briscoe, Juarez) no longer piles startup requests on top of each other and trips Log out / invalid session as often.",
+					"Each world waits a different delay before early Ajax and ranking warmup so tabs do not hit the shared account session in lockstep.",
+					"When the game session dies, the Friends tab no longer writes a useless Failed to add error entry.",
+					"The error log now keeps the real message for string throws such as invalid session.",
+					"Outbound script links always use http or https, so a local file install no longer builds file links that Firefox blocks."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 75,
+				"F": 1
+			},
+			"title": "Daily experience day list cleanup",
+			"changes": {
+				"bugfix": [
+					"Closing the Daily experience window also closes its open day list so the dates do not stay on the map."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 75,
+				"F": 0
+			},
+			"title": "Login no longer kicks you out",
+			"changes": {
+				"bugfix": [
+					"Logging in with the script on no longer sometimes shows Log out with An unexpected error occurred and freezes the game on invalid session.",
+					"Startup ranking and early status requests wait until the game session is ready, and rankings load in smaller pages instead of one huge request."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 74,
+				"F": 1
+			},
+			"title": "Script language for game item names",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"In the development build, you can use your script language for game item names, set names, and matching game text when it differs from the world language.",
+					"The option is under Miscellaneous. It does not change your Account language, and needs a published language pack on the CDN."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 74,
+				"F": 0
+			},
+			"title": "Quest tracker stays normal width",
+			"changes": {
+				"bugfix": [
+					"The quest tracker no longer picks up the chat-window drag behavior from scrollable tabs, which could stretch it into a thin bar with the resize handle far to the right."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 73,
+				"F": 1
+			},
+			"title": "Error log notes long page freezes",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"When the game tab freezes for a few seconds, the development build adds a note to the error log after it recovers, with clues such as language override, ClothCache, and recent boot steps.",
+					"You can turn freeze logging off under Miscellaneous."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 73,
+				"F": 0
+			},
+			"title": "Common buttons use script language again",
+			"changes": {
+				"feature": [
+					"OK, Cancel, Yes, No, and Save buttons follow the script language files again instead of the game's built-in button words.",
+					"Shared game labels such as item types, market bidder titles, equip actions, and fort class names now come from the script language files instead of scraping the game scripts."
+				],
+				"main": [
+					"Removed the game-script locale scraper."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 72,
+				"F": 1
+			},
+			"title": "Dev embeds English and Greek language files",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"The development build includes English and Greek script language files and game language packs so those can be tested without publishing first.",
+					"Other languages still load from the CDN when you switch to them in the development build."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 72,
+				"F": 0
+			},
+			"title": "Safer full game language packs",
+			"changes": {
+				"feature": [
+					"Game language packs now also cover skill names, skill descriptions, inventory category names, employer names, and weekday names where the game stores them as safe language data.",
+					"Locales the game does not ship now get those extra game texts in their own language packs too.",
+					"Argentine and Mexican Spanish game packs are machine-translated from English instead of copying Spain Spanish."
+				],
+				"main": [
+					"Game language packs now only use vetted language data from the game cache instead of broad raw string scraping.",
+					"Pack validation now rejects broken tag text and code fragments before they can leak into tooltips or other game screens."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 71,
+				"F": 1
+			},
+			"title": "Current equipment tooltip label",
+			"changes": {
+				"bugfix": [
+					"Item tooltips no longer show stray text like ,display: above the Current equipment line on worn gear."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 71,
+				"F": 0
+			},
+			"title": "Game language follows the script",
+			"changes": {
+				"feature": [
+					"When your script language differs from the world language, item names, set names, and matching game lines can follow the script language.",
+					"Only the selected language pack is downloaded (separate from the script's own language files)."
+				],
+				"main": [
+					"Game language packs are built from the current game cache and published under languages/game.",
+					"Locales the game does not ship are machine-translated from English instead of copying another language."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 3
+			},
+			"title": "Number separators match the game",
+			"changes": {
+				"bugfix": [
+					"Big numbers in Daily XP, market summaries, trader sell, fort battle, rankings, and related screens use the same thousand separators as the game for each language."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 2
+			},
+			"title": "Equipment manager polish",
+			"changes": {
+				"bugfix": [
+					"Equipment manager set hover keeps the item silhouette centered when the Left click tip is wider in other languages.",
+					"Opening Equipment Sets again focuses the existing Equipment manager instead of stacking another copy.",
+					"Opening Equipment Sets clears the Equipment Sets tip so it no longer floats over the manager.",
+					"Equipment manager Save no longer flashes from the full Save button to the floppy icon on open."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 1
+			},
+			"title": "Character title sort polish",
+			"changes": {
+				"bugfix": [
+					"Title list sorting ignores leftover spaces in title names, so entries like Tea drinker no longer jump to the top.",
+					"No Title stays at the top of the sorted character title list."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 70,
+				"F": 0
+			},
+			"title": "Quest choice rewards grid",
+			"changes": {
+				"feature": [
+					"Quest reward choices sit in a grid of up to three per row, with \"or\" between the options.",
+					"Items packed inside one reward choice sit side by side instead of stacking.",
+					"While this is on, TWIR's quest reward layout patch stays off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 69,
+				"F": 0
+			},
+			"title": "Sorted character titles",
+			"changes": {
+				"feature": [
+					"Your character window title list is sorted A to Z instead of the game's dump order.",
+					"While this is on, TWIR's title sorting stays off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 68,
+				"F": 0
+			},
+			"title": "Work Clothes on building windows",
+			"changes": {
+				"feature": [
+					"Building windows get a Work Clothes button that finds the best items for that construction job.",
+					"While this is on, TWIR's building clothes button stays off so the two scripts do not fight."
+				],
+				"bugfix": [
+					"The Work Clothes button on building windows sits tight under the info rows, same as TWIR's layout."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 67,
+				"F": 1
+			},
+			"title": "Recruitment name filter with TWIR",
+			"changes": {
+				"bugfix": [
+					"With TW Inventory Reloaded installed, the pre-battle Recruitment tab no longer shows a second name filter beside ours."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 67,
+				"F": 0
+			},
+			"title": "Alliance join-date column",
+			"changes": {
+				"feature": [
+					"The alliance overview towns list shows how long ago each town joined, with the exact date on hover.",
+					"Join times in the alliance towns list use short units in the cell (like 9m / 9 μν.) and full words in the tooltip.",
+					"While the alliance join-date column is on, TWIR's alliance window join-date / map patch stays off."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 66,
+				"F": 0
+			},
+			"title": "Cemetery KO name popups",
+			"changes": {
+				"feature": [
+					"Hovering the KO column in the fort cemetery shows the knocked-out player names in a popup.",
+					"While this is on, TWIR's cemetery KO name popups stay off so the two scripts do not fight."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 65,
+				"F": 1
+			},
+			"title": "Skill color on item tooltips",
+			"changes": {
+				"bugfix": [
+					"Flat skill bonuses on item tooltips (like Horse head +1 Horseback Riding) show green again, same as other skills."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 65,
+				"F": 0
+			},
+			"title": "Market Map as its own window",
+			"changes": {
+				"feature": [
+					"Market Map is a button on the right bar that opens its own window, instead of a tab inside the Market.",
+					"The Market Map button sits below the Open Market button on the right bar.",
+					"Market Map has a reload button that refreshes bids and sale offers.",
+					"Mouse wheel over the Market Map collage scrolls the town list under it; the map stays put."
+				],
+				"bugfix": [
+					"Market Map uses the wide premium buy background so the window frame has no side gaps."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 64,
+				"F": 0
+			},
+			"title": "Union Pacific prices on tooltips",
+			"changes": {
+				"feature": [
+					"Item tooltips can show the current Union Pacific shop price in Bonds, Nuggets, Dollars, or Veteran Points.",
+					"A new item tooltip option turns Union Pacific prices on or off.",
+					"When Bonds and Nuggets cost the same, the tooltip uses the combined shop currency icon.",
+					"Union Pacific currency icons on tooltips stay at most 18px tall, never upscale, and sit centered with the price text.",
+					"Limited Union Pacific offer timers on tooltips show days the same way the shop does.",
+					"Union Pacific prices on tooltips use the same font size and icon spacing as the normal trader prices.",
+					"Limited Union Pacific offer timers on tooltips keep ticking while the popup is open (every minute with a day left, every second under a day)."
+				],
+				"bugfix": [
+					"Loading Union Pacific shop prices no longer crashes the game with a bad luck error when the shop request fails."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 63,
+				"F": 1
+			},
+			"title": "Settings list spacing",
+			"changes": {
+				"bugfix": [
+					"Settings rows have more space so checkboxes no longer sit on top of the line above.",
+					"Extra lines under a setting (like [Tabs …]) show as a small grey note, not a second row with a missing checkbox.",
+					"Collapsed settings groups open with spaced rows again (flex, not a tight block stack)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 63,
+				"F": 0
+			},
+			"title": "Hide settings for missing scripts",
+			"changes": {
+				"feature": [
+					"Clothcache-only settings stay hidden unless Clothcache is running.",
+					"Other settings can use the same rule for any supported script."
+				],
+				"bugfix": [
+					"Settings only shows the red Fort Battle Assistant conflict label when that userscript is actually running.",
+					"Settings only shows the red WestForts conflict label when that userscript is actually running.",
+					"Settings checkboxes line up better with their labels."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 62,
+				"F": 0
+			},
+			"title": "Quieter Version Features list",
+			"changes": {
+				"feature": [
+					"Version Features drops the FEATURE/BUGFIX/MAINTENANCE word badges and uses colored side bars instead.",
+					"A short tip explains the bar colors the first time you open the tab; dismiss it once, or hover a bar for its name."
+				],
+				"main": [
+					"Side bar colors are brighter and a bit thicker so they stay readable on the parchment background.",
+					"Version Features headers show only the version badge and title, without the word Version in front."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 61,
+				"F": 1
+			},
+			"title": "Settings label fixes",
+			"changes": {
+				"bugfix": [
+					"Multi-line setting labels keep the checkbox on the first line, with the [Tabs …] note on the next line.",
+					"Chat highlight words puts the (separate with a semicolon) hint on the next line under the text box.",
+					"Minimap short name examples (ghost, indian, center, home) sit on the next line under the checkbox.",
+					"The Scripts button setting now points at the Main menu gear icon instead of saying Esc opens that menu.",
+					"The fort battle players list setting now says players and player profiles instead of comrades and clickable names.",
+					"The Market tables setting label drops the long note in parentheses; the hover tip still explains the layout and icons."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 61,
+				"F": 0
+			},
+			"title": "Clearer Settings wording",
+			"changes": {
+				"feature": [
+					"Every Settings option shows a short hover tip that explains what it does, including hotkeys where they matter."
+				],
+				"main": [
+					"Settings labels were rewritten in plain language (English and Greek) so older players can tell what each option changes.",
+					"Settings labels use full spoken phrases again so the list is easier to read.",
+					"Greek Settings wording was tightened to one term per idea and kept close to the English length."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 60,
+				"F": 1
+			},
+			"title": "Item tooltip set bonus order",
+			"changes": {
+				"bugfix": [
+					"With the set bonus column off, Set bonus now sits right above the set piece list instead of near the bottom."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 60,
+				"F": 0
+			},
+			"title": "Map job XP and drops",
+			"changes": {
+				"bugfix": [
+					"Map job tooltips show XP and items per hour again without TWIR, by loading job details on start."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 59,
+				"F": 2
+			},
+			"channel": "dev",
+			"title": "Item tooltip set-column off layout",
+			"changes": {
+				"bugfix": [
+					"Item tooltip — set-column off (grid): still hoist set piece list above prices; park inline Set bonus after prices (not under Level reqs) with gap_lg"
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 59,
+				"F": 1
+			},
+			"title": "Fort battle popup X toggle",
+			"changes": {
+				"bugfix": [
+					"Pressing X again to show a hidden cell popup no longer pretends Alt is held and shows the terrain % tip."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 59,
+				"F": 0
+			},
+			"title": "CDN pin & hot tip files",
+			"changes": {
+				"feature": [
+					"CDN assets pin to a commit (or tag) instead of jsDelivr @main, so there are no more week-long cache or purge waits.",
+					"Version check and Version Features load through a small Cloudflare worker with no-store caching.",
+					"Dev builds still embed languages and changelog for fast local testing without publish."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 3
+			},
+			"title": "Fort battle popup tips",
+			"changes": {
+				"bugfix": [
+					"Replay and pre-battle cell tips no longer list Hold Alt for more info when bonuses are already visible.",
+					"Hide-cell tip now shows the X key badge instead of a blank shortcut slot."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 2
+			},
+			"title": "Hard refresh character bar",
+			"changes": {
+				"bugfix": [
+					"Hard refresh no longer shows leftover \"sleeping\" text over the health and energy bars before icons load.",
+					"Sleep and bank buttons on the character bar no longer duplicate and stretch the wood strip after a hard refresh."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 1
+			},
+			"title": "Map job XP tooltip",
+			"changes": {
+				"bugfix": [
+					"Map job tooltips now include the silver (+50%) and gold (+100%) XP bonus in the xp / 15s line."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 58,
+				"F": 0
+			},
+			"title": "Chat init crash",
+			"changes": {
+				"bugfix": [
+					"Chat enhancements no longer fail to start when no other userscripts are installed.",
+					"Version Features and language files no longer stick on an old CDN copy for up to a week after publish."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 57,
+				"F": 1
+			},
+			"title": "Dev tools & Analytics",
+			"channel": "dev",
+			"changes": {
+				"feature": [
+					"Analytics tab with anonymous local sessions, copy and paste dumps, and optional remote ingest.",
+					"Analytics dashboard with ranked session breakdowns."
+				],
+				"bugfix": [
+					"Analytics panel switcher matches Set events and Quest job drops."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 57,
+				"F": 0
+			},
+			"title": "Settings, language & pins",
+			"changes": {
+				"feature": [
+					"When you change language in Account settings to one we support, the script follows on the next reload (saved for every world).",
+					"Optional checkbox to make these settings global on save, so feature toggles apply on all worlds; analyzers and fort data stay per world.",
+					"When global settings are on, chat history and market sell memory sync too.",
+					"Pins are stored per world, so global settings never copy pins to another world."
+				],
+				"bugfix": [
+					"Save confirmation styling no longer stretches every dialog on the page.",
+					"Page access to userscript storage is limited to a safe, typed bridge.",
+					"Analytics no longer fills browser storage when userscript storage already works, so worlds with many settings do not run out of space."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 56,
+				"F": 0
+			},
+			"title": "Wider chat & Friends list",
+			"changes": {
+				"feature": [
+					"Chat panel grows to 250px with scaled wood backgrounds (on by default).",
+					"Friends tab next to Rooms with online and offline lists; needs Wider UI chat.",
+					"Shows avatars, sticky Online and Offline headers, and refreshes when status changes.",
+					"Shows a conflict label if Diggo's Friends List userscript is also installed."
+				],
+				"bugfix": [
+					"Save reloads the page to apply (avoids broken mid-session installs).",
+					"Friends list fills from the friends bar when the chat friends API is empty, so you see the full list without another friends script.",
+					"Rooms tab stays clickable when Friends list is off; header width stays correct.",
+					"Turning on a setting that needs another setting no longer freezes the page."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 55,
+				"F": 0
+			},
+			"title": "Scrollable window tabs",
+			"changes": {
+				"feature": [
+					"Mouse wheel and drag can scroll every normal tab bar (on by default; arrows still work)."
+				],
+				"bugfix": [
+					"White hover no longer sticks to the wrong tab after scrolling.",
+					"Drag-to-scroll works only when the tab strip is too wide.",
+					"Dragging the chat tab bar moves the chat window; left-click drag on a room tab still undocks it."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 54,
+				"F": 0
+			},
+			"title": "Bank, notes, mini chat & Esc",
+			"changes": {
+				"feature": [
+					"Bank live transfer fee calculator while you type the amount (turns off The-West Calc fee tool while ours is on).",
+					"Alarm clock in the footer; saved alarms beep and add the caption to Notes when they fire.",
+					"Chat larger minimize control when the mini chat is expanded.",
+					"Dialogs OK, Cancel, Yes, and No follow the game language automatically.",
+					"Many overlapping labels are taken from the game so other languages get them without hand translation."
+				],
+				"bugfix": [
+					"Esc one press closes the window even when focus is in a text field.",
+					"Esc leaves chat input focus so it can close the current non-chat window."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 53,
+				"F": 0
+			},
+			"title": "Item tooltips (improved)",
+			"changes": {
+				"feature": [
+					"Improved tooltips with the same features as before, without freezing the Items window."
+				],
+				"bugfix": [
+					"Stable position beside the item; compare view shows worn gear on one side and the hovered item on the other.",
+					"Recipes no longer show 'From quest job'.",
+					"Item links in chat, notes, and notebook enhance on first hover, including fort and duel wear buffs.",
+					"Weapon Damage label follows the game language.",
+					"Opening Notes no longer errors after the tooltip update."
+				],
+				"main": [
+					"Older tooltip V2 path removed; the improved tooltip is the only one."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 52,
+				"F": 0
+			},
+			"title": "Equipment sets polish",
+			"changes": {
+				"feature": [
+					"Equipment manager click the set name to equip (no separate Equip icon column).",
+					"Hover preview uses the Equipment paper-doll layout; Left click tip to equip.",
+					"Clearer row shading, green edge on the equipped set, bold name on hover."
+				],
+				"bugfix": [
+					"Preview no longer clips side slots; uses the same wear images as the Equipment window.",
+					"Preview scales the whole silhouette so larger icons keep correct spacing."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 51,
+				"F": 0
+			},
+			"title": "Market bulk bidder",
+			"changes": {
+				"feature": [
+					"Bulk Bidder when the buy table is all one item (three or more rows): pick how many pieces and a dollar budget, then place bids in order with a progress display.",
+					"Market Bidder also available on What Is Hot for a single-item table.",
+					"Cash, Bank account, and Cancel; clear bulk-bid title, hint, and live offer summary."
+				],
+				"bugfix": [
+					"Only one bid icon when TW Inventory Reloaded is installed; dialog titles follow the game language.",
+					"Market Bidder Cash and Bank stay greyed out until a valid choice exists; dialog width fits long language texts.",
+					"Hint and summary use plain wording (offers, first person); pieces and dollars fields sized clearly."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 50,
+				"F": 0
+			},
+			"title": "Fort battle popup & effects",
+			"changes": {
+				"feature": [
+					"Movement target also shows the orange guidance arrow to the destination cell.",
+					"Fort battle popup press X to hide or show the tip for the current cell (Alt still holds for more info).",
+					"Empty cells show the Ctrl shortcut tips.",
+					"Optional shot effect with a longer bullet trail (normal smoke and hit flashes).",
+					"Pre-battle comrades list uses the full sidebar width with class icons, levels, and clickable names."
+				],
+				"bugfix": [
+					"Mouse leaving the map clears stuck hover and destiny highlights.",
+					"Hiding the popup with X keeps the destiny arrow until you leave the cell.",
+					"Other players' destiny arrows update each round instead of staying on the join-time target.",
+					"Hits, Misses, Received hits, and Dodges totals survive a page reload until the battle ends.",
+					"Recruitment 'Sort by Health' header opens the sort dialog again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 49,
+				"F": 0
+			},
+			"title": "Fort battles with other scripts",
+			"changes": {
+				"bugfix": [
+					"Joining or reopening a fort no longer shows an empty pre-battle window when Fort Battle Assistant, Clothcache, or TW Inventory Reloaded are also on.",
+					"Shift+Reload no longer opens an empty pre-battle window with those scripts installed.",
+					"Pre-battle drawing stays on the normal game plus our layers (foreign wrappers are cleared safely)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 48,
+				"F": 0
+			},
+			"title": "Fort battle reminder",
+			"changes": {
+				"feature": [
+					"Fort battle reminder close (X) on each left-side fort icon hides that battle only.",
+					"Restore tab beside the notification bar to bring back one battle or show all."
+				],
+				"bugfix": [
+					"Dismissed battles stay hidden after reload until the battle ends or a new one starts at the same fort.",
+					"Restore menu uses the normal game select box and keeps timers and tooltips.",
+					"Fort battle reminder hide (X) sits cleanly over the under-one-hour clock slot."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 47,
+				"F": 0
+			},
+			"title": "Fort battle replay",
+			"changes": {
+				"feature": [
+					"Replay old battles in a large window with the real map, icons, shots, layer buttons, speeds, and a time scrubber with duration clock.",
+					"Replay side panel shows level, town, alliance, class, weapon, hits, misses, and critical or ghost stats where they apply.",
+					"Keyboard tips on transport and speed buttons; speeds 1× through 10×; team hit points and class counts on the map header.",
+					"Cemetery 'Replay battle' button above the summary; hover walls and buildings for attack, defence, and height bonuses.",
+					"Church construction reports appear in the jobs table with sensible durations.",
+					"Player group hover shows alliance counts with Alliance Map colors."
+				],
+				"bugfix": [
+					"Replay hover tips line up with players; Adventurer class no longer shows as Greenhorn; health bar matches the normal game.",
+					"Flat courtyard ground does not open empty terrain tips; player tips do not stick after you leave a cell.",
+					"Pre-battle window stays filled when Fort Battle Assistant is also enabled; graveyard can open old battles with that script on.",
+					"Map player alliance hover stays clean when Fort Battle Assistant is installed."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 46,
+				"F": 0
+			},
+			"title": "Daily experience",
+			"changes": {
+				"feature": [
+					"Tracker with source breakdown, history, and quest experience.",
+					"Sort the source table by any column.",
+					"Count column for While offline and Other.",
+					"Some visible UI restores from saved settings before the full game finishes loading."
+				],
+				"bugfix": [
+					"Player duels count only on a win; bandit reports ignored when too early; fort battles that grant experience count; jobs with 0 experience are skipped.",
+					"Quest experience stays under Quests instead of Other; saved records cannot turn the badge into 'not a number'.",
+					"Badge and bar styling match the normal game; demo window removed."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 45,
+				"F": 0
+			},
+			"title": "Task queue & Day of the Dead",
+			"changes": {
+				"feature": [
+					"Task queue open item popups from event shop and cooldown rows.",
+					"Task queue open event windows from free-spin rows; open the Mobile trader from its refresh row.",
+					"Day of the Dead card icon and next free spin; click cooldown items to use them.",
+					"Owned item counts in reward previews when enabled.",
+					"Failed Day of the Dead games and Cempasúchil rewards tracked separately; you can remove individual loot rows."
+				],
+				"bugfix": [
+					"Day of the Dead card rewards are recorded only when collected.",
+					"Wheel of Fortune event names and free-spin countdown no longer crash the log."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 44,
+				"F": 0
+			},
+			"title": "Speed set & Calc",
+			"changes": {
+				"feature": [
+					"Faster 'best outfit' calculations (only checks slots that changed).",
+					"Use Speed Set on the Guidepost and when walking to a quest giver.",
+					"Smart speed set prefers outfits that do not drop hit points, and skips changing clothes when you already wear the right set.",
+					"Turns off matching TW Inventory Reloaded speed-set options while ours are on."
+				],
+				"bugfix": [
+					"Use Speed Set shows a clear gear-lock message instead of hanging on 'Please wait'.",
+					"Use Speed Set is blocked while church, fair, fort construction, or an active job or craft locks your gear."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 43,
+				"F": 0
+			},
+			"title": "Chat help",
+			"changes": {
+				"feature": [
+					"/h is a short form of /help (same help listing)."
+				],
+				"bugfix": [
+					"Mini-chat cleanup works with Clothcache again; trap markers stay hidden from /help."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 42,
+				"F": 0
+			},
+			"title": "Clothcache chat peel",
+			"changes": {
+				"bugfix": [
+					"Clothcache chat extras (/help color, swap, find-player-as-mark) stay removed even after late fort-chat setup.",
+					"Clothcache slash-command cleanup works again without duplicate /help entries."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 41,
+				"F": 1
+			},
+			"title": "Internal architecture",
+			"channel": "dev",
+			"changes": {
+				"main": [
+					"Internal module seams for tooltips, progress bars, bags, fort battle popup, and compatibility packs."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 41,
+				"F": 0
+			},
+			"title": "Compatibility & inventory pin",
+			"changes": {
+				"bugfix": [
+					"Overlapping-feature controls work again in Firefox.",
+					"More stable when TW Inventory Reloaded is filling the bag."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 40,
+				"F": 1
+			},
+			"title": "Compatibility engine",
+			"channel": "dev",
+			"changes": {
+				"main": [
+					"Shared engine to turn off overlapping features from other userscripts when needed (loaded only if a conflict is present)."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 40,
+				"F": 0
+			},
+			"title": "Telegrams layout",
+			"changes": {
+				"feature": [
+					"Optional clearer header and content layout; author line closes the BB slot when BB codes are off.",
+					"With BB codes on, the author sits to the right of the BB toggle."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 39,
+				"F": 0
+			},
+			"title": "Telegram header with BB codes",
+			"changes": {
+				"feature": [
+					"When BB codes are on, Clothcache telegram header styling is removed so our layout can work."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 38,
+				"F": 1
+			},
+			"title": "Item usage badges",
+			"changes": {
+				"bugfix": [
+					"Item-usage badges update from inventory events only, so the bag no longer empties when TW Inventory Reloaded is also installed."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 38,
+				"F": 0
+			},
+			"title": "Shop search & Esc",
+			"changes": {
+				"feature": [
+					"Sidebar button to find items in town NPC shops (on by default); Collections shop links prefer it.",
+					"Compatibility turning on our Collections, Alliance map, or Shop search turns off the matching Clothcache extras."
+				],
+				"bugfix": [
+					"Recovers if Clothcache leaves the Achievements window in a bad state.",
+					"Esc no longer closes chat rooms; still closes reward windows, dialogs, then the top non-chat window."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 37,
+				"F": 0
+			},
+			"title": "Collections tab",
+			"changes": {
+				"feature": [
+					"Rebuilt on Achievements; shows cached data first, then refreshes quietly in the background."
+				],
+				"bugfix": [
+					"Draws all forts (grey when alliance data is missing).",
+					"One tooltip only (no double popup).",
+					"Sidebar icon loads from a working image.",
+					"Achievements tab appears only when the tab bar is ready."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 36,
+				"F": 0
+			},
+			"title": "Alliance map & compat gates",
+			"changes": {
+				"feature": [
+					"Optional red labels for conflicting userscripts (off by default).",
+					"Optional gates for Clothcache item-usage badges and recruiting window.",
+					"Center the fort on the world map from the pre-battle window.",
+					"Sidebar button; hide towns without an alliance; ranking icons and sortable headers.",
+					"Average level and fort battle participation columns.",
+					"Missing-items list on Achievements (on by default)."
+				],
+				"bugfix": [
+					"Bid and buy checkboxes fill and clear min bid and max price correctly.",
+					"Spinner always hides after load when Enhanced Recruitment is on."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 35,
+				"F": 0
+			},
+			"title": "Item tooltips",
+			"changes": {
+				"feature": [
+					"Improved layout with set event and year, swap comparison when replacing worn gear, and craft or recipe bars with owned counts.",
+					"Hold Ctrl for shortcut hints; Alt+click copies the item code; Ctrl+click opens tw-calc.net; Shift+click inserts into open chat.",
+					"Quest job drops, multi-job drop list, compare beside the slot, craft-style bars for jobs and products.",
+					"Animal travel speed kept separate from bonus speed; clearer usable effects; Winner badge on ranking sets."
+				],
+				"bugfix": [
+					"No crash on set items; craft ingredient icons show again; negative bonuses show the right sign; item codes paint in chat, telegrams, and notes.",
+					"First-hover compare layout; prices and non-tradeable items restored; recipe Requires row; Alt mode no longer sticks after Alt+Tab."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 34,
+				"F": 0
+			},
+			"title": "Fort battle",
+			"changes": {
+				"feature": [
+					"Richer cell tip (hit points, ranks, online, bonuses, destiny, damage, weapon buff); pin with Shift+click.",
+					"Attacker or defender stripe; compact Alt layout; appoint ranks.",
+					"Traitor lockdown; cemetery critical columns; recruitment hit points and grade counts.",
+					"Player colors; Esc closes the top window; fort name shrinks to fit."
+				],
+				"bugfix": [
+					"Fort battle popup less jumping while wear profiles load; clearer destiny column; bonus chips stay on one row.",
+					"No blank window when you join a second battle; player color borders without clicking each player."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 33,
+				"F": 0
+			},
+			"title": "Chat",
+			"changes": {
+				"feature": [
+					"Chat color picker one disk with all game colors, bold and CAPS, history, zoom and pan.",
+					"Profession icons on contacts; event icon in emoticons; highlight words; Alt name complete in fort battle.",
+					"Hides contact details when you are marked as a fort traitor."
+				],
+				"bugfix": [
+					"Bold and CAPS buttons stay in sync with the color dialog; event icon sized like other emoticons."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 32,
+				"F": 0
+			},
+			"title": "Analyzers",
+			"changes": {
+				"feature": [
+					"Jobs, Duels, and Chests tabs with progress bars.",
+					"Per-opponent statistics, history, and expected experience.",
+					"Event and Wheel of Fortune tiers; free versus paid spend; Advent calendar and fair drops.",
+					"Faster tables and a loader while reports sync."
+				],
+				"bugfix": [
+					"Cleaner parsing and layout aligned with Jobs.",
+					"Clearer Wheel of Fortune and Day of the Dead labels; ignores buff-only items.",
+					"Cells fill in after render; queue continues if a report fails."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 31,
+				"F": 0
+			},
+			"title": "Task list & telegrams",
+			"changes": {
+				"feature": [
+					"Queue with icons, Today and Tomorrow labels, server-time countdowns, friends, Wheel of Fortune, trader, and events.",
+					"Favicon shows status; progress bar follows the current task.",
+					"Read all with a progress bar."
+				],
+				"bugfix": [
+					"Task list less badge and window flashing; fair midnight uses server date; mobile trader refresh without opening the bond shop; friends list updates when you add or remove friends.",
+					"No double load; Clothcache favicon stays off while ours is on."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 30,
+				"F": 0
+			},
+			"title": "Shops, market & equipment",
+			"changes": {
+				"feature": [
+					"Owned-count badges (Union Pacific, town, event, Wheel of Fortune); search by name; filter missing collectibles.",
+					"NEW ribbon and trophy or toolbox badges.",
+					"Clearer rights icons; bid summary on the Offer tab; sell dialog restore; trader multi-sell.",
+					"Rename, sort, colors; Equip, Replace, Rename, and Delete icons; wider window."
+				],
+				"bugfix": [
+					"Owned counts refresh after buy or sell; wandering trader no longer crashes.",
+					"What Is Hot skips bad sell rights; buy offers find their item correctly.",
+					"Icons and tooltips stay after the list rebuilds."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 29,
+				"F": 0
+			},
+			"title": "Settings & compatibility",
+			"changes": {
+				"feature": [
+					"Labels for conflicting userscripts; export and import several scripts; clearer categories.",
+					"Many options apply immediately; night mode; Oktoberfest Wheel of Fortune speed-up; hide nuggets; Esc closes the top window.",
+					"Overlapping features from other scripts can be turned off safely.",
+					"Scripts menu, profession icons in chat, hide completed achievements, city travel time, solved-quest search, clear work notifications."
+				],
+				"bugfix": [
+					"Essentials-style features no longer double up.",
+					"List and dialog layout fixes.",
+					"Town and alliance forums are not dimmed twice."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 28,
+				"F": 0
+			},
+			"title": "Quests & misc",
+			"changes": {
+				"feature": [
+					"Tracker highlights when a quest is ready; craft, market, and shop shortcuts without duplicates from other scripts.",
+					"Shows current level versus maximum; Premium Energy popup can be closed; bulk-sale colors in inventory; notification bar scrolls to the middle more comfortably.",
+					"Clearer alliance overview, invitations, and invite-town layout."
+				],
+				"bugfix": [
+					"Minimum bounty finds names more reliably.",
+					"Your language override only applies while the game language matches.",
+					"Normal build no longer crashes when a development-only duel analyzer piece is missing."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 27,
+				"F": 0
+			},
+			"title": "Maintenance & build",
+			"changes": {
+				"main": [
+					"Internal naming cleaned up across the script.",
+					"Images and sounds load from the public assets site.",
+					"Build split for normal, beta, and development versions.",
+					"English (en_DK) texts brought in line with Greek (el_GR)."
+				],
+				"dev": [
+					"Development builds include extra tools and catalogs that normal players do not see."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 26,
+				"F": 0
+			},
+			"title": "Version features page",
+			"changes": {
+				"main": [
+					"Versions use the R.M.F format in the version features page.",
+					"New version features page and general cleanup.",
+					"Works better together with TW Inventory Reloaded."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 25,
+				"F": 0
+			},
+			"title": "Chat, profile & equipment fixes",
+			"changes": {
+				"bugfix": [
+					"/ff only works in the fort battle room; fewer errors when the window is not ready.",
+					"Clearer spacing on the hits and misses row.",
+					"Clicking the description opens settings only when it is not a link.",
+					"Cleaner hover and rename."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 24,
+				"F": 0
+			},
+			"title": "Fort battle & recruitment fixes",
+			"changes": {
+				"bugfix": [
+					"Class icons still show before battle when other scripts interfere.",
+					"/ff with Alt keeps the full multi-word name for the first player.",
+					"Name filter is kept after sorting or redrawing.",
+					"With TW Inventory Reloaded, no duplicate mail or @Name buttons.",
+					"Rank and hit-point header icons no longer block sorting clicks."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 23,
+				"F": 0
+			},
+			"title": "Equipment sets",
+			"changes": {
+				"feature": [
+					"Rename, sort, different color per row, fewer clicks.",
+					"You can choose 2–8 icons."
+				],
+				"bugfix": [
+					"Collectible icon and tooltip are no longer cut off.",
+					"Luck percent sits next to the duration.",
+					"The percent in the bar matches the hover tip."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 22,
+				"F": 0
+			},
+			"title": "Jobs, profile & events",
+			"changes": {
+				"feature": [
+					"Collectible item and luck percent for each duration.",
+					"Crafting points for your profession.",
+					"Own profile click your description to open settings.",
+					"Highlight when something is ready to complete.",
+					"Event currency one click on the icon to send to all friends."
+				],
+				"bugfix": [
+					"Church no longer shows wrong negative points when opened from the task list.",
+					"Building stages and points stay in sync more reliably."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 21,
+				"F": 0
+			},
+			"title": "Fort battle helpers",
+			"changes": {
+				"feature": [
+					"Hit-point lines each round, matching the fort battle display.",
+					"Cell and player info stays pinned at the top of the window.",
+					"Columns, hit points, and name search.",
+					"Icons for character classes; shows the fort chat topic.",
+					"Inventory counter and a wider rewards window."
+				],
+				"bugfix": [
+					"Clearer motivation bar."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 20,
+				"F": 0
+			},
+			"title": "Daily activities & market stats",
+			"changes": {
+				"feature": [
+					"Highlight when you have done fewer than three.",
+					"Highlight when you have unread messages.",
+					"Bounty is raised automatically to the minimum for the target's duel level.",
+					"Remaining time on the VIP icon.",
+					"Statistics for items sold, items with a bid, and dollars earned."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 19,
+				"F": 0
+			},
+			"title": "Town, shops & quests",
+			"changes": {
+				"feature": [
+					"Alliance name in the overview.",
+					"Union Pacific and town shops show how many of each item you already own.",
+					"Completed quests show the intro text again.",
+					"Quick links (crafting, market, town shops, equip, inventory count).",
+					"Clearer list of your recent fort battles."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 18,
+				"F": 0
+			},
+			"title": "Minimap, theme & friends",
+			"changes": {
+				"feature": [
+					"Shortcuts: ghost/g, indian/i, center/c, home/h.",
+					"Dark theme also on related The-West pages outside the game.",
+					"Center on the nearest job; optional shorter opening animation for job groups.",
+					"Easier jump to a fort, plus a count of declared battles.",
+					"Shows how many open friend requests you have.",
+					"More comfortable layout at the window edges."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 17,
+				"F": 0
+			},
+			"title": "Chat commands & fort colors",
+			"changes": {
+				"feature": [
+					"/active, /ping, /ff, /find, /mark, /colorful, /uncolor.",
+					"Map orders from the sidebar (Alt+click, send to chat).",
+					"/ff can show a second English line for swaps when your game language is not English.",
+					"Color or clear player names; clearer cells with several players."
+				],
+				"bugfix": [
+					"Minimize works correctly again."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 16,
+				"F": 0
+			},
+			"title": "Language switch fixes",
+			"changes": {
+				"bugfix": [
+					"Fixed older code that broke the feature."
+				],
+				"main": [
+					"More refactoring and cleanup of the script."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 15,
+				"F": 0
+			},
+			"title": "Language switch (trial)",
+			"changes": {
+				"feature": [
+					"Temporary option to change the script language."
+				],
+				"bugfix": [
+					"Cleanup.",
+					"Cleanup.",
+					"Cleanup.",
+					"Cleanup."
+				],
+				"main": [
+					"General modernization of several features."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 14,
+				"F": 0
+			},
+			"title": "Settings import & export",
+			"changes": {
+				"feature": [
+					"Import and export your options."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 13,
+				"F": 0
+			},
+			"title": "Fort battles, whispers & quests",
+			"changes": {
+				"feature": [
+					"Can send battle data to the westforts.com website.",
+					"You can change the whisper sound.",
+					"Damage dealt per player and shots per round.",
+					"Colors quests you can finish, with a button to accept and complete them."
+				],
+				"bugfix": [
+					"'sell all but one' works again for the selected item.",
+					"Labor-points option in job windows works again.",
+					"Automatic open no longer leaves the clothing window in a bad state.",
+					"Works correctly when TW Inventory Reloaded is also installed."
+				],
+				"main": [
+					"Categories rearranged."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 12,
+				"F": 0
+			},
+			"title": "Dark map & market icons",
+			"changes": {
+				"feature": [
+					"Option for the world map.",
+					"Clearer sale-report icon when buying.",
+					"Icons show whether an offer is public, alliance-only, or town-only.",
+					"Button to open the market window quickly."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 11,
+				"F": 0
+			},
+			"title": "Timers, pins & profile",
+			"changes": {
+				"feature": [
+					"Regeneration timers.",
+					"You can select text again.",
+					"Option to pin the menu, experience bar, and userscript bar.",
+					"Shows duel experience."
+				],
+				"bugfix": [
+					"Further fixes.",
+					"Some features no longer turn themselves on automatically."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 10,
+				"F": 1
+			},
+			"title": "Settings & recruitment fixes",
+			"changes": {
+				"bugfix": [
+					"Clearer messages.",
+					"Several display fixes."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 10,
+				"F": 0
+			},
+			"title": "Forts, rankings & forum",
+			"changes": {
+				"feature": [
+					"Shows critical hits and ghost rounds.",
+					"Lists your forts and alliance forts.",
+					"Opens automatically from a battle-axe dig-up report.",
+					"Clearer tables.",
+					"Clearer pre-battle window.",
+					"The Town button no longer blinks for every new message."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 9,
+				"F": 0
+			},
+			"title": "Town buildings & church",
+			"changes": {
+				"feature": [
+					"Shows building progress.",
+					"Extra levels, plus a button to open the construction tab quickly.",
+					"Lists only buildings that are not finished yet.",
+					"Button that closes only inventory windows."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 8,
+				"F": 0
+			},
+			"title": "Updater cleanup",
+			"changes": {
+				"main": [
+					"Cleaned up version checking and update links."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 7,
+				"F": 1
+			},
+			"title": "Old code removed",
+			"changes": {
+				"bugfix": [
+					"Removed outdated code that the script no longer needed."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 7,
+				"F": 0
+			},
+			"title": "Recruitment polish",
+			"changes": {
+				"bugfix": [
+					"Small display improvements."
+				],
+				"main": [
+					"Removed more unused code."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 6,
+				"F": 0
+			},
+			"title": "Recruitment cleanup",
+			"changes": {
+				"bugfix": [
+					"Removed unused code."
+				],
+				"main": [
+					"Updated the automatic updater."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 5,
+				"F": 1
+			},
+			"title": "Inventory pins",
+			"changes": {
+				"bugfix": [
+					"Pinned items show correctly with the normal game and with TW Inventory Reloaded.",
+					"Fixed the spelling of 'bugfix'."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 5,
+				"F": 0
+			},
+			"title": "More code cleanup",
+			"changes": {
+				"main": [
+					"More internal cleanup.",
+					"Updated some website links."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 4,
+				"F": 0
+			},
+			"title": "Code cleanup",
+			"changes": {
+				"main": [
+					"Internal cleanup of the script code."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 3
+			},
+			"title": "Auto-update links",
+			"changes": {
+				"bugfix": [
+					"Updated the download links."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 2
+			},
+			"title": "Updated links",
+			"changes": {
+				"bugfix": [
+					"Updated some website links used by the script."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 1
+			},
+			"title": "Cleanup follow-up",
+			"changes": {
+				"bugfix": [
+					"Fixed problems left over after removing old features."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 3,
+				"F": 0
+			},
+			"title": "Slimmer script",
+			"changes": {
+				"main": [
+					"Removed many features that were no longer useful."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 2,
+				"F": 0
+			},
+			"title": "Small text fixes",
+			"changes": {
+				"bugfix": [
+					"Corrected a few typos."
+				],
+				"main": [
+					"Adjusted how the version number is shown."
+				]
+			}
+		},
+		{
+			"version": {
+				"R": 0,
+				"M": 1,
+				"F": 0
+			},
+			"title": "First release",
+			"changes": {
+				"main": [
+					"The first version of this userscript (by clothcalc_sk)."
+				]
+			}
+		}
+	]
+}
